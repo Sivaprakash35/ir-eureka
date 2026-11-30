@@ -65,6 +65,23 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .chk{display:flex;align-items:center;gap:8px;margin:0;font-weight:600;color:var(--slate);font-size:13.5px}
 .chk input{width:18px;height:18px}
 .h-by{font-weight:600;color:var(--ink)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 4px}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-align:left}
+.mode svg{width:26px;height:26px;color:var(--slate);margin-bottom:4px}
+.mode b{font-size:15.5px}.mode small{font-size:12px;color:var(--slate)}
+.mode.on{border-color:var(--red);background:var(--red-soft)}.mode.on svg{color:var(--red)}
+.wsbox{margin-top:14px;padding:14px;border:1px dashed var(--red-line);border-radius:12px;background:#fffafa}
+.modebar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--ink);color:#fff;font-size:13.5px}
+.modebar b{color:#fff}.modebar span{min-width:0}
+.linkbtn{border:0;background:none;color:#f5c2c5;font-weight:700;font-size:13px;padding:4px}
+.cat{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#f1f3f6;color:#556176;vertical-align:1px}
+.cat.ws{background:#172033;color:#fff}
+.ws-new{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:10px 0;padding:12px 14px;border-radius:12px;background:var(--red-soft);border:1px solid var(--red-line)}
+.ws-new span{width:100%;font-size:12.5px;color:var(--slate)}
+.ws-new b{font-family:Consolas,monospace;font-size:26px;letter-spacing:1px;color:var(--red)}
+.ws-new small{color:#166534}
+.ws-item{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.ws-item .h-id{font-size:14px;color:var(--ink);font-weight:700}
 .h-card{cursor:pointer}.h-card:hover{border-color:var(--red-line)}
 .who{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;font-size:13.5px;color:var(--slate)}
 .who b{color:var(--ink)}
@@ -142,7 +159,25 @@ textarea{min-height:96px;resize:vertical}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
 th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
 th{color:var(--slate);font-weight:600}
-.thumb{width:100%;max-height:220px;object-fit:contain;border-radius:10px;background:#000}
+.thumb{width:100%;max-height:60vh;object-fit:contain;border-radius:10px;background:#000;cursor:zoom-in}
+.d-img img{cursor:zoom-in}
+.zoom-hint{margin:-6px 0 6px;text-align:center;font-size:12px;color:var(--muted)}
+.live{margin:0 0 14px;display:grid;gap:8px}
+.live-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,#d71920,#a5121a);color:#fff;box-shadow:0 6px 18px rgba(215,25,32,.25)}
+.live-row div{display:flex;flex-direction:column;min-width:0}
+.live-row b{font-size:16px;overflow:hidden;text-overflow:ellipsis}
+.live-row small{opacity:.9;font-size:12.5px}
+.live-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.live-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:livePulse 1.4s infinite}
+@keyframes livePulse{0%,100%{opacity:1}50%{opacity:.25}}
+.live-row .btn{background:#fff;color:#d71920;border-color:#fff;white-space:nowrap;flex:none}
+@media (prefers-reduced-motion:reduce){.live-tag::before{animation:none}}
+.zv{position:fixed;inset:0;z-index:60;background:#0b0f17;touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none}
+.zv img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;will-change:transform;-webkit-user-drag:none}
+.zv-bar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.zv button{min-width:48px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.35);background:rgba(23,32,51,.75);color:#fff;font:600 16px "Segoe UI",system-ui,sans-serif;cursor:pointer}
+.zv .zv-x{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px}
+.zv .zv-pct{position:absolute;top:calc(18px + env(safe-area-inset-top));left:14px;color:#fff;font-size:13px;background:rgba(23,32,51,.75);padding:4px 10px;border-radius:12px}
 .done-ic{width:74px;height:74px;border-radius:50%;background:var(--green);display:grid;place-items:center;margin:6px auto 12px}
 .center{text-align:center}
 .ids{font-family:Consolas,monospace;font-size:14px;background:var(--canvas);border:1px solid var(--line);padding:10px;border-radius:10px;margin:12px 0;word-break:break-all}
@@ -166,11 +201,33 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 <main>
  <div id="viewNew">
   <div class="steps" aria-hidden="true"><span id="s1" class="on"></span><span id="s2"></span><span id="s3"></span><span id="s4"></span></div>
+  <div class="modebar" id="modeBar" hidden><span id="modeTxt"></span><button type="button" class="linkbtn" id="btnModeChange">Change</button></div>
 
   <!-- STEP 1: CAPTURE -->
   <section id="step-capture" class="card">
-    <h2>Got an idea?</h2>
-    <p class="sub">Take a photo of the area, machine or process you want to improve, then pin your idea right on it.</p>
+    <div id="liveBox" class="live" hidden aria-live="polite"></div>
+    <h2>What would you like to submit?</h2>
+    <div class="modes" role="tablist" aria-label="Idea type">
+      <button type="button" class="mode on" id="modeGeneral" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+        <b>General Ideas</b><small>Everyday improvement ideas</small></button>
+      <button type="button" class="mode" id="modeWorkshop" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <b>Workshop</b><small>Teardown / kaizen session</small></button>
+    </div>
+
+    <div id="wsBox" class="wsbox" hidden>
+      <label for="wsCode">Workshop code <em>*</em></label>
+      <div class="search-row">
+        <input id="wsCode" type="text" autocapitalize="characters" autocomplete="off" maxlength="30" placeholder="e.g. WS-PUMP-1127">
+        <button type="button" class="btn primary" id="btnWsJoin">Join</button>
+      </div>
+      <p class="err" id="wsErr"></p>
+      <p class="sub" style="margin:0;font-size:12.5px">Ask the workshop facilitator for the code shown on screen.</p>
+    </div>
+
+    <div id="capBox">
+    <p class="sub" style="margin-top:16px">Take a photo of the area, machine or process you want to improve, then pin your idea right on it.</p>
     <div class="big-btns">
       <button type="button" class="big primary" id="btnCamera">
         <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
@@ -183,6 +240,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
     </div>
     <input type="file" id="fileCamera" accept="image/*" capture="environment" hidden>
     <input type="file" id="fileUpload" accept="image/*" hidden>
+    </div>
     <p class="err" id="capErr"></p>
     <div id="draftBox" class="hint" hidden>
       <span>You have an unsent submission saved on this device.</span>
@@ -207,6 +265,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
     <h2>Review your ideas</h2>
     <p class="sub" id="reviewWho"></p>
     <img class="thumb" id="reviewImg" alt="Photo with pins">
+    <p class="zoom-hint" style="margin-top:6px">Tap the photo to zoom</p>
     <div class="table-wrap"><table>
       <thead><tr><th>#</th><th>Idea</th><th>Time</th><th>Savings</th></tr></thead>
       <tbody id="reviewBody"></tbody>
@@ -262,6 +321,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
         <select id="fStatus" aria-label="Status"><option value="">All status</option></select>
         <select id="fPerson" aria-label="Submitted by" hidden><option value="">All people</option></select>
         <select id="fMonth" aria-label="Month"><option value="">All months</option></select>
+        <select id="fCat" aria-label="Category"><option value="">All categories</option><option>General</option><option>Workshop</option></select>
         <select id="fSort" aria-label="Sort">
           <option value="new">Newest first</option><option value="old">Oldest first</option>
           <option value="save">Highest savings</option><option value="time">Quickest to execute</option>
@@ -279,17 +339,18 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
   </div>
   <!-- REVIEWER -->
   <div id="viewRev" hidden>
-    <div class="hero"><h2>Reviewer dashboard</h2><p>All i2V ideas, savings and progress. <span id="rUpdated"></span></p></div>
+    <div class="hero"><h2>Reviewer dashboard</h2><p><span id="rScope">All i2V ideas, savings and progress.</span> <span id="rUpdated"></span></p></div>
 
     <div class="card" id="rLogin">
-      <h2 style="font-size:18px">Reviewer sign in</h2>
-      <p class="sub">For the i2V review team only.</p>
+      <h2 style="font-size:18px">Reviewer / workshop host sign in</h2>
+      <p class="sub">Admin reviewers use the reviewer code. Workshop hosts use the host code emailed to them and see only their own workshops.</p>
       <label for="rMail">Your email</label>
       <input id="rMail" type="email" inputmode="email" autocomplete="email" placeholder="name@irco.com">
-      <label for="rCode">Reviewer code</label>
-      <input id="rCode" type="password" autocomplete="off" maxlength="60" placeholder="Reviewer code">
+      <label for="rCode">Reviewer or host code</label>
+      <input id="rCode" type="password" autocomplete="off" maxlength="60" placeholder="Reviewer or host code">
       <p class="err" id="rErr"></p>
-      <div class="row"><button type="button" class="btn primary" id="btnRLogin">Open dashboard</button></div>
+      <p class="sub" id="rMsg" role="status" style="margin:6px 0 0"></p>
+      <div class="row"><button type="button" class="btn ghost" id="btnHostCode">Email me my host code</button><button type="button" class="btn primary" id="btnRLogin">Open dashboard</button></div>
     </div>
 
     <div id="rBox" hidden>
@@ -300,13 +361,33 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
         <div class="kpi"><b id="rkCount">0</b><span>Ideas</span></div>
         <div class="kpi"><b id="rkSave">$0</b><span>Est. savings / yr</span></div>
         <div class="kpi"><b id="rkDone">0%</b><span>Completed</span></div>
-        <div class="kpi"><b id="rkPeople">0</b><span>Contributors</span></div>
+        <div class="kpi"><b id="rkActual">$0</b><span id="rkActualLbl">Actual savings / yr</span></div>
       </div>
       <div class="charts">
         <div class="card chart"><h3>Ideas by status</h3><div id="chStatus"></div></div>
         <div class="card chart"><h3>Ideas per month</h3><div id="chMonth"></div></div>
-        <div class="card chart"><h3>Savings by status ($/yr)</h3><div id="chSave"></div></div>
+        <div class="card chart"><h3>Savings by status: estimated vs actual ($/yr)</h3><div id="chSave"></div></div>
         <div class="card chart"><h3>Top contributors</h3><div id="chPeople"></div></div>
+        <div class="card chart"><h3>Savings by workshop ($/yr)</h3><div id="chWs"></div></div>
+      </div>
+
+      <div class="card" style="margin-top:12px" id="wsPanel">
+        <h3 style="margin:0 0 10px" id="wsPanelTitle">Workshops</h3>
+        <div id="wsCreateBox">
+        <div class="filters" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+          <input id="nwName" type="text" maxlength="60" placeholder="Workshop name (e.g. Pump teardown)" aria-label="Workshop name" style="grid-column:1/-1">
+          <input id="nwDate" type="date" aria-label="Date">
+          <input id="nwLoc" type="text" maxlength="60" placeholder="Location" aria-label="Location">
+          <input id="nwFac" type="text" maxlength="60" placeholder="Facilitator" aria-label="Facilitator">
+          <input id="nwHost" type="email" inputmode="email" maxlength="80" placeholder="Host email (gets host access) *" aria-label="Host email" style="grid-column:1/-1">
+        </div>
+        <div class="row" style="margin-top:10px"><button type="button" class="btn primary" id="btnNewWs">Create workshop code</button></div>
+        </div>
+        <p class="err" id="wsAdminErr"></p>
+        <div class="ws-new" id="wsNew" hidden><span>Share this code with participants</span><b id="wsNewCode"></b>
+          <small id="wsNewHost"></small>
+          <button type="button" class="btn" id="btnCopyWs" style="height:36px">Copy code &amp; instructions</button><small id="wsCopyMsg" role="status"></small></div>
+        <div class="list" id="wsList"></div>
       </div>
       <div class="card" style="margin-top:12px">
         <h3 style="margin:0 0 10px">Manage ideas</h3>
@@ -315,7 +396,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
           <select id="rStatus" aria-label="Status"><option value="">All status</option></select>
           <select id="rPerson" aria-label="Person"><option value="">All people</option></select>
           <select id="rMonth" aria-label="Month"><option value="">All months</option></select>
+          <select id="rCat" aria-label="Category"><option value="">All categories</option></select>
+          <select id="rWs" aria-label="Workshop"><option value="">All workshops</option></select>
         </div>
+        <div class="row" style="margin-top:10px"><button type="button" class="btn" id="btnCsv">Export CSV (filtered)</button></div>
         <p class="err" id="rListErr"></p>
         <p class="sub" id="rShown" style="margin:4px 0 0"></p>
         <div class="list" id="rList"></div>
@@ -325,12 +409,38 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 </main>
 <footer>Ingersoll Rand · i2V Ideas Program</footer>
 
+<!-- REVIEW SHEET (reviewer) -->
+<div class="sheet-bg" id="rvBg" hidden></div>
+<div class="sheet" id="rvSheet" role="dialog" aria-modal="true" aria-labelledby="rvTitle" hidden>
+  <div class="grab"></div>
+  <div class="h-top"><h3 id="rvTitle" style="margin:0">Review idea</h3><span class="badge" id="rvBadge"></span></div>
+  <div class="d-img" id="rvImgBox"><span class="sub" id="rvImgMsg">Loading photo…</span><img id="rvImg" alt="Idea photo" hidden></div>
+  <p class="zoom-hint">Tap the photo to zoom</p>
+  <p class="h-txt" id="rvText" style="white-space:pre-wrap"></p>
+  <div class="d-grid" id="rvGrid"></div>
+  <label for="rvStatus">Status <em>*</em></label>
+  <select id="rvStatus"><option>Submitted</option><option>WIP</option><option>Completed</option><option>Rejected</option></select>
+  <div id="rvDoneBox">
+    <label for="rvActual">Actual savings (USD / year) <em>*</em></label>
+    <div class="prefix"><span>$</span><input id="rvActual" type="number" inputmode="decimal" min="0" step="1"></div>
+    <label class="chk" style="margin-top:10px"><input type="checkbox" id="rvValid"> Idea validated / checked on the shop floor <em style="color:#d71920;font-style:normal">*</em></label>
+  </div>
+  <label for="rvComment">Reviewer comment <span id="rvCommentReq" hidden><em>*</em></span></label>
+  <textarea id="rvComment" maxlength="500" style="min-height:70px" placeholder="What was done, how savings were measured, or why it was rejected"></textarea>
+  <p class="err" id="rvErr"></p>
+  <div class="row">
+    <button type="button" class="btn ghost" id="rvCancel">Cancel</button>
+    <button type="button" class="btn primary" id="rvSave">Save review</button>
+  </div>
+</div>
+
 <!-- IDEA DETAIL -->
 <div class="sheet-bg" id="dBg" hidden></div>
 <div class="sheet" id="dSheet" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
   <div class="grab"></div>
   <div class="h-top"><h3 id="dTitle" style="margin:0">Idea</h3><span class="badge" id="dBadge"></span></div>
   <div class="d-img" id="dImgBox"><span class="sub" id="dImgMsg">Loading photo…</span><img id="dImg" alt="Idea photo" hidden></div>
+  <p class="zoom-hint">Tap the photo to zoom</p>
   <p class="h-txt" id="dText" style="white-space:pre-wrap"></p>
   <div class="d-grid" id="dGrid"></div>
   <div class="row"><button type="button" class="btn" id="dClose">Close</button></div>
@@ -363,6 +473,17 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
   </div>
 </div>
 
+<div class="zv" id="zv" role="dialog" aria-modal="true" aria-label="Photo zoom" hidden>
+  <img id="zvImg" alt="Zoomed idea photo">
+  <span class="zv-pct" id="zvPct">100%</span>
+  <button type="button" class="zv-x" id="zvClose" aria-label="Close zoom">&#x2715;</button>
+  <div class="zv-bar">
+    <button type="button" id="zvOut" aria-label="Zoom out">&minus;</button>
+    <button type="button" id="zvFit">Fit</button>
+    <button type="button" id="zvIn" aria-label="Zoom in">+</button>
+  </div>
+</div>
+
 <script>
 /* ===== CONFIG: fill after creating the Power Automate flow ===== */
 var CONFIG = {
@@ -371,26 +492,128 @@ var CONFIG = {
   historyUrl: "https://defaultcbcd573c126846b899ebfe11508736.55.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/4317d73cfa9f4f9c964b4f4ca6ef204e/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=B7F2XAvIYmzoeTp-FGiLxdvGjGs2HRc0N9xel_vhaYA",
   maxSide: 1280,
   jpegQuality: 0.75,
-  maxPins: 10
+  maxPins: 10,
+  // SharePoint folder holding one subfolder per workshop code (photos + <CODE>_Ideas.xlsx)
+  wsFolderUrl: "https://irglobal.sharepoint.com/sites/IRCO-Inventor-Simulation/Shared Documents/Inventor-Simulation/i2V ideas generation/Workshop Ideas/"
 };
 
 (function(){
   var $ = function(id){ return document.getElementById(id); };
-  var state = { image:null, pins:[], name:"", email:"", activeIdx:-1 };
-  var DRAFT_KEY = "irEurekaDraft";
+  var state = { image:null, pins:[], name:"", email:"", activeIdx:-1, mode:"general", workshop:null };
+  var DRAFT_KEY = "irEurekaDraft", WS_KEY = "irEurekaWorkshop";
 
   try { var p = JSON.parse(localStorage.getItem("irEurekaUser") || "{}"); state.name = p.name || ""; state.email = p.email || ""; } catch(e){}
   try { if (localStorage.getItem(DRAFT_KEY)) $("draftBox").hidden = false; } catch(e){}
+  try { var w = JSON.parse(localStorage.getItem(WS_KEY) || "null"); if (w && w.code && Date.now() - (w.at || 0) < 16 * 3600e3) { state.workshop = w; state.mode = "workshop"; } } catch(e){}
 
   function show(step){
     ["step-capture","step-pin","step-review","step-done"].forEach(function(id, i){
       $(id).hidden = id !== step;
       $("s"+(i+1)).classList.toggle("on", i <= ["step-capture","step-pin","step-review","step-done"].indexOf(step));
     });
+    renderMode();
     window.scrollTo(0,0);
   }
 
-  /* ---------- Capture ---------- */
+  /* ---------- General / Workshop mode ---------- */
+  function wsLabel(w){ return [w.name, w.date, w.location].filter(Boolean).join(" \u00b7 "); }
+  function renderMode(){
+    var ws = state.mode === "workshop";
+    $("modeGeneral").classList.toggle("on", !ws); $("modeGeneral").setAttribute("aria-selected", String(!ws));
+    $("modeWorkshop").classList.toggle("on", ws); $("modeWorkshop").setAttribute("aria-selected", String(ws));
+    $("wsBox").hidden = !ws || !!state.workshop;
+    $("capBox").hidden = ws && !state.workshop;
+    var bar = $("modeBar"), t = $("modeTxt"); t.textContent = "";
+    if (ws && state.workshop) {
+      var b = document.createElement("b"); b.textContent = "Workshop " + state.workshop.code;
+      t.appendChild(b); var l = wsLabel(state.workshop); if (l) t.appendChild(document.createTextNode(" \u00b7 " + l));
+      bar.hidden = false;
+    } else if (!$("step-capture").hidden) bar.hidden = true;
+    else { t.textContent = "General idea"; bar.hidden = false; }
+    $("btnAnother").textContent = ws && state.workshop ? "Submit another for this workshop" : "Submit another idea";
+    if (liveList) renderLive();
+  }
+  function setMode(m){
+    state.mode = m;
+    if (m === "general") { state.workshop = null; try { localStorage.removeItem(WS_KEY); } catch(e){} }
+    $("wsErr").textContent = "";
+    renderMode();
+    if (m === "workshop" && !state.workshop) setTimeout(function(){ $("wsCode").focus(); }, 50);
+  }
+  $("modeGeneral").addEventListener("click", function(){ setMode("general"); });
+  $("modeWorkshop").addEventListener("click", function(){ setMode("workshop"); });
+  $("btnModeChange").addEventListener("click", function(){
+    state.workshop = null; try { localStorage.removeItem(WS_KEY); } catch(e){}
+    $("wsCode").value = ""; show("step-capture");
+  });
+  $("wsCode").addEventListener("keydown", function(e){ if (e.key === "Enter") $("btnWsJoin").click(); });
+  $("btnWsJoin").addEventListener("click", function(){
+    var code = $("wsCode").value.trim().toUpperCase().replace(/\s+/g, ""), btn = $("btnWsJoin");
+    $("wsErr").textContent = "";
+    if (!/^[A-Z0-9-]{4,30}$/.test(code)) { $("wsErr").textContent = "Enter the workshop code (letters, numbers and -)."; return; }
+    btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Checking';
+    fetch(CONFIG.historyUrl, { method:"POST", headers:{ "Content-Type":"text/plain;charset=UTF-8" }, body: JSON.stringify({ token: CONFIG.token, action: "checkworkshop", workshopCode: code }) })
+      .then(function(r){
+        if (r.status === 404) throw new Error("This workshop code is not valid or the workshop is closed.");
+        if (!r.ok) throw new Error("Could not check the code (HTTP " + r.status + ").");
+        return r.json();
+      })
+      .then(function(w){
+        state.workshop = { code: code, name: w.Name || w.name || "", date: w.Date || w.date || "", location: w.Location || w.location || "", at: Date.now() };
+        try { localStorage.setItem(WS_KEY, JSON.stringify(state.workshop)); } catch(e){}
+        renderMode();
+      })
+      .catch(function(err){ $("wsErr").textContent = err.message; })
+      .then(function(){ btn.disabled = false; btn.textContent = "Join"; });
+  });
+  renderMode();
+
+  /* ---------- Live workshops (open + dated today) ---------- */
+  function dayKey(v){
+    if (v === null || v === undefined || v === "") return "";
+    if (typeof v === "number" || /^\d+(\.\d+)?$/.test(String(v))) { // Excel serial date
+      var d0 = new Date(Math.round((Number(v) - 25569) * 86400000));
+      return d0.getUTCFullYear() + "-" + String(d0.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d0.getUTCDate()).padStart(2, "0");
+    }
+    var m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return m[1] + "-" + m[2] + "-" + m[3];
+    var d = new Date(v); if (isNaN(d)) return "";
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function todayKey(){ var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  var liveList = [];
+  function renderLive(){
+    var box = $("liveBox"), mine = state.workshop && state.workshop.code;
+    var items = liveList.filter(function(w){ return String(w.WorkshopCode || "").toUpperCase() !== mine; });
+    box.textContent = ""; box.hidden = !items.length;
+    items.slice(0, 3).forEach(function(w){
+      var row = document.createElement("div"); row.className = "live-row";
+      var txt = document.createElement("div");
+      var tag = document.createElement("span"); tag.className = "live-tag"; tag.textContent = "Live now";
+      var nm = document.createElement("b"); nm.textContent = w.Name || w.WorkshopCode;
+      var sub = document.createElement("small"); sub.textContent = [w.Location, w.WorkshopCode].filter(Boolean).join(" \u00b7 ");
+      txt.appendChild(tag); txt.appendChild(nm); txt.appendChild(sub);
+      var btn = document.createElement("button"); btn.type = "button"; btn.className = "btn"; btn.textContent = "Join this workshop";
+      btn.addEventListener("click", function(){
+        state.workshop = null; setMode("workshop");
+        $("wsCode").value = String(w.WorkshopCode || ""); $("btnWsJoin").click();
+      });
+      row.appendChild(txt); row.appendChild(btn); box.appendChild(row);
+    });
+  }
+  function loadLive(){
+    if (CONFIG.historyUrl.indexOf("http") !== 0) return;
+    fetch(CONFIG.historyUrl, { method:"POST", headers:{ "Content-Type":"text/plain;charset=UTF-8" }, body: JSON.stringify({ token: CONFIG.token, action: "live" }) })
+      .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(list){
+        var t = todayKey();
+        liveList = (Array.isArray(list) ? list : []).filter(function(w){ return w && w.WorkshopCode && dayKey(w.Date) === t; });
+        renderLive();
+      })
+      .catch(function(){ liveList = []; renderLive(); });
+  }
+  loadLive(); setInterval(loadLive, 5 * 60 * 1000);
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) loadLive(); });
   $("btnCamera").addEventListener("click", function(){ $("fileCamera").click(); });
   $("btnUpload").addEventListener("click", function(){ $("fileUpload").click(); });
   $("fileCamera").addEventListener("change", onFile);
@@ -531,7 +754,7 @@ var CONFIG = {
 
   /* ---------- Review ---------- */
   $("btnToReview").addEventListener("click", function(){
-    $("reviewWho").textContent = "Submitted by " + state.name + " (" + state.email + ")";
+    $("reviewWho").textContent = "Submitted by " + state.name + " (" + state.email + ")" + (state.workshop ? " \u00b7 Workshop " + state.workshop.code : " \u00b7 General idea");
     $("reviewImg").src = annotatedImage();
     var tb = $("reviewBody"); tb.textContent = "";
     state.pins.forEach(function(p, i){
@@ -568,39 +791,51 @@ var CONFIG = {
     var img = $("photo"), W = img.naturalWidth, H = img.naturalHeight;
     var S = Math.max(W, H) / 1000;                       // scale unit
     var PW = Math.round(Math.max(W * 0.55, 420 * S));    // panel width
+    var pad = 12 * S, head = 42 * S, top = head + pad, bx = W + pad, bw = PW - pad * 2;
+    var lh = 18 * S, textTop = 36 * S, bodyFont = Math.round(14 * S) + "px Segoe UI, Arial";
+
+    // measure first: each box is only as tall as its own text
+    var meas = document.createElement("canvas").getContext("2d"); meas.font = bodyFont;
+    var order = state.pins.map(function(p, i){ return { p:p, i:i }; }).sort(function(a, b){ return a.p.y - b.p.y; });
+    var cursor = top;
+    order.forEach(function(o){
+      o.lines = wrapLines(meas, o.p.details, bw - 24 * S, 6);
+      o.h = textTop + o.lines.length * lh + 10 * S;
+      var want = o.p.y / 100 * H - o.h / 2;               // try to sit level with the pin
+      o.by = Math.max(cursor, want);
+      cursor = o.by + o.h + pad;
+    });
+    var CH = Math.max(H, Math.ceil(cursor));              // grow panel if callouts run past the photo
+
     var c = document.createElement("canvas");
-    c.width = W + PW; c.height = H;
+    c.width = W + PW; c.height = CH;
     var g = c.getContext("2d");
     g.fillStyle = "#ffffff"; g.fillRect(0, 0, c.width, c.height);
     g.drawImage(img, 0, 0);
-    g.fillStyle = "#d71920"; g.fillRect(W, 0, PW, Math.round(46 * S));
-    g.fillStyle = "#fff"; g.font = "bold " + Math.round(22 * S) + "px Segoe UI, Arial"; g.textBaseline = "middle"; g.textAlign = "left";
-    g.fillText("IR Eureka \u00b7 i2V ideas", W + 16 * S, 23 * S);
+    g.fillStyle = "#d71920"; g.fillRect(W, 0, PW, Math.round(head));
+    g.fillStyle = "#fff"; g.font = "bold " + Math.round(20 * S) + "px Segoe UI, Arial"; g.textBaseline = "middle"; g.textAlign = "left";
+    g.fillText("IR Eureka \u00b7 i2V ideas" + (state.workshop ? " \u00b7 " + state.workshop.code : ""), W + 16 * S, head / 2);
 
-    var pad = 14 * S, top = 46 * S + pad, n = state.pins.length;
-    var slot = (H - top - pad) / Math.max(n, 1), boxH = Math.min(slot - pad, 190 * S), bx = W + pad, bw = PW - pad * 2;
-    var order = state.pins.map(function(p, i){ return { p:p, i:i }; }).sort(function(a, b){ return a.p.y - b.p.y; });
     var R = Math.max(12 * S, 14);
-    order.forEach(function(o, k){
-      var p = o.p, by = top + k * slot, px = p.x / 100 * W, py = p.y / 100 * H;
+    order.forEach(function(o){
+      var p = o.p, by = o.by, boxH = o.h, px = p.x / 100 * W, py = p.y / 100 * H;
       // leader line
       g.strokeStyle = "#d71920"; g.lineWidth = Math.max(2, 3 * S);
-      g.beginPath(); g.moveTo(px, py); g.lineTo(W + pad * 0.5, by + boxH / 2); g.lineTo(bx, by + boxH / 2); g.stroke();
+      g.beginPath(); g.moveTo(px, py); g.lineTo(W + pad * 0.5, by + 18 * S); g.lineTo(bx, by + 18 * S); g.stroke();
       // box
       g.fillStyle = "#ffffff"; g.strokeStyle = "#172033"; g.lineWidth = Math.max(1.5, 2 * S);
-      g.beginPath(); if (g.roundRect) g.roundRect(bx, by, bw, boxH, 10 * S); else g.rect(bx, by, bw, boxH); g.fill(); g.stroke();
+      g.beginPath(); if (g.roundRect) g.roundRect(bx, by, bw, boxH, 8 * S); else g.rect(bx, by, bw, boxH); g.fill(); g.stroke();
       // number badge
-      g.fillStyle = "#d71920"; g.beginPath(); g.arc(bx + 22 * S, by + 22 * S, 14 * S, 0, Math.PI * 2); g.fill();
-      g.fillStyle = "#fff"; g.textAlign = "center"; g.font = "bold " + Math.round(15 * S) + "px Segoe UI, Arial";
-      g.fillText(String(o.i + 1), bx + 22 * S, by + 22.5 * S);
+      g.fillStyle = "#d71920"; g.beginPath(); g.arc(bx + 18 * S, by + 18 * S, 12 * S, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#fff"; g.textAlign = "center"; g.font = "bold " + Math.round(13 * S) + "px Segoe UI, Arial";
+      g.fillText(String(o.i + 1), bx + 18 * S, by + 18.5 * S);
       // savings + time
-      g.textAlign = "left"; g.fillStyle = "#16a34a"; g.font = "bold " + Math.round(17 * S) + "px Segoe UI, Arial";
+      g.textAlign = "left"; g.fillStyle = "#16a34a"; g.font = "bold " + Math.round(15 * S) + "px Segoe UI, Arial";
       var meta = [p.savingsUSD ? "$" + Number(p.savingsUSD).toLocaleString() + "/yr" : "", p.execTime ? p.execTime + " " + p.execUnit : ""].filter(Boolean).join("  \u00b7  ");
-      g.fillText(meta || "Idea " + (o.i + 1), bx + 44 * S, by + 22.5 * S);
+      g.fillText(meta || "Idea " + (o.i + 1), bx + 38 * S, by + 18.5 * S);
       // idea text
-      g.fillStyle = "#172033"; g.font = Math.round(15 * S) + "px Segoe UI, Arial"; g.textBaseline = "top";
-      var lh = 19 * S, maxLines = Math.max(1, Math.floor((boxH - 48 * S) / lh));
-      wrapLines(g, p.details, bw - 24 * S, maxLines).forEach(function(line, li){ g.fillText(line, bx + 12 * S, by + 42 * S + li * lh); });
+      g.fillStyle = "#172033"; g.font = bodyFont; g.textBaseline = "top";
+      o.lines.forEach(function(line, li){ g.fillText(line, bx + 12 * S, by + textTop + li * lh); });
       g.textBaseline = "middle";
     });
     // pins on top
@@ -625,6 +860,8 @@ var CONFIG = {
     return {
       token: CONFIG.token,
       submissionId: "EUR-" + stamp,
+      category: state.workshop ? "Workshop" : "General",
+      workshopCode: state.workshop ? state.workshop.code : "",
       submittedAt: d.toISOString(),
       name: state.name, email: state.email.trim().toLowerCase(),
       imageBase64: $("reviewImg").src.split(",")[1],
@@ -647,7 +884,11 @@ var CONFIG = {
     }
     // text/plain avoids a CORS preflight; the flow parses the body as JSON.
     fetch(CONFIG.flowUrl, { method:"POST", headers:{ "Content-Type":"text/plain;charset=UTF-8" }, body: JSON.stringify(payload) })
-      .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .then(function(r){
+        if (r.status === 409) throw new Error("this workshop is closed; choose General Ideas or ask for a new code");
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.text();
+      })
       .then(function(){
         try { localStorage.removeItem(DRAFT_KEY); } catch(e){}
         saveLocal(payload);
@@ -824,20 +1065,39 @@ var CONFIG = {
 
   /* ---------- Idea detail ---------- */
   var imgCache = {};
-  function openDetail(r, auth){
-    $("dTitle").textContent = r.IdeaID || "Idea";
-    $("dBadge").className = "badge " + badgeClass(r.Status); $("dBadge").textContent = statusOf(r.Status);
-    $("dText").textContent = r.IdeaDetails || "";
-    var d = toDate(r.Timestamp), grid = $("dGrid"); grid.textContent = "";
-    [["Submitted by", r.Name], ["Date", d ? d.toLocaleString(undefined, { day:"2-digit", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit" }) : ""],
-     ["Time to execute", r.ExecTime ? r.ExecTime + " " + (r.ExecUnit || "") : "-"], ["Est. savings / yr", Number(r.SavingsUSD) ? "$" + Number(r.SavingsUSD).toLocaleString() : "-"]]
-      .forEach(function(kv){ var x = document.createElement("div"), s = document.createElement("span"), b = document.createElement("b"); s.textContent = kv[0]; b.textContent = kv[1] || "-"; x.appendChild(s); x.appendChild(b); grid.appendChild(x); });
-    $("dImg").hidden = true; $("dImgMsg").hidden = false; $("dImgMsg").textContent = "Loading photo\u2026";
-    $("dSheet").hidden = false; $("dBg").hidden = false;
-    var id = r.IdeaID;
-    var showImg = function(src){ if ($("dTitle").textContent !== id) return; $("dImg").src = src; $("dImg").hidden = false; $("dImgMsg").hidden = true; };
+  function actualOf(r){ var v = r.ActualSavingsUSD; return v === null || v === undefined || String(v).trim() === "" || isNaN(Number(v)) ? null : Number(v); }
+  function reviewLine(r){
+    var av = actualOf(r), bits = [];
+    if (av != null) bits.push("Actual $" + av.toLocaleString() + "/yr \u2713");
+    if (r.ReviewedBy) bits.push("by " + String(r.ReviewedBy).split("@")[0]);
+    if (!bits.length && r.ReviewerComment) bits.push("Comment added");
+    return bits.join(" ") || "Not reviewed yet";
+  }
+  function detailRows(r){
+    var d = toDate(r.Timestamp), av = actualOf(r), rows = [
+      ["Submitted by", r.Name], ["Date", d ? d.toLocaleString(undefined, { day:"2-digit", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit" }) : ""],
+      ["Time to execute", r.ExecTime ? r.ExecTime + " " + (r.ExecUnit || "") : "-"], ["Est. savings / yr", Number(r.SavingsUSD) ? "$" + Number(r.SavingsUSD).toLocaleString() : "-"]];
+    if (String(r.WorkshopCode || "").trim()) rows.push(["Workshop", r.WorkshopCode]);
+    if (av != null) rows.push(["Actual savings / yr", "$" + av.toLocaleString()]);
+    if (r.ReviewedBy) rows.push(["Reviewed by", String(r.ReviewedBy).split("@")[0] + (toDate(r.ReviewedDate) ? " \u00b7 " + toDate(r.ReviewedDate).toLocaleDateString() : "")]);
+    if (r.ReviewerComment) rows.push(["Reviewer comment", r.ReviewerComment]);
+    return rows;
+  }
+  function fillGrid(grid, rows){
+    grid.textContent = "";
+    rows.forEach(function(kv){
+      var x = document.createElement("div"), s = document.createElement("span"), b = document.createElement("b");
+      s.textContent = kv[0]; b.textContent = kv[1] || "-"; x.appendChild(s); x.appendChild(b);
+      if (kv[0] === "Reviewer comment") x.style.gridColumn = "1/-1";
+      grid.appendChild(x);
+    });
+  }
+  // Loads an idea photo into img; isCurrent() guards against a newer request.
+  function loadPhoto(id, auth, img, msg, isCurrent){
+    img.hidden = true; msg.hidden = false; msg.textContent = "Loading photo\u2026";
+    var showImg = function(src){ if (!isCurrent()) return; img.src = src; img.hidden = false; msg.hidden = true; };
     if (imgCache[id]) { showImg(imgCache[id]); return; }
-    if (CONFIG.historyUrl.indexOf("http") !== 0) { $("dImgMsg").textContent = "Photo preview is not available."; return; }
+    if (CONFIG.historyUrl.indexOf("http") !== 0) { msg.textContent = "Photo preview is not available."; return; }
     var a = auth || getAuth() || {};
     // The flow returns the JPEG file itself; older versions returned base64 JSON.
     fetch(CONFIG.historyUrl, { method:"POST", headers:{ "Content-Type":"text/plain;charset=UTF-8" },
@@ -856,11 +1116,71 @@ var CONFIG = {
         }
         imgCache[id] = src; showImg(src);
       })
-      .catch(function(){ if ($("dTitle").textContent === id) $("dImgMsg").textContent = "Photo could not be loaded."; });
+      .catch(function(){ if (isCurrent()) msg.textContent = "Photo could not be loaded."; });
+  }
+  function openDetail(r, auth){
+    $("dTitle").textContent = r.IdeaID || "Idea";
+    $("dBadge").className = "badge " + badgeClass(r.Status); $("dBadge").textContent = statusOf(r.Status);
+    $("dText").textContent = r.IdeaDetails || "";
+    fillGrid($("dGrid"), detailRows(r));
+    $("dSheet").hidden = false; $("dBg").hidden = false;
+    var id = r.IdeaID;
+    loadPhoto(id, auth, $("dImg"), $("dImgMsg"), function(){ return !$("dSheet").hidden && $("dTitle").textContent === id; });
   }
   function closeDetail(){ $("dSheet").hidden = true; $("dBg").hidden = true; }
   $("dClose").addEventListener("click", closeDetail);
   $("dBg").addEventListener("click", closeDetail);
+
+  /* ---------- Reviewer: validate + actual savings ---------- */
+  var rvCurrent = null;
+  function syncReviewFields(){
+    var st = $("rvStatus").value;
+    $("rvDoneBox").hidden = st !== "Completed";
+    $("rvCommentReq").hidden = st !== "Rejected";
+    $("rvErr").textContent = "";
+  }
+  function openReview(r){
+    rvCurrent = r;
+    $("rvTitle").textContent = r.IdeaID;
+    $("rvBadge").className = "badge " + badgeClass(r.Status); $("rvBadge").textContent = statusOf(r.Status);
+    $("rvText").textContent = r.IdeaDetails || "";
+    fillGrid($("rvGrid"), detailRows(r).filter(function(kv){ return kv[0] !== "Reviewer comment"; }));
+    $("rvStatus").value = statusOf(r.Status) === "Submitted" ? "WIP" : statusOf(r.Status);
+    var av = actualOf(r);
+    $("rvActual").value = av != null ? av : (Number(r.SavingsUSD) || "");
+    $("rvValid").checked = av != null;
+    $("rvComment").value = r.ReviewerComment || "";
+    $("rvSave").disabled = false; $("rvSave").textContent = "Save review";
+    syncReviewFields();
+    $("rvSheet").hidden = false; $("rvBg").hidden = false;
+    var id = r.IdeaID;
+    loadPhoto(id, getRevAuth(), $("rvImg"), $("rvImgMsg"), function(){ return !$("rvSheet").hidden && rvCurrent && rvCurrent.IdeaID === id; });
+  }
+  function closeReview(){ $("rvSheet").hidden = true; $("rvBg").hidden = true; rvCurrent = null; }
+  $("rvStatus").addEventListener("change", syncReviewFields);
+  $("rvCancel").addEventListener("click", closeReview);
+  $("rvBg").addEventListener("click", closeReview);
+  $("rvSave").addEventListener("click", function(){
+    var r = rvCurrent; if (!r) return;
+    var st = $("rvStatus").value, comment = $("rvComment").value.trim(), actualTxt = String($("rvActual").value).trim();
+    var actual = st === "Completed" ? Number(actualTxt) : null;
+    if (st === "Completed") {
+      if (actualTxt === "" || isNaN(actual) || actual < 0) { $("rvErr").textContent = "Enter the actual savings (USD / year) for a completed idea."; return; }
+      if (!$("rvValid").checked) { $("rvErr").textContent = "Tick \u201cIdea validated\u201d to confirm you checked it."; return; }
+    }
+    if (st === "Rejected" && comment.length < 3) { $("rvErr").textContent = "Add a comment explaining why the idea is rejected."; return; }
+    var btn = $("rvSave"), a = getRevAuth();
+    btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Saving';
+    rev.saving = true;
+    postBoard({ action: "setstatus", ideaId: r.IdeaID, status: st, actualSavings: actual == null ? "" : actual, comment: comment }, a)
+      .then(function(){
+        r.Status = st; r.ActualSavingsUSD = actual == null ? "" : actual; r.ReviewerComment = comment;
+        r.ReviewedBy = a.email; r.ReviewedDate = new Date().toISOString();
+        closeReview(); renderRev(); renderWorkshops();
+      })
+      .catch(function(err){ $("rvErr").textContent = "Could not save (" + err.message + ")."; btn.disabled = false; btn.textContent = "Save review"; })
+      .then(function(){ rev.saving = false; });
+  });
 
   function fillSelect(sel, values, label, fmt){
     var cur = sel.value; sel.textContent = "";
@@ -878,11 +1198,12 @@ var CONFIG = {
 
   function applyFilters(){
     var rows = board.rows || [];
-    var q = $("fq").value.trim().toLowerCase(), st = $("fStatus").value, pe = $("fPerson").value, mo = $("fMonth").value;
+    var q = $("fq").value.trim().toLowerCase(), st = $("fStatus").value, pe = $("fPerson").value, mo = $("fMonth").value, fc = $("fCat").value;
     var out = rows.filter(function(r){
       if (st && statusOf(r.Status) !== st) return false;
       if (pe && String(r.Name || "").trim() !== pe) return false;
       if (mo && monthKey(toDate(r.Timestamp)) !== mo) return false;
+      if (fc && (String(r.WorkshopCode || "").trim() ? "Workshop" : "General") !== fc) return false;
       if (q && [r.IdeaID, r.IdeaDetails, r.Name].join(" ").toLowerCase().indexOf(q) < 0) return false;
       return true;
     });
@@ -913,6 +1234,7 @@ var CONFIG = {
       var c = document.createElement("div"); c.className = "h-card";
       var top = document.createElement("div"); top.className = "h-top";
       var id = document.createElement("span"); id.className = "h-id"; id.textContent = r.IdeaID || "";
+      if (String(r.WorkshopCode || "").trim()) { var wb = document.createElement("span"); wb.className = "cat ws"; wb.textContent = String(r.WorkshopCode).trim(); id.appendChild(wb); }
       var b = document.createElement("span"); b.className = "badge " + badgeClass(r.Status); b.textContent = statusOf(r.Status);
       top.appendChild(id); top.appendChild(b);
       var t = document.createElement("p"); t.className = "h-txt"; t.textContent = r.IdeaDetails || "";
@@ -921,7 +1243,8 @@ var CONFIG = {
       var d = toDate(r.Timestamp);
       var rest = [d ? d.toLocaleDateString(undefined, { day:"2-digit", month:"short", year:"numeric" }) : "",
         r.ExecTime ? r.ExecTime + " " + (r.ExecUnit || "") : "",
-        Number(r.SavingsUSD) ? "$" + Number(r.SavingsUSD).toLocaleString() : ""].filter(Boolean).join(" \u00b7 ");
+        Number(r.SavingsUSD) ? "Est. $" + Number(r.SavingsUSD).toLocaleString() : "",
+        actualOf(r) != null ? "Actual $" + actualOf(r).toLocaleString() + " \u2713" : ""].filter(Boolean).join(" \u00b7 ");
       m.appendChild(by); m.appendChild(document.createTextNode((r.Name && rest ? " \u00b7 " : "") + rest));
       c.appendChild(top); c.appendChild(t); c.appendChild(m); list.appendChild(c);
       c.tabIndex = 0; c.setAttribute("role", "button");
@@ -932,7 +1255,7 @@ var CONFIG = {
   }
 
   ["fq"].forEach(function(id){ $(id).addEventListener("input", applyFilters); });
-  ["fStatus","fPerson","fMonth","fSort"].forEach(function(id){ $(id).addEventListener("change", applyFilters); });
+  ["fStatus","fPerson","fMonth","fSort","fCat"].forEach(function(id){ $(id).addEventListener("change", applyFilters); });
   $("btnClear").addEventListener("click", function(){
     $("fq").value = ""; ["fStatus","fPerson","fMonth"].forEach(function(id){ $(id).value = ""; });
     $("fSort").value = "new"; applyFilters();
@@ -941,14 +1264,21 @@ var CONFIG = {
   document.addEventListener("visibilitychange", function(){ if (!document.hidden && !$("viewHist").hidden && getAuth()) loadBoard(); });
 
   /* ---------- Reviewer ---------- */
-  var rev = { rows:null, loadedAt:0, timer:null, saving:false };
+  var rev = { rows:null, loadedAt:0, timer:null, saving:false, role:"" };
   var REV_KEY = "irEurekaReviewer";
   function getRevAuth(){ try { return JSON.parse(localStorage.getItem(REV_KEY) || "null"); } catch(e){ return null; } }
   function setRevAuth(a){ try { if (a) localStorage.setItem(REV_KEY, JSON.stringify(a)); else localStorage.removeItem(REV_KEY); } catch(e){} }
+  function isHost(){ return rev.role === "host"; }
   function showRevState(){
     var a = getRevAuth();
     $("rLogin").hidden = !!a; $("rBox").hidden = !a;
-    if (a) { $("rWho").textContent = "Reviewer: " + a.email; } else if (!$("rMail").value) $("rMail").value = state.email || "";
+    if (a) {
+      var names = ((typeof wsState !== "undefined" && wsState.list) || []).map(function(w){ return w.Name || w.WorkshopCode; }).filter(Boolean);
+      $("rWho").textContent = isHost() ? "Workshop host: " + a.email : (rev.role === "admin" ? "Admin: " : "Reviewer: ") + a.email;
+      $("rScope").textContent = isHost() ? "Your workshop" + (names.length > 1 ? "s: " : ": ") + names.join(", ") + "." : "All i2V ideas, savings and progress.";
+      $("wsCreateBox").hidden = isHost();
+      $("wsPanelTitle").textContent = isHost() ? "My workshops" : "Workshops";
+    } else if (!$("rMail").value) $("rMail").value = state.email || "";
   }
   function loadRev(){
     var a = getRevAuth(); if (!a) { showRevState(); return; }
@@ -956,11 +1286,14 @@ var CONFIG = {
     var btn = $("btnRRefresh"); btn.disabled = true; btn.textContent = "Loading\u2026";
     postBoard({ action: "list" }, a)
       .then(function(d){
-        if (Array.isArray(d) || d.role !== "admin") { var e = new Error("Reviewer code is not correct"); e.auth = true; throw e; }
+        if (Array.isArray(d) || (d.role !== "admin" && d.role !== "host")) { var e = new Error("Email or code is not correct"); e.auth = true; throw e; }
+        rev.role = d.role;
         rev.rows = (d.rows || []).filter(function(r){ return r && r.IdeaID; });
+        if (Array.isArray(d.workshops)) wsState.list = d.workshops.filter(function(w){ return w && w.WorkshopCode; });
         rev.loadedAt = Date.now();
         $("rUpdated").textContent = "Updated " + new Date().toLocaleTimeString(undefined, { hour:"2-digit", minute:"2-digit" }) + ".";
         showRevState(); fillRevFilters(); renderRev();
+        if (Array.isArray(d.workshops)) renderWorkshops(); else loadWorkshops();
       })
       .catch(function(err){
         if (err.auth) { setRevAuth(null); rev.rows = null; showRevState(); $("rErr").textContent = err.message + "."; return; }
@@ -972,11 +1305,21 @@ var CONFIG = {
     var m = $("rMail").value.trim().toLowerCase(), c = $("rCode").value.trim();
     $("rErr").textContent = "";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { $("rErr").textContent = "Please enter a valid email."; return; }
-    if (!c) { $("rErr").textContent = "Please enter the reviewer code."; return; }
+    if (!c) { $("rErr").textContent = "Please enter the reviewer or host code."; return; }
     setRevAuth({ email: m, code: c }); loadRev();
   });
+  $("btnHostCode").addEventListener("click", function(){
+    var m = $("rMail").value.trim().toLowerCase(), btn = $("btnHostCode");
+    $("rErr").textContent = ""; $("rMsg").textContent = "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { $("rErr").textContent = "Enter your email first."; return; }
+    btn.disabled = true;
+    postBoard({ action: "sendhostcode" }, { email: m, code: "" })
+      .then(function(){ $("rMsg").textContent = "If you host an open workshop, the code is on its way to " + m + "."; })
+      .catch(function(err){ $("rErr").textContent = "Could not send the code (" + err.message + ")."; })
+      .then(function(){ btn.disabled = false; });
+  });
   $("rCode").addEventListener("keydown", function(e){ if (e.key === "Enter") $("btnRLogin").click(); });
-  $("btnRLogout").addEventListener("click", function(){ setRevAuth(null); rev.rows = null; $("rCode").value = ""; showRevState(); });
+  $("btnRLogout").addEventListener("click", function(){ setRevAuth(null); rev.rows = null; rev.role = ""; wsState.list = []; $("rCode").value = ""; showRevState(); });
   $("btnRRefresh").addEventListener("click", loadRev);
 
   function fillRevFilters(){
@@ -984,7 +1327,11 @@ var CONFIG = {
     fillSelect($("rStatus"), STATUSES, "All status");
     fillSelect($("rPerson"), uniq(rows.map(function(r){ return String(r.Name || "").trim(); })).sort(), "All people");
     fillSelect($("rMonth"), uniq(rows.map(function(r){ return monthKey(toDate(r.Timestamp)); })).sort().reverse(), "All months", monthLabel);
+    fillSelect($("rCat"), ["General", "Workshop"], "All categories");
+    fillSelect($("rWs"), uniq(rows.map(function(r){ return String(r.WorkshopCode || "").trim(); })).sort(), "All workshops");
   }
+  function catOf(r){ return String(r.WorkshopCode || "").trim() ? "Workshop" : "General"; }
+  ["rCat","rWs"].forEach(function(id){ $(id).addEventListener("change", renderRev); });
   ["rStatus","rPerson","rMonth"].forEach(function(id){ $(id).addEventListener("change", renderRev); });
   $("rq").addEventListener("input", renderRev);
 
@@ -1014,7 +1361,8 @@ var CONFIG = {
   function bars(box, items, opts){
     box.textContent = "";
     if (!items.length) { box.textContent = "No data yet."; return; }
-    var W = 420, H = 230, L = 44, B = 34, T = 26, max = Math.max.apply(null, items.map(function(i){ return i.v; })) || 1;
+    var grouped = items.some(function(i){ return i.v2 != null; });
+    var W = 420, H = 230, L = 44, B = 34, T = 26, max = Math.max.apply(null, items.map(function(i){ return Math.max(i.v, i.v2 || 0); })) || 1;
     var svg = el("svg", { viewBox:"0 0 " + W + " " + H, role:"img", "aria-label":opts.label });
     for (var g = 0; g <= 4; g++) {
       var y = T + (H - T - B) * (1 - g / 4);
@@ -1023,11 +1371,17 @@ var CONFIG = {
     }
     var bw = (W - L - 10) / items.length;
     items.forEach(function(i, k){
-      var h = (H - T - B) * i.v / max, x = L + k * bw + bw * 0.18, w = bw * 0.64;
-      var rect = el("rect", { x:x, y:H - B - h, width:w, height:Math.max(h, 0.5), rx:4, fill:i.c || "#d71920" });
-      rect.appendChild(el("title", {}, i.k + ": " + opts.fmt(i.v))); svg.appendChild(rect);
-      if (i.v) svg.appendChild(el("text", { x:x + w / 2, y:H - B - h - 4, "text-anchor":"middle", "font-size":11, "font-weight":600, fill:"#172033" }, opts.fmt(i.v)));
-      svg.appendChild(el("text", { x:x + w / 2, y:H - B + 16, "text-anchor":"middle", "font-size":11, fill:"#556176" }, i.k));
+      var h = (H - T - B) * i.v / max, x = L + k * bw + bw * 0.18, w = bw * (grouped ? 0.32 : 0.64);
+      var rect = el("rect", { x:x, y:H - B - h, width:w, height:Math.max(h, 0.5), rx:4, fill:i.c || "#d71920", "fill-opacity": grouped ? 0.45 : 1 });
+      rect.appendChild(el("title", {}, i.k + (grouped ? " (estimated)" : "") + ": " + opts.fmt(i.v))); svg.appendChild(rect);
+      if (i.v) svg.appendChild(el("text", { x:x + w / 2, y:H - B - h - 4, "text-anchor":"middle", "font-size":10.5, "font-weight":600, fill:"#172033" }, opts.fmt(i.v)));
+      if (grouped) {
+        var h2 = (H - T - B) * (i.v2 || 0) / max, x2 = x + w;
+        var r2 = el("rect", { x:x2, y:H - B - h2, width:w, height:Math.max(h2, 0.5), rx:4, fill:i.c || "#d71920" });
+        r2.appendChild(el("title", {}, i.k + " (actual): " + opts.fmt(i.v2 || 0))); svg.appendChild(r2);
+        if (i.v2) svg.appendChild(el("text", { x:x2 + w / 2, y:H - B - h2 - 4, "text-anchor":"middle", "font-size":10.5, "font-weight":700, fill:"#166534" }, opts.fmt(i.v2)));
+      }
+      svg.appendChild(el("text", { x:x + (grouped ? w : w / 2), y:H - B + 16, "text-anchor":"middle", "font-size":11, fill:"#556176" }, i.k));
     });
     box.appendChild(svg);
   }
@@ -1047,8 +1401,10 @@ var CONFIG = {
 
   function renderRev(){
     var all = rev.rows || [];
-    var q = $("rq").value.trim().toLowerCase(), st = $("rStatus").value, pe = $("rPerson").value, mo = $("rMonth").value;
+    var q = $("rq").value.trim().toLowerCase(), st = $("rStatus").value, pe = $("rPerson").value, mo = $("rMonth").value, ca = $("rCat").value, wc = $("rWs").value;
     var rows = all.filter(function(r){
+      if (ca && catOf(r) !== ca) return false;
+      if (wc && String(r.WorkshopCode || "").trim() !== wc) return false;
       if (st && statusOf(r.Status) !== st) return false;
       if (pe && String(r.Name || "").trim() !== pe) return false;
       if (mo && monthKey(toDate(r.Timestamp)) !== mo) return false;
@@ -1056,21 +1412,31 @@ var CONFIG = {
       return true;
     });
     // KPIs and charts follow the filters
-    var save = 0, people = {}, byStatus = {}, saveByStatus = {}, byMonth = {};
-    STATUSES.forEach(function(s){ byStatus[s] = 0; saveByStatus[s] = 0; });
+    var save = 0, actual = 0, estDone = 0, people = {}, byStatus = {}, saveByStatus = {}, actByStatus = {}, byMonth = {}, byWs = {};
+    STATUSES.forEach(function(s){ byStatus[s] = 0; saveByStatus[s] = 0; actByStatus[s] = 0; });
     rows.forEach(function(r){
       var s = statusOf(r.Status), v = Number(r.SavingsUSD) || 0, n = String(r.Name || "Unknown").trim() || "Unknown", m = monthKey(toDate(r.Timestamp));
+      var av = actualOf(r);
       save += v; byStatus[s]++; saveByStatus[s] += v;
+      if (av != null) { actual += av; actByStatus[s] += av; if (s === "Completed") estDone += v; }
       people[n] = people[n] || { v:0, s:0 }; people[n].v++; people[n].s += v;
       if (m) byMonth[m] = (byMonth[m] || 0) + 1;
+      var wk = String(r.WorkshopCode || "").trim(); if (wk) byWs[wk] = (byWs[wk] || 0) + (av != null ? av : v);
     });
     $("rkCount").textContent = rows.length; $("rkSave").textContent = money(save);
     $("rkDone").textContent = rows.length ? Math.round(byStatus.Completed / rows.length * 100) + "%" : "0%";
-    $("rkPeople").textContent = Object.keys(people).length;
+    $("rkActual").textContent = money(actual);
+    $("rkActualLbl").textContent = "Actual / yr" + (estDone ? " \u00b7 " + Math.round(actual / estDone * 100) + "% of est." : "");
     donut($("chStatus"), STATUSES.map(function(s){ return { k:s, v:byStatus[s], c:STATUS_COLOR[s] }; }));
     bars($("chMonth"), Object.keys(byMonth).sort().slice(-6).map(function(m){ return { k:monthLabel(m), v:byMonth[m], c:"#d71920" }; }), { label:"Ideas per month", fmt:function(v){ return String(Math.round(v)); } });
-    bars($("chSave"), STATUSES.map(function(s){ return { k:s, v:saveByStatus[s], c:STATUS_COLOR[s] }; }), { label:"Savings by status", fmt:money });
+    bars($("chSave"), STATUSES.map(function(s){ return { k:s, v:saveByStatus[s], c:STATUS_COLOR[s], v2:actByStatus[s] }; }), { label:"Savings by status", fmt:money, legend:["Estimated", "Actual"] });
+    var lg = document.createElement("div"); lg.className = "legend";
+    lg.innerHTML = '<span><i style="background:#6366f1;opacity:.45"></i>Estimated</span><span><i style="background:#6366f1"></i>Actual (validated)</span>';
+    $("chSave").appendChild(lg);
     hbars($("chPeople"), Object.keys(people).map(function(n){ return { k:n, v:people[n].v, s:people[n].s }; }).sort(function(a, b){ return b.v - a.v || b.s - a.s; }).slice(0, 6));
+    var wsItems = Object.keys(byWs).sort(function(a, b){ return byWs[b] - byWs[a]; }).slice(0, 6).map(function(k){ return { k:k.replace(/^WS-/, ""), v:byWs[k], c:"#172033" }; });
+    if (wsItems.length) bars($("chWs"), wsItems, { label:"Savings by workshop", fmt:money }); else $("chWs").textContent = "No workshop ideas yet.";
+    rev.filtered = rows.slice();
 
     // list with status editor
     rows.sort(function(a, b){ var da = toDate(a.Timestamp), db = toDate(b.Timestamp); return (db ? db.getTime() : 0) - (da ? da.getTime() : 0); });
@@ -1081,37 +1447,220 @@ var CONFIG = {
       var top = document.createElement("div"); top.className = "h-top";
       var id = document.createElement("span"); id.className = "h-id"; id.textContent = r.IdeaID;
       var b = document.createElement("span"); b.className = "badge " + badgeClass(r.Status); b.textContent = statusOf(r.Status);
+      var wkc = String(r.WorkshopCode || "").trim();
+      if (wkc) { var cb = document.createElement("span"); cb.className = "cat ws"; cb.textContent = wkc; id.appendChild(cb); }
       top.appendChild(id); top.appendChild(b);
       var t = document.createElement("p"); t.className = "h-txt"; t.textContent = r.IdeaDetails || "";
       var m = document.createElement("div"); m.className = "h-meta";
       var d = toDate(r.Timestamp);
-      m.textContent = [r.Name, d ? d.toLocaleDateString(undefined, { day:"2-digit", month:"short", year:"numeric" }) : "", r.ExecTime ? r.ExecTime + " " + (r.ExecUnit || "") : "", Number(r.SavingsUSD) ? "$" + Number(r.SavingsUSD).toLocaleString() : ""].filter(Boolean).join(" \u00b7 ");
+      m.textContent = [r.Name, d ? d.toLocaleDateString(undefined, { day:"2-digit", month:"short", year:"numeric" }) : "", r.ExecTime ? r.ExecTime + " " + (r.ExecUnit || "") : "", Number(r.SavingsUSD) ? "Est. $" + Number(r.SavingsUSD).toLocaleString() : ""].filter(Boolean).join(" \u00b7 ");
+      var rvLine = reviewLine(r);
       var ed = document.createElement("div"); ed.className = "r-row";
-      var sel = document.createElement("select"); sel.setAttribute("aria-label", "Status for " + r.IdeaID);
-      STATUSES.forEach(function(s){ var o = document.createElement("option"); o.value = s; o.textContent = s; sel.appendChild(o); });
-      sel.value = statusOf(r.Status);
+      var info = document.createElement("span"); info.className = "h-meta"; info.textContent = rvLine;
+      if (actualOf(r) != null) info.style.color = "#166534";
       var act = document.createElement("span"); act.style.display = "flex"; act.style.gap = "6px";
       var view = document.createElement("button"); view.type = "button"; view.className = "btn ghost r-save"; view.textContent = "View";
-      var save = document.createElement("button"); save.type = "button"; save.className = "btn primary r-save"; save.textContent = "Update"; save.disabled = true;
-      sel.addEventListener("change", function(){ save.disabled = sel.value === statusOf(r.Status); });
+      var save = document.createElement("button"); save.type = "button"; save.className = "btn primary r-save"; save.textContent = "Review";
       view.addEventListener("click", function(){ openDetail(r, getRevAuth()); });
-      save.addEventListener("click", function(){ setStatus(r, sel.value, save, b); });
-      ed.appendChild(sel); act.appendChild(view); act.appendChild(save); ed.appendChild(act);
+      save.addEventListener("click", function(){ openReview(r); });
+      ed.appendChild(info); act.appendChild(view); act.appendChild(save); ed.appendChild(act);
       c.appendChild(top); c.appendChild(t); c.appendChild(m); c.appendChild(ed); list.appendChild(c);
     });
   }
 
-  function setStatus(r, value, btn, badge){
-    rev.saving = true; btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Saving';
-    $("rListErr").textContent = "";
-    postBoard({ action: "setstatus", ideaId: r.IdeaID, status: value }, getRevAuth())
-      .then(function(){
-        r.Status = value; badge.className = "badge " + badgeClass(value); badge.textContent = value;
-        btn.textContent = "Saved"; renderRev();
-      })
-      .catch(function(err){ $("rListErr").textContent = "Could not update " + r.IdeaID + " (" + err.message + ")."; btn.disabled = false; btn.textContent = "Update"; })
-      .then(function(){ rev.saving = false; });
+  /* -- CSV export of the filtered ideas -- */
+  $("btnCsv").addEventListener("click", function(){
+    var rows = rev.filtered || [];
+    if (!rows.length) { $("rListErr").textContent = "Nothing to export for these filters."; return; }
+    var cols = ["IdeaID","Timestamp","Name","Category","WorkshopCode","IdeaDetails","ExecTime","ExecUnit","SavingsUSD","Status","ActualSavingsUSD","ReviewerComment","ReviewedBy","ReviewedDate"];
+    var esc = function(v){ v = v == null ? "" : String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+    var lines = [cols.join(",")].concat(rows.map(function(r){
+      return cols.map(function(k){ return esc(k === "Category" ? catOf(r) : k === "Status" ? statusOf(r.Status) : r[k]); }).join(",");
+    }));
+    var tag = $("rWs").value || $("rCat").value || "all";
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], { type:"text/csv;charset=utf-8" }));
+    a.download = "IR_Eureka_ideas_" + tag + "_" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+
+  /* -- Workshops (reviewer) -- */
+  var wsState = { list: [] };
+  function loadWorkshops(){
+    var a = getRevAuth(); if (!a) return;
+    postBoard({ action: "workshops" }, a)
+      .then(function(d){ wsState.list = Array.isArray(d) ? d : []; renderWorkshops(); })
+      .catch(function(err){ $("wsAdminErr").textContent = "Could not load workshops (" + err.message + ")."; });
   }
+  function renderWorkshops(){
+    var box = $("wsList"); box.textContent = "";
+    var ideas = rev.rows || [];
+    var list = wsState.list.slice().sort(function(a, b){ return String(b.Date || "").localeCompare(String(a.Date || "")); });
+    if (!list.length) { var p = document.createElement("p"); p.className = "sub"; p.textContent = isHost() ? "No workshops assigned to you." : "No workshops yet. Create one above before the session."; box.appendChild(p); return; }
+    list.forEach(function(w){
+      var code = String(w.WorkshopCode || ""), mine = ideas.filter(function(r){ return String(r.WorkshopCode || "").trim() === code; });
+      var save = mine.reduce(function(s, r){ return s + (Number(r.SavingsUSD) || 0); }, 0);
+      var people = uniq(mine.map(function(r){ return String(r.Name || "").trim(); })).length;
+      var closed = /closed/i.test(w.Status);
+      var c = document.createElement("div"); c.className = "h-card ws-item"; c.style.cursor = "default";
+      var info = document.createElement("div");
+      var top = document.createElement("div"); top.className = "h-top";
+      var id = document.createElement("span"); id.className = "h-id"; id.textContent = code;
+      var st = document.createElement("span"); st.className = "badge " + (closed ? "b-rejected" : "b-completed"); st.textContent = closed ? "Closed" : "Active";
+      top.appendChild(id); top.appendChild(st);
+      var meta = document.createElement("div"); meta.className = "h-meta";
+      meta.textContent = [w.Name, dayKey(w.Date) || w.Date, w.Location, w.Facilitator].filter(Boolean).join(" \u00b7 ");
+      var host = document.createElement("div"); host.className = "h-meta";
+      host.textContent = w.HostEmail ? "Host: " + w.HostEmail : "No host assigned";
+      var kpi = document.createElement("div"); kpi.className = "h-meta"; kpi.style.color = "#172033";
+      kpi.textContent = mine.length + " ideas \u00b7 " + money(save) + "/yr \u00b7 " + people + " participants";
+      info.appendChild(top); info.appendChild(meta); info.appendChild(host); info.appendChild(kpi);
+      var act = document.createElement("span"); act.style.display = "flex"; act.style.gap = "6px"; act.style.flexWrap = "wrap";
+      var view = document.createElement("button"); view.type = "button"; view.className = "btn ghost r-save"; view.textContent = "Show ideas";
+      view.addEventListener("click", function(){ $("rCat").value = ""; $("rWs").value = code; renderRev(); $("rList").scrollIntoView({ behavior:"smooth" }); });
+      var tog = document.createElement("button"); tog.type = "button"; tog.className = "btn r-save"; tog.textContent = closed ? "Reopen" : "Close";
+      tog.addEventListener("click", function(){
+        tog.disabled = true;
+        postBoard({ action: "closeworkshop", workshopCode: code, status: closed ? "Active" : "Closed" }, getRevAuth())
+          .then(function(){ w.Status = closed ? "Active" : "Closed"; renderWorkshops(); })
+          .catch(function(err){ $("wsAdminErr").textContent = "Could not update " + code + " (" + err.message + ")."; tog.disabled = false; });
+      });
+      var folder = document.createElement("a"); folder.className = "btn ghost r-save"; folder.textContent = "Open folder";
+      folder.href = encodeURI(CONFIG.wsFolderUrl + code); folder.target = "_blank"; folder.rel = "noopener";
+      act.appendChild(view); act.appendChild(folder); act.appendChild(tog);
+      if (!isHost()) {
+        var hb = document.createElement("button"); hb.type = "button"; hb.className = "btn ghost r-save"; hb.textContent = w.HostEmail ? "Change host" : "Add host";
+        hb.addEventListener("click", function(){
+          var e = (prompt("Host email for " + code + " (a new host code will be emailed):", w.HostEmail || "") || "").trim().toLowerCase();
+          if (!e) return;
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) { $("wsAdminErr").textContent = "That email is not valid."; return; }
+          hb.disabled = true;
+          postBoard({ action: "sethost", workshopCode: code, hostEmail: e, name: w.Name || code }, getRevAuth())
+            .then(function(){ w.HostEmail = e; $("wsAdminErr").textContent = ""; renderWorkshops(); })
+            .catch(function(err){ $("wsAdminErr").textContent = "Could not set the host (" + err.message + ")."; hb.disabled = false; });
+        });
+        act.appendChild(hb);
+      }
+      c.appendChild(info); c.appendChild(act); box.appendChild(c);
+    });
+  }
+  function makeCode(name, date){
+    var letters = String(name || "").toUpperCase().replace(/[^A-Z0-9]+/g, "").slice(0, 6) || "WS";
+    var d = date ? date.slice(5, 7) + date.slice(8, 10) : pad(new Date().getMonth() + 1) + pad(new Date().getDate());
+    return "WS-" + letters + "-" + d;
+  }
+  $("nwDate").value = new Date().toISOString().slice(0, 10);
+  $("btnNewWs").addEventListener("click", function(){
+    var name = $("nwName").value.trim(), date = $("nwDate").value, host = $("nwHost").value.trim().toLowerCase(), btn = $("btnNewWs");
+    $("wsAdminErr").textContent = ""; $("wsNew").hidden = true;
+    if (name.length < 3) { $("wsAdminErr").textContent = "Enter a workshop name."; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(host)) { $("wsAdminErr").textContent = "Enter the host email (the host gets access to this workshop)."; return; }
+    var base = makeCode(name, date), attempt = 0;
+    btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Creating';
+    (function tryCode(){
+      var code = attempt ? base + "-" + (attempt + 1) : base;
+      postBoard({ action: "createworkshop", workshopCode: code, name: name, date: date, location: $("nwLoc").value.trim(), facilitator: $("nwFac").value.trim(), hostEmail: host }, getRevAuth())
+        .then(function(){
+          $("wsNewCode").textContent = code; $("wsNew").hidden = false; $("wsCopyMsg").textContent = "";
+          $("wsNewHost").textContent = "Host access code emailed to " + host + ". Folder: Workshop Ideas / " + code;
+          $("nwName").value = ""; $("nwLoc").value = ""; $("nwFac").value = ""; $("nwHost").value = "";
+          wsState.list.push({ WorkshopCode: code, Name: name, Date: date, Location: "", Status: "Active", HostEmail: host });
+          renderWorkshops(); loadWorkshops(); fillRevFilters();
+          btn.disabled = false; btn.textContent = "Create workshop code";
+        })
+        .catch(function(err){
+          if (/409/.test(err.message) && attempt < 8) { attempt++; tryCode(); return; }
+          $("wsAdminErr").textContent = "Could not create the workshop (" + err.message + ").";
+          btn.disabled = false; btn.textContent = "Create workshop code";
+        });
+    })();
+  });
+  $("btnCopyWs").addEventListener("click", function(){
+    var code = $("wsNewCode").textContent;
+    var msg = "IR Eureka workshop\nOpen " + location.href.split("#")[0].split("?")[0] + "\nChoose Workshop and enter code: " + code;
+    try {
+      navigator.clipboard.writeText(msg).then(function(){ $("wsCopyMsg").textContent = "Copied."; }, function(){ $("wsCopyMsg").textContent = "Copy not allowed. Select the code manually."; });
+    } catch(e){ $("wsCopyMsg").textContent = "Copy not allowed. Select the code manually."; }
+  });
+
+  /* ---------- Full-screen zoom viewer (pinch, pan, double-tap, wheel) ---------- */
+  var zv = { s:1, x:0, y:0, fit:1, pts:{}, last:null, tap:0, open:false };
+  function zvApply(){
+    $("zvImg").style.transform = "translate(" + zv.x + "px," + zv.y + "px) scale(" + zv.s + ")";
+    $("zvPct").textContent = Math.round(zv.s / zv.fit * 100) + "%";
+  }
+  function zvClamp(){
+    var img = $("zvImg"), W = innerWidth, H = innerHeight, w = img.naturalWidth * zv.s, h = img.naturalHeight * zv.s;
+    zv.x = w <= W ? (W - w) / 2 : Math.min(0, Math.max(W - w, zv.x));
+    zv.y = h <= H ? (H - h) / 2 : Math.min(0, Math.max(H - h, zv.y));
+  }
+  function zvZoomAt(ns, cx, cy){
+    ns = Math.max(zv.fit, Math.min(zv.fit * 5, ns));
+    zv.x = cx - (cx - zv.x) * ns / zv.s; zv.y = cy - (cy - zv.y) * ns / zv.s; zv.s = ns;
+    zvClamp(); zvApply();
+  }
+  function zvFitNow(){
+    var img = $("zvImg");
+    zv.fit = Math.min(innerWidth / img.naturalWidth, innerHeight / img.naturalHeight) || 1;
+    zv.s = zv.fit; zvClamp(); zvApply();
+  }
+  function openZoom(src){
+    if (!src) return;
+    var img = $("zvImg");
+    img.onload = zvFitNow; img.src = src;
+    $("zv").hidden = false; zv.open = true; zv.pts = {};
+    document.body.style.overflow = "hidden";
+    if (img.complete && img.naturalWidth) zvFitNow();
+    try { history.pushState({ zv:1 }, ""); } catch(e){}
+  }
+  function closeZoom(fromBack){
+    if (!zv.open) return;
+    zv.open = false; $("zv").hidden = true; document.body.style.overflow = "";
+    if (!fromBack) { try { if (history.state && history.state.zv) history.back(); } catch(e){} }
+  }
+  ["dImg", "rvImg", "reviewImg"].forEach(function(id){
+    $(id).addEventListener("click", function(){ openZoom(this.src); });
+  });
+  var zvEl = $("zv");
+  zvEl.addEventListener("pointerdown", function(e){
+    if (e.target.tagName === "BUTTON") return;
+    zvEl.setPointerCapture(e.pointerId);
+    zv.pts[e.pointerId] = { x:e.clientX, y:e.clientY };
+    var ids = Object.keys(zv.pts);
+    if (ids.length === 1) {
+      var now = Date.now();
+      if (now - zv.tap < 300) zvZoomAt(zv.s > zv.fit * 1.2 ? zv.fit : zv.fit * 2.5, e.clientX, e.clientY);
+      zv.tap = now;
+    }
+    zv.last = null;
+  });
+  zvEl.addEventListener("pointermove", function(e){
+    if (!zv.pts[e.pointerId]) return;
+    var prev = zv.pts[e.pointerId]; zv.pts[e.pointerId] = { x:e.clientX, y:e.clientY };
+    var ids = Object.keys(zv.pts);
+    if (ids.length >= 2) {
+      var a = zv.pts[ids[0]], b = zv.pts[ids[1]];
+      var dist = Math.hypot(a.x - b.x, a.y - b.y), cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+      if (zv.last) {
+        zv.x += cx - zv.last.cx; zv.y += cy - zv.last.cy;
+        zvZoomAt(zv.s * dist / zv.last.dist, cx, cy);
+      }
+      zv.last = { dist:dist, cx:cx, cy:cy };
+    } else {
+      zv.x += e.clientX - prev.x; zv.y += e.clientY - prev.y; zvClamp(); zvApply();
+    }
+  });
+  function zvUp(e){ delete zv.pts[e.pointerId]; zv.last = null; }
+  zvEl.addEventListener("pointerup", zvUp);
+  zvEl.addEventListener("pointercancel", zvUp);
+  zvEl.addEventListener("wheel", function(e){ e.preventDefault(); zvZoomAt(zv.s * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX, e.clientY); }, { passive:false });
+  $("zvIn").addEventListener("click", function(){ zvZoomAt(zv.s * 1.5, innerWidth / 2, innerHeight / 2); });
+  $("zvOut").addEventListener("click", function(){ zvZoomAt(zv.s / 1.5, innerWidth / 2, innerHeight / 2); });
+  $("zvFit").addEventListener("click", zvFitNow);
+  $("zvClose").addEventListener("click", function(){ closeZoom(false); });
+  document.addEventListener("keydown", function(e){ if (zv.open && e.key === "Escape") closeZoom(false); });
+  window.addEventListener("popstate", function(){ if (zv.open) closeZoom(true); });
+  window.addEventListener("resize", function(){ if (zv.open) zvFitNow(); });
 })();
 </script>
 </body>
