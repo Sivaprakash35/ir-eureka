@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d71920">
+<title>IR Eureka – Safety &amp; Facilities</title>
+<style>
+:root{color-scheme:light;--red:#d71920;--red-soft:#fff1f2;--red-line:#f5c2c5;--ink:#172033;--slate:#556176;--muted:#7b8494;--line:#dde2e8;--canvas:#f4f6f8;--card:#fff;--green:#16a34a;--shadow:0 8px 28px rgba(23,32,51,.12);--shadow-sm:0 2px 10px rgba(23,32,51,.06);font-family:"Segoe UI",Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--canvas);color:var(--ink);-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer}[hidden]{display:none!important}
+img{max-width:100%}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.header-inner{max-width:1100px;margin:0 auto;padding:10px clamp(14px,4vw,24px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ir-logo{height:32px;display:block}
+.brand{padding-left:14px;border-left:1px solid var(--line)}
+.brand h1{margin:0;font-size:18px;letter-spacing:-.3px}.brand p{margin:0;font-size:12px;color:var(--slate)}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav button,.nav a{border:0;background:transparent;color:var(--slate);font-weight:650;font-size:13.5px;padding:9px 14px;border-radius:8px;text-decoration:none}
+.nav button:hover,.nav a:hover{background:#f1f3f6;color:var(--ink)}
+.nav button.active{background:var(--ink);color:#fff}
+main{max-width:760px;width:100%;margin:0 auto;padding:clamp(14px,4vw,24px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,4vw,22px);box-shadow:var(--shadow-sm);margin-bottom:14px}
+h2{margin:0 0 6px;font-size:20px}h3{margin:0 0 8px;font-size:16px}
+.sub{margin:0 0 14px;color:var(--slate);font-size:14px;line-height:1.45}
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kind{display:flex;flex-direction:column;gap:3px;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-align:left}
+.kind b{font-size:15.5px}.kind small{font-size:12px;color:var(--slate)}
+.kind.on{border-color:var(--red);background:var(--red-soft)}
+.btn{height:46px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:600}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}.btn.primary:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{height:36px;padding:0 12px;font-size:13.5px}.btn.ghost{background:transparent}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.row .btn{flex:1;min-width:120px}
+.danger{display:flex;gap:10px;align-items:flex-start;background:#fef2f2;border:1px solid #fca5a5;color:#7f1d1d;padding:10px 12px;border-radius:10px;font-size:13.5px;margin-bottom:12px}
+.modebar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--ink);color:#fff;font-size:13.5px}
+.linkbtn{border:0;background:none;color:#f5c2c5;font-weight:700;font-size:13px;padding:4px}
+label{display:block;font-size:13px;font-weight:600;color:var(--slate);margin:12px 0 5px}label em{color:var(--red);font-style:normal}
+input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+textarea{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:var(--red);font-size:12.5px;min-height:16px;margin-top:4px}.ok{color:#166534;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{--tc:#64748b;border:1.5px solid var(--tc);color:var(--tc);background:#fff;border-radius:999px;padding:6px 12px;font:600 13.5px "Segoe UI",system-ui,sans-serif;min-height:36px}
+.chip.on{background:var(--tc);color:#fff}
+.chip.static{display:inline-block;min-height:0;padding:1px 8px;font-size:11.5px;cursor:default;background:color-mix(in srgb,var(--tc) 10%,#fff);margin-right:4px}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:600;color:var(--ink);font-size:14px}.chk input{width:20px;height:20px}
+.stage{position:relative;width:100%;border-radius:12px;overflow:hidden;background:#000;user-select:none;-webkit-user-select:none;margin-top:8px;cursor:crosshair}
+.stage img{display:block;width:100%;height:auto}
+.mark{position:absolute;width:30px;height:30px;border:4px solid var(--red);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 0 2px #fff}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:650;white-space:nowrap;background:#eef2ff;color:#3730a3}
+.badge.s-open{background:#fef3c7;color:#92400e}.badge.s-done{background:#d1fae5;color:#065f46}.badge.s-rej{background:#fee2e2;color:#991b1b}
+.h-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);display:grid;gap:6px;cursor:pointer;margin-bottom:8px}
+.h-card:hover{border-color:var(--red-line)}
+.h-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.h-id{font-family:Consolas,monospace;font-size:12.5px;color:var(--slate)}.h-txt{margin:0;font-size:14.5px}.h-meta{font-size:12.5px;color:var(--muted)}
+.overdue{color:var(--red);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);text-align:center}
+.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--slate)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:10px}
+.filters select,.filters input{height:42px;padding:0 10px;font-size:14.5px}
+.tabs{display:flex;gap:6px;margin:0 0 12px}.tabs button{flex:1}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.who{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;font-size:13.5px;color:var(--slate)}
+.sheet-bg{position:fixed;inset:0;background:rgba(10,14,22,.5);z-index:40}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--card);border-radius:18px 18px 0 0;max-height:92vh;overflow:auto;padding:8px clamp(16px,4vw,24px) calc(18px + env(safe-area-inset-bottom));box-shadow:var(--shadow);max-width:760px;margin:0 auto}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:6px auto 12px}
+.d-img{margin:10px 0;min-height:90px;display:grid;place-items:center;background:var(--canvas);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.d-img img{width:100%;height:auto;display:block}
+.d-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.d-grid div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.d-grid span{display:block;font-size:12px;color:var(--muted)}.d-grid b{font-size:14.5px;word-break:break-word}
+.pchip{display:inline-flex;align-items:center;gap:6px;background:#eef2ff;color:#3730a3;border-radius:999px;padding:4px 6px 4px 12px;font-size:13px;margin:3px 4px 0 0}
+.pchip button{border:0;background:rgba(55,48,163,.15);color:#3730a3;border-radius:50%;width:20px;height:20px;line-height:18px;padding:0}
+.hits{border:1px solid var(--line);border-radius:10px;margin-top:4px;overflow:hidden}
+.hit{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fff;padding:9px 12px;font-size:14px}
+.hit:last-child{border-bottom:0}.hit:hover{background:var(--red-soft)}.hit small{display:block;color:var(--muted)}
+.codebox{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:10px 0;padding:12px 14px;border-radius:12px;background:var(--red-soft);border:1px solid var(--red-line)}
+.codebox b{font-family:Consolas,monospace;font-size:24px;letter-spacing:1px;color:var(--red)}
+.spinner{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:inline-block;animation:sp .8s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.center{text-align:center}.done-ic{width:74px;height:74px;border-radius:50%;background:var(--green);display:grid;place-items:center;margin:6px auto 12px}
+.ids{font-family:Consolas,monospace;font-size:14px;background:var(--canvas);border:1px solid var(--line);padding:10px;border-radius:10px;margin:12px 0;word-break:break-all}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:560px){.brand{border-left:0;padding-left:0}.nav{margin-left:0;width:100%}.nav>*{flex:1;text-align:center;padding:9px 6px}.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="header-inner">
+  <img class="ir-logo" src="ir-logo.png" alt="Ingersoll Rand">
+  <div class="brand"><h1>IR Eureka</h1><p>Safety &amp; Facilities &middot; See it. Report it.</p></div>
+  <nav class="nav" aria-label="Main">
+    <button type="button" class="active" id="tabNew">Report</button>
+    <button type="button" id="tabRev">Reviewer</button>
+    <a href="./" id="lnkIdeas">i2V Ideas</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- ================= REPORT ================= -->
+<div id="viewNew">
+  <section class="card" id="formCard">
+    <h2>What would you like to report?</h2>
+    <div class="kinds" role="radiogroup" aria-label="Report type">
+      <button type="button" class="kind" id="kindEhs" data-kind="ehs"><b>Safety concern</b><small>EHS: unsafe condition, near miss, injury</small></button>
+      <button type="button" class="kind" id="kindFac" data-kind="facilities"><b>Facility issue</b><small>Building, utilities, housekeeping</small></button>
+    </div>
+
+    <div id="ehsExtra" hidden>
+      <div class="danger" role="note"><span aria-hidden="true">&#9888;</span><span id="emergencyTxt"></span></div>
+      <div class="modebar" id="sessBar" hidden><span id="sessTxt"></span><button type="button" class="linkbtn" id="btnSessLeave">Leave session</button></div>
+      <div id="sessJoin">
+        <label for="sessCode">Part of a review session? (Monthly / BPS review / Audit)</label>
+        <div class="two" style="grid-template-columns:1fr auto"><input id="sessCode" placeholder="Session code (optional)" autocapitalize="characters" autocomplete="off"><button type="button" class="btn" id="btnSessJoin">Join</button></div>
+        <p class="err" id="sessErr"></p>
+      </div>
+    </div>
+
+    <div class="two">
+      <div><label for="fName">Your name <em>*</em></label><input id="fName" autocomplete="name"></div>
+      <div><label for="fEmail">Your email <em>*</em></label><input id="fEmail" type="email" inputmode="email" autocomplete="email"></div>
+    </div>
+
+    <label>Photo (optional) &mdash; tap the photo to mark the spot</label>
+    <div class="row" style="margin-top:0"><button type="button" class="btn" id="btnCamera">Take photo</button><button type="button" class="btn" id="btnUpload">Choose photo</button><button type="button" class="btn ghost" id="btnNoPhoto" hidden>Remove photo</button></div>
+    <input type="file" id="fileCamera" accept="image/*" capture="environment" hidden>
+    <input type="file" id="fileUpload" accept="image/*" hidden>
+    <div class="stage" id="stage" hidden><img id="photo" alt="Report photo"></div>
+    <p class="err" id="photoErr"></p>
+
+    <label id="catLbl">Category <em>*</em></label><div class="chips" id="cats" role="radiogroup" aria-labelledby="catLbl"></div>
+    <label id="sevLbl">Severity <em>*</em></label><div class="chips" id="sevs" role="radiogroup" aria-labelledby="sevLbl"></div>
+    <label class="chk" id="dangerRow" hidden><input type="checkbox" id="fDanger"> Immediate danger (alerts the EHS owner right away)</label>
+    <label for="fLoc">Location <em>*</em></label><input id="fLoc" placeholder="Plant / area / line / bay" maxlength="120">
+    <label for="fDesc">What did you see? <em>*</em></label><textarea id="fDesc" maxlength="1000"></textarea>
+    <p class="err" id="formErr"></p>
+    <div class="row"><button type="button" class="btn primary" id="btnSubmit">Submit report</button></div>
+  </section>
+
+  <section class="card center" id="doneCard" hidden>
+    <div class="done-ic"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+    <h2>Report sent</h2>
+    <p class="sub" id="doneTxt">The responsible person has been notified.</p>
+    <div class="ids" id="doneId"></div>
+    <div class="row"><button type="button" class="btn primary" id="btnAnother">Submit another</button></div>
+  </section>
+
+  <section class="card" id="localCard" hidden>
+    <h3>Sent from this device</h3><div id="localList"></div>
+  </section>
+</div>
+
+<!-- ================= REVIEWER ================= -->
+<div id="viewRev" hidden>
+  <section class="card" id="rLogin">
+    <h2>Reviewer sign-in</h2>
+    <p class="sub">For the Facilities owner and the EHS owner. Use the reviewer code you were given.</p>
+    <label for="rKind">Area</label>
+    <select id="rKind"><option value="ehs">Safety concerns (EHS)</option><option value="facilities">Facility issues</option></select>
+    <label for="rMail">Your email</label><input id="rMail" type="email" inputmode="email" autocomplete="email">
+    <label for="rCode">Reviewer code</label><input id="rCode" type="password" autocomplete="off">
+    <p class="err" id="rErr"></p>
+    <div class="row"><button type="button" class="btn primary" id="btnRLogin">Sign in</button></div>
+  </section>
+
+  <div id="rBox" hidden>
+    <div class="who"><span id="rWho"></span><span><button type="button" class="btn sm" id="btnRRefresh">Refresh</button> <button type="button" class="btn sm ghost" id="btnRLogout">Sign out</button></span></div>
+    <div class="tabs" id="rTabs"><button type="button" class="btn on" id="rtReports">Reports</button><button type="button" class="btn" id="rtSessions" hidden>Review sessions</button></div>
+    <p class="err" id="rListErr"></p>
+
+    <div id="paneReports">
+      <div class="kpis"><div class="kpi"><b id="kOpen">0</b><span>Open</span></div><div class="kpi"><b id="kHigh">0</b><span>High / Critical open</span></div><div class="kpi"><b id="kOver">0</b><span>Overdue</span></div><div class="kpi"><b id="kAll">0</b><span>Total</span></div></div>
+      <div class="filters"><input type="search" id="qText" placeholder="Search"><select id="qStatus"></select><select id="qSev"></select><select id="qSess"></select></div>
+      <div id="rList"></div>
+    </div>
+
+    <div id="paneSessions" hidden>
+      <section class="card">
+        <h3>New review session</h3>
+        <div class="two"><div><label for="nsType">Type</label><select id="nsType"></select></div><div><label for="nsDate">Date</label><input type="date" id="nsDate"></div></div>
+        <label for="nsTitle">Title</label><input id="nsTitle" placeholder="e.g. BPS review - Dec 2026" maxlength="100">
+        <div class="two"><div><label for="nsArea">Area</label><input id="nsArea" maxlength="80"></div><div><label for="nsLead">Lead</label><input id="nsLead" maxlength="80"></div></div>
+        <label for="nsFind">Participants &mdash; search the company directory</label>
+        <input id="nsFind" placeholder="Type a name or email (min 2 letters)" autocomplete="off">
+        <div class="hits" id="nsHits" hidden></div>
+        <div id="nsChips"></div>
+        <div class="row" style="margin-top:6px"><button type="button" class="btn sm" id="btnAddMail">Add typed email</button><button type="button" class="btn sm" id="btnLastPart">Reuse last session's participants</button></div>
+        <label for="nsNotes">Notes (optional)</label><input id="nsNotes" maxlength="200">
+        <p class="err" id="nsErr"></p>
+        <div class="row"><button type="button" class="btn primary" id="btnCreateSess">Create session and invite</button></div>
+        <div class="codebox" id="nsDone" hidden><span>Session code</span><b id="nsCode"></b><button type="button" class="btn sm" id="btnCopyLink">Copy link</button><small class="ok" id="nsMsg"></small></div>
+      </section>
+      <div id="sList"></div>
+    </div>
+  </div>
+</div>
+</main>
+<footer>IR Eureka &middot; Safety &amp; Facilities</footer>
+
+<div class="sheet-bg" id="dBg" hidden></div>
+<div class="sheet" id="dSheet" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
+  <div class="grab"></div>
+  <div class="h-top"><h3 id="dTitle"></h3><span class="badge" id="dBadge"></span></div>
+  <div class="d-img"><span class="h-meta" id="dImgMsg">No photo</span><img id="dImg" alt="Report photo" hidden></div>
+  <p class="h-txt" id="dText"></p>
+  <div class="d-grid" id="dGrid"></div>
+  <div id="dEdit">
+    <label for="eStatus">Status</label><select id="eStatus"></select>
+    <div class="two"><div><label for="eAssign">Assigned to (name or email)</label><input id="eAssign" maxlength="80"></div><div><label for="eDue">Due date</label><input type="date" id="eDue"></div></div>
+    <label for="eNote" id="eNoteLbl">Closure / action note</label><textarea id="eNote" maxlength="600" style="min-height:70px"></textarea>
+    <p class="err" id="eErr"></p>
+    <div class="row"><button type="button" class="btn primary" id="btnESave">Save</button><button type="button" class="btn ghost" id="btnEClose">Close</button></div>
+  </div>
+</div>
+
+<script>
+/* ===== CONFIG: set flowUrl after importing the Safety and Facilities flow (see POWER_AUTOMATE_SETUP.md) ===== */
+var CONFIG = {
+  flowUrl: "",
+  token: "IRE-7k3Q9-2026",
+  maxSide: 1280,
+  jpegQuality: 0.75,
+  emergency: "Immediate danger or injury? Call plant security / the emergency number first, then report here."
+};
+
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var KINDS = {
+    ehs: { label:"Safety concern", prefix:"EHS", cats:["Unsafe condition","Unsafe act","Near miss","Injury / First aid","Spill / Environmental","Fire / Emergency","Ergonomics","PPE","Machine guarding","Audit finding","Other"],
+           statuses:["Reported","Under review","Action assigned","Verified closed","Rejected"], doneStatuses:["Verified closed","Rejected"] },
+    facilities: { label:"Facility issue", prefix:"FAC", cats:["Electrical","Plumbing / Water","HVAC","Lighting","Building / Civil","Housekeeping","Pest","Restroom / Canteen","Parking / Roads","Other"],
+           statuses:["New","Acknowledged","In progress","Resolved","Closed","Rejected"], doneStatuses:["Resolved","Closed","Rejected"] }
+  };
+  var SEVS = [["Low","#16a34a"],["Medium","#d97706"],["High","#dc2626"],["Critical","#7f1d1d"]];
+  var SEV_COLOR = {}; SEVS.forEach(function(s){ SEV_COLOR[s[0]] = s[1]; });
+  var SESSION_TYPES = ["Monthly EHS review","BPS review","Safety audit"];
+  var LS = { user:"irSafetyUser", local:"irSafetyLocal", rev:"irSafetyRev", sess:"irSafetySession", lastPart:"irSafetyLastPart" };
+  var state = { kind:"ehs", image:null, mark:null, cat:"", sev:"", session:null };
+  var rev = { auth:null, rows:[], sessions:[], pane:"reports", current:null };
+
+  function load(k, d){ try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch(e){ return d; } }
+  function save(k, v){ try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  function el(tag, attrs, text){ var n = document.createElement(tag); for (var k in (attrs || {})) n.setAttribute(k, attrs[k]); if (text != null) n.textContent = text; return n; }
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function toDate(v){ if (!v) return null; var d = new Date(v); return isNaN(d) ? null : d; }
+  function fmt(v){ var d = toDate(v); return d ? d.toLocaleDateString(undefined, { day:"2-digit", month:"short", year:"numeric" }) : ""; }
+  function fmtDT(v){ var d = toDate(v); return d ? d.toLocaleString(undefined, { day:"2-digit", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit" }) : ""; }
+  function dayKey(v){ var s = String(v || ""); var m = s.match(/^(\d{4}-\d{2}-\d{2})/); return m ? m[1] : ""; }
+  function validMail(s){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s); }
+  function kindFromParam(v){ v = String(v || "").toLowerCase(); return v === "ehs" ? "ehs" : (v === "fac" || v === "facilities") ? "facilities" : ""; }
+  function today(){ var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+
+  function post(body){
+    if (CONFIG.flowUrl.indexOf("http") !== 0) return Promise.reject(new Error("the flow URL is not configured yet"));
+    body.token = CONFIG.token;
+    return fetch(CONFIG.flowUrl, { method:"POST", headers:{ "Content-Type":"text/plain;charset=UTF-8" }, body: JSON.stringify(body) })
+      .then(function(r){
+        if (r.status === 401) { var e = new Error("Reviewer code is not correct"); e.auth = true; throw e; }
+        if (!r.ok) { var x = new Error("HTTP " + r.status); x.status = r.status; throw x; }
+        return r.text().then(function(t){ try { return JSON.parse(t); } catch(e){ return t; } });
+      });
+  }
+  function rpost(extra){
+    var b = { kind: rev.auth.kind, email: rev.auth.email, code: rev.auth.code };
+    for (var k in extra) b[k] = extra[k];
+    return post(b);
+  }
+
+  /* ---------- navigation ---------- */
+  function openTab(t){
+    $("viewNew").hidden = t !== "new"; $("viewRev").hidden = t !== "rev";
+    $("tabNew").classList.toggle("active", t === "new"); $("tabRev").classList.toggle("active", t === "rev");
+    if (t === "rev") { if (rev.auth) loadRev(); else showRev(); }
+  }
+  $("tabNew").addEventListener("click", function(){ openTab("new"); });
+  $("tabRev").addEventListener("click", function(){ openTab("rev"); });
+
+  /* ---------- report form ---------- */
+  function chip(label, color, on, onClick, cls){
+    var b = el("button", { type:"button", "class":"chip" + (on ? " on" : "") + (cls ? " " + cls : ""), role:"radio", "aria-checked": String(!!on) }, label);
+    b.style.setProperty("--tc", color || "#64748b"); if (onClick) b.addEventListener("click", onClick);
+    return b;
+  }
+  function renderKind(){
+    $("kindEhs").classList.toggle("on", state.kind === "ehs"); $("kindFac").classList.toggle("on", state.kind === "facilities");
+    $("ehsExtra").hidden = state.kind !== "ehs"; $("dangerRow").hidden = state.kind !== "ehs";
+    $("emergencyTxt").textContent = CONFIG.emergency;
+    var c = $("cats"); c.textContent = "";
+    KINDS[state.kind].cats.forEach(function(name){ c.appendChild(chip(name, "#2563eb", state.cat === name, function(){ state.cat = name; renderKind(); })); });
+    var s = $("sevs"); s.textContent = "";
+    SEVS.forEach(function(v){ s.appendChild(chip(v[0], v[1], state.sev === v[0], function(){ state.sev = v[0]; renderKind(); })); });
+    renderSession();
+  }
+  function setKind(k){ if (state.kind !== k) { state.kind = k; state.cat = ""; } save("irSafetyKind", k); renderKind(); }
+  $("kindEhs").addEventListener("click", function(){ setKind("ehs"); });
+  $("kindFac").addEventListener("click", function(){ setKind("facilities"); });
+
+  /* session join (EHS) */
+  function renderSession(){
+    var s = state.session;
+    $("sessBar").hidden = !s; $("sessJoin").hidden = !!s;
+    $("sessTxt").textContent = s ? s.Type + ": " + s.Title + (s.SessionDate ? " \u00b7 " + fmt(s.SessionDate) : "") + " (" + s.SessionID + ")" : "";
+  }
+  function joinSession(code, quiet){
+    code = String(code || "").trim().toUpperCase(); $("sessErr").textContent = "";
+    if (!code) return Promise.resolve();
+    return post({ action:"checksession", kind:"ehs", sessionId: code }).then(function(d){
+      state.session = { SessionID: d.SessionID, Type: d.Type, Title: d.Title, SessionDate: d.SessionDate, Area: d.Area };
+      save(LS.sess, { s: state.session, at: Date.now() }); renderSession();
+    }).catch(function(e){ if (!quiet) $("sessErr").textContent = e.status === 404 ? "This session code is not valid or the session is closed." : "Could not check the session (" + e.message + ")."; });
+  }
+  $("btnSessJoin").addEventListener("click", function(){ joinSession($("sessCode").value); });
+  $("btnSessLeave").addEventListener("click", function(){ state.session = null; save(LS.sess, null); renderSession(); });
+
+  /* photo */
+  function onFile(e){
+    var f = e.target.files && e.target.files[0]; e.target.value = ""; $("photoErr").textContent = "";
+    if (!f) return;
+    if (!/^image\//.test(f.type)) { $("photoErr").textContent = "Please choose an image file."; return; }
+    var url = URL.createObjectURL(f), img = new Image();
+    img.onload = function(){
+      var s = Math.min(1, CONFIG.maxSide / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      state.image = c.toDataURL("image/jpeg", CONFIG.jpegQuality); state.mark = null; showPhoto();
+    };
+    img.onerror = function(){ $("photoErr").textContent = "Could not read this image. Try another photo."; };
+    img.src = url;
+  }
+  function showPhoto(){
+    var has = !!state.image; $("stage").hidden = !has; $("btnNoPhoto").hidden = !has;
+    if (has) $("photo").src = state.image;
+    var m = $("stage").querySelector(".mark"); if (m) m.remove();
+    if (has && state.mark) addMarkEl();
+  }
+  function addMarkEl(){ var m = el("div", { "class":"mark" }); m.style.left = state.mark.x + "%"; m.style.top = state.mark.y + "%"; $("stage").appendChild(m); }
+  $("stage").addEventListener("click", function(e){
+    var r = $("stage").getBoundingClientRect();
+    state.mark = { x:+((e.clientX - r.left) / r.width * 100).toFixed(2), y:+((e.clientY - r.top) / r.height * 100).toFixed(2) };
+    showPhoto();
+  });
+  $("btnCamera").addEventListener("click", function(){ $("fileCamera").click(); });
+  $("btnUpload").addEventListener("click", function(){ $("fileUpload").click(); });
+  $("fileCamera").addEventListener("change", onFile); $("fileUpload").addEventListener("change", onFile);
+  $("btnNoPhoto").addEventListener("click", function(){ state.image = null; state.mark = null; showPhoto(); });
+
+  function annotated(){
+    return new Promise(function(resolve){
+      if (!state.image) { resolve(""); return; }
+      if (!state.mark) { resolve(state.image.split(",")[1]); return; }
+      var img = new Image();
+      img.onload = function(){
+        var c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
+        var g = c.getContext("2d"); g.drawImage(img, 0, 0);
+        var x = state.mark.x / 100 * c.width, y = state.mark.y / 100 * c.height, r = Math.max(18, c.width * 0.03);
+        g.lineWidth = Math.max(4, c.width * 0.006); g.strokeStyle = "#fff"; g.beginPath(); g.arc(x, y, r + g.lineWidth, 0, 6.2832); g.stroke();
+        g.strokeStyle = "#d71920"; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.stroke();
+        resolve(c.toDataURL("image/jpeg", CONFIG.jpegQuality).split(",")[1]);
+      };
+      img.src = state.image;
+    });
+  }
+
+  function makeId(){
+    var d = new Date(), rnd = Math.random().toString(36).slice(2, 5).toUpperCase();
+    return KINDS[state.kind].prefix + "-" + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds()) + "-" + rnd;
+  }
+  $("btnSubmit").addEventListener("click", function(){
+    var name = $("fName").value.trim(), mail = $("fEmail").value.trim().toLowerCase(), loc = $("fLoc").value.trim(), desc = $("fDesc").value.trim();
+    var err = !name ? "Please enter your name." : !validMail(mail) ? "Please enter a valid email." : !state.cat ? "Please choose a category." :
+              !state.sev ? "Please choose a severity." : !loc ? "Please enter the location." : desc.length < 5 ? "Please describe what you saw." : "";
+    $("formErr").textContent = err; if (err) return;
+    save(LS.user, { name: name, email: mail });
+    var btn = $("btnSubmit"); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Sending\u2026';
+    var id = makeId(), kind = state.kind, sess = kind === "ehs" ? state.session : null;
+    annotated().then(function(b64){
+      var payload = { action:"submit", kind: kind, reportId: id, submittedAt: new Date().toISOString(), name: name, email: mail,
+        category: state.cat, severity: state.sev, location: loc, description: desc, imageBase64: b64,
+        pinX: state.mark ? state.mark.x : "", pinY: state.mark ? state.mark.y : "",
+        danger: kind === "ehs" && $("fDanger").checked, sessionId: sess ? sess.SessionID : "", sessionTitle: sess ? sess.Title : "" };
+      return post(payload).then(function(){
+        var l = load(LS.local, []); l.unshift({ id: id, kind: kind, cat: state.cat, sev: state.sev, loc: loc, at: payload.submittedAt }); save(LS.local, l.slice(0, 30));
+        $("doneId").textContent = id;
+        $("doneTxt").textContent = (kind === "ehs" ? "The EHS owner" : "The Facilities owner") + " has been notified." + (sess ? " Added to: " + sess.Title + "." : "");
+        $("formCard").hidden = true; $("doneCard").hidden = false; renderLocal(); window.scrollTo(0, 0);
+      });
+    }).catch(function(e){ $("formErr").textContent = "Could not send (" + e.message + "). Please check your connection and try again."; })
+      .then(function(){ btn.disabled = false; btn.textContent = "Submit report"; });
+  });
+  $("btnAnother").addEventListener("click", function(){
+    state.image = null; state.mark = null; state.cat = ""; state.sev = ""; showPhoto();
+    $("fLoc").value = ""; $("fDesc").value = ""; $("fDanger").checked = false;
+    $("doneCard").hidden = true; $("formCard").hidden = false; renderKind(); window.scrollTo(0, 0);
+  });
+  function renderLocal(){
+    var l = load(LS.local, []), box = $("localList"); box.textContent = ""; $("localCard").hidden = !l.length;
+    l.slice(0, 8).forEach(function(r){
+      var c = el("div", { "class":"h-card" }); c.style.cursor = "default";
+      var top = el("div", { "class":"h-top" }); top.appendChild(el("span", { "class":"h-id" }, r.id));
+      top.appendChild(chip(r.sev, SEV_COLOR[r.sev], false, null, "static")); c.appendChild(top);
+      c.appendChild(el("p", { "class":"h-txt" }, (KINDS[r.kind] ? KINDS[r.kind].label : r.kind) + " \u00b7 " + r.cat + " \u00b7 " + r.loc));
+      c.appendChild(el("div", { "class":"h-meta" }, fmtDT(r.at))); box.appendChild(c);
+    });
+  }
+
+  /* ---------- reviewer ---------- */
+  function showRev(){
+    $("rLogin").hidden = !!rev.auth; $("rBox").hidden = !rev.auth;
+    if (!rev.auth) { var u = load(LS.user, {}); if (!$("rMail").value) $("rMail").value = u.email || ""; return; }
+    $("rWho").textContent = (KINDS[rev.auth.kind].label + " reviewer: ") + rev.auth.email;
+    $("rtSessions").hidden = rev.auth.kind !== "ehs";
+    var s = $("nsType"); if (!s.options.length) SESSION_TYPES.forEach(function(t){ s.appendChild(el("option", { value:t }, t)); });
+    if (!$("nsDate").value) $("nsDate").value = today();
+    if (!$("nsLead").value) $("nsLead").value = (rev.auth.email || "").split("@")[0];
+  }
+  $("btnRLogin").addEventListener("click", function(){
+    var m = $("rMail").value.trim().toLowerCase(), c = $("rCode").value.trim(); $("rErr").textContent = "";
+    if (!validMail(m)) { $("rErr").textContent = "Please enter a valid email."; return; }
+    if (!c) { $("rErr").textContent = "Please enter the reviewer code."; return; }
+    rev.auth = { kind: $("rKind").value, email: m, code: c }; save(LS.rev, rev.auth); loadRev();
+  });
+  $("rCode").addEventListener("keydown", function(e){ if (e.key === "Enter") $("btnRLogin").click(); });
+  $("btnRLogout").addEventListener("click", function(){ rev.auth = null; rev.rows = []; rev.sessions = []; save(LS.rev, null); $("rCode").value = ""; showRev(); });
+  $("btnRRefresh").addEventListener("click", function(){ loadRev(); });
+  function setPane(p){
+    rev.pane = p; $("paneReports").hidden = p !== "reports"; $("paneSessions").hidden = p !== "sessions";
+    $("rtReports").classList.toggle("on", p === "reports"); $("rtSessions").classList.toggle("on", p === "sessions");
+  }
+  $("rtReports").addEventListener("click", function(){ setPane("reports"); });
+  $("rtSessions").addEventListener("click", function(){ setPane("sessions"); renderSessions(); });
+
+  function loadRev(){
+    if (!rev.auth) return showRev();
+    $("rListErr").textContent = ""; var btn = $("btnRRefresh"); btn.disabled = true; btn.textContent = "Loading\u2026";
+    var jobs = [rpost({ action:"list" })];
+    if (rev.auth.kind === "ehs") jobs.push(rpost({ action:"listsessions" }));
+    Promise.all(jobs).then(function(res){
+      var d = res[0]; if (!d || d.role !== "owner") { var e = new Error("Reviewer code is not correct"); e.auth = true; throw e; }
+      rev.rows = (d.rows || []).filter(function(r){ return r && r.ReportID; });
+      rev.sessions = Array.isArray(res[1]) ? res[1].filter(function(s){ return s && s.SessionID; }) : [];
+      showRev(); fillFilters(); renderRev(); renderSessions();
+    }).catch(function(e){
+      if (e.auth) { rev.auth = null; save(LS.rev, null); showRev(); $("rErr").textContent = e.message + "."; return; }
+      showRev(); $("rListErr").textContent = "Could not load (" + e.message + ").";
+    }).then(function(){ btn.disabled = false; btn.textContent = "Refresh"; });
+  }
+  function isDone(r){ return KINDS[rev.auth.kind].doneStatuses.indexOf(String(r.Status || "")) > -1; }
+  function isOverdue(r){ var d = dayKey(r.DueDate); return !!d && !isDone(r) && d < today(); }
+  function fillSel(sel, first, vals){ var cur = sel.value; sel.textContent = ""; sel.appendChild(el("option", { value:"" }, first)); vals.forEach(function(v){ sel.appendChild(el("option", { value:v[0] }, v[1])); }); sel.value = cur; }
+  function fillFilters(){
+    fillSel($("qStatus"), "All status", KINDS[rev.auth.kind].statuses.map(function(s){ return [s, s]; }));
+    fillSel($("qSev"), "All severity", SEVS.map(function(s){ return [s[0], s[0]]; }));
+    $("qSess").hidden = rev.auth.kind !== "ehs";
+    var ids = {}; rev.rows.forEach(function(r){ if (r.SessionID) ids[r.SessionID] = r.SessionTitle || r.SessionID; });
+    fillSel($("qSess"), "All sessions", Object.keys(ids).sort().map(function(k){ return [k, ids[k]]; }));
+  }
+  ["qText","qStatus","qSev","qSess"].forEach(function(id){ $(id).addEventListener("input", renderRev); });
+  function sevBadge(s){ return chip(s || "-", SEV_COLOR[s], false, null, "static"); }
+  function statusBadge(r){ var b = el("span", { "class":"badge" + (isDone(r) ? (/reject/i.test(r.Status) ? " s-rej" : " s-done") : (rev.auth.kind === "ehs" ? (r.Status === "Reported" ? "" : " s-open") : (r.Status === "New" ? "" : " s-open"))) }, r.Status || "-"); return b; }
+  function renderRev(){
+    var rows = rev.rows, open = rows.filter(function(r){ return !isDone(r); });
+    $("kOpen").textContent = open.length; $("kAll").textContent = rows.length;
+    $("kHigh").textContent = open.filter(function(r){ return r.Severity === "High" || r.Severity === "Critical"; }).length;
+    $("kOver").textContent = rows.filter(isOverdue).length;
+    var q = $("qText").value.trim().toLowerCase(), st = $("qStatus").value, sv = $("qSev").value, se = $("qSess").value;
+    var list = rows.filter(function(r){
+      if (st && r.Status !== st) return false; if (sv && r.Severity !== sv) return false; if (se && r.SessionID !== se) return false;
+      if (q && [r.ReportID, r.Category, r.LocationText, r.Description, r.ReporterName, r.AssignedTo].join(" ").toLowerCase().indexOf(q) < 0) return false; return true;
+    }).sort(function(a, b){ return String(b.Timestamp).localeCompare(String(a.Timestamp)); });
+    var box = $("rList"); box.textContent = "";
+    if (!list.length) { box.appendChild(el("p", { "class":"sub" }, rows.length ? "No reports match the filters." : "No reports yet.")); return; }
+    list.forEach(function(r){
+      var c = el("div", { "class":"h-card", tabindex:"0" }), top = el("div", { "class":"h-top" }), left = el("span");
+      left.appendChild(sevBadge(r.Severity)); left.appendChild(el("span", { "class":"h-id" }, r.ReportID)); top.appendChild(left); top.appendChild(statusBadge(r)); c.appendChild(top);
+      c.appendChild(el("p", { "class":"h-txt" }, (r.Category || "") + " \u00b7 " + (r.LocationText || "")));
+      var meta = (r.ReporterName || "") + " \u00b7 " + fmt(r.Timestamp) + (r.SessionTitle ? " \u00b7 " + r.SessionTitle : "") + (r.AssignedTo ? " \u00b7 \u2192 " + r.AssignedTo : "");
+      var m = el("div", { "class":"h-meta" }, meta);
+      if (isOverdue(r)) m.appendChild(el("span", { "class":"overdue" }, "  Overdue " + fmt(r.DueDate)));
+      c.appendChild(m); c.addEventListener("click", function(){ openDetail(r); });
+      c.addEventListener("keydown", function(e){ if (e.key === "Enter") openDetail(r); });
+      box.appendChild(c);
+    });
+  }
+
+  /* detail sheet */
+  var imgCache = {};
+  function openDetail(r){
+    rev.current = r;
+    $("dTitle").textContent = r.ReportID; var b = $("dBadge"); b.className = "badge"; b.textContent = r.Status || "-";
+    $("dText").textContent = r.Description || "";
+    var g = $("dGrid"); g.textContent = "";
+    [["Category", r.Category], ["Severity", r.Severity], ["Location", r.LocationText], ["Reported by", (r.ReporterName || "") + (r.ReporterEmail ? " (" + r.ReporterEmail + ")" : "")],
+     ["Date", fmtDT(r.Timestamp)], ["Session", r.SessionTitle || ""], ["Closed", r.ClosedDate ? fmt(r.ClosedDate) + (r.ClosedBy ? " by " + String(r.ClosedBy).split("@")[0] : "") : ""]]
+      .forEach(function(kv){ if (!kv[1] && kv[0] !== "Category") return; var x = el("div"); x.appendChild(el("span", null, kv[0])); x.appendChild(el("b", null, kv[1] || "-")); g.appendChild(x); });
+    var es = $("eStatus"); es.textContent = "";
+    KINDS[rev.auth.kind].statuses.forEach(function(s){ es.appendChild(el("option", { value:s }, s)); });
+    es.value = r.Status || KINDS[rev.auth.kind].statuses[0];
+    $("eAssign").value = r.AssignedTo || ""; $("eDue").value = dayKey(r.DueDate); $("eNote").value = r.ClosureNote || ""; $("eErr").textContent = "";
+    $("dSheet").hidden = false; $("dBg").hidden = false;
+    var img = $("dImg"), msg = $("dImgMsg"), id = r.ReportID;
+    img.hidden = true; msg.hidden = false;
+    msg.textContent = "Loading photo\u2026";
+    var show = function(src){ if (rev.current && rev.current.ReportID === id) { img.src = src; img.hidden = false; msg.hidden = true; } };
+    if (imgCache[id]) { show(imgCache[id]); return; }
+    fetch(CONFIG.flowUrl, { method:"POST", headers:{ "Content-Type":"text/plain;charset=UTF-8" },
+      body: JSON.stringify({ token: CONFIG.token, action:"image", kind: rev.auth.kind, email: rev.auth.email, code: rev.auth.code, reportId: id }) })
+      .then(function(x){ if (!x.ok) throw new Error("HTTP " + x.status); return x.arrayBuffer(); })
+      .then(function(buf){
+        var bytes = new Uint8Array(buf); if (bytes.length < 100 || bytes[0] !== 0xFF) throw new Error("no photo");
+        var src = URL.createObjectURL(new Blob([buf], { type:"image/jpeg" })); imgCache[id] = src; show(src);
+      }).catch(function(){ if (rev.current && rev.current.ReportID === id) msg.textContent = "No photo."; });
+  }
+  function closeDetail(){ $("dSheet").hidden = true; $("dBg").hidden = true; rev.current = null; }
+  $("dBg").addEventListener("click", closeDetail); $("btnEClose").addEventListener("click", closeDetail);
+  $("btnESave").addEventListener("click", function(){
+    var r = rev.current; if (!r) return; var st = $("eStatus").value, note = $("eNote").value.trim();
+    if (st === "Verified closed" && !note) { $("eErr").textContent = "A closure note is required to verify-close a safety report."; return; }
+    var btn = $("btnESave"); btn.disabled = true; btn.textContent = "Saving\u2026"; $("eErr").textContent = "";
+    var due = $("eDue").value, assigned = $("eAssign").value.trim();
+    rpost({ action:"setstatus", reportId: r.ReportID, status: st, assignedTo: assigned, dueDate: due, note: note }).then(function(){
+      var done = KINDS[rev.auth.kind].doneStatuses.indexOf(st) > -1;
+      r.Status = st; r.AssignedTo = assigned; r.DueDate = due; r.ClosureNote = note;
+      r.ClosedDate = done ? new Date().toISOString() : ""; r.ClosedBy = done ? rev.auth.email : "";
+      closeDetail(); renderRev();
+    }).catch(function(e){ $("eErr").textContent = e.auth ? "Reviewer code is not correct." : e.status === 400 ? "A closure note is required." : "Could not save (" + e.message + ")."; })
+      .then(function(){ btn.disabled = false; btn.textContent = "Save"; });
+  });
+
+  /* ---------- EHS sessions ---------- */
+  var parts = [];   // {name,email}
+  function renderChips(){
+    var box = $("nsChips"); box.textContent = "";
+    parts.forEach(function(p, i){
+      var c = el("span", { "class":"pchip" }, p.name || p.email); c.title = p.email;
+      var x = el("button", { type:"button", "aria-label":"Remove " + (p.name || p.email) }, "\u00d7"); x.addEventListener("click", function(){ parts.splice(i, 1); renderChips(); });
+      c.appendChild(x); box.appendChild(c);
+    });
+  }
+  function addPart(name, email){
+    email = String(email || "").trim().toLowerCase(); if (!validMail(email)) return;
+    if (parts.some(function(p){ return p.email === email; })) return;
+    parts.push({ name: name || email, email: email }); renderChips();
+  }
+  var findTimer = null, findSeq = 0;
+  $("nsFind").addEventListener("input", function(){
+    var q = $("nsFind").value.trim(); clearTimeout(findTimer); $("nsHits").hidden = true;
+    if (q.length < 2) return;
+    findTimer = setTimeout(function(){
+      var seq = ++findSeq;
+      rpost({ action:"searchusers", q: q }).then(function(users){
+        if (seq !== findSeq || !Array.isArray(users)) return;
+        var h = $("nsHits"); h.textContent = ""; users = users.filter(function(u){ return u && u.email; });
+        if (!users.length) { h.appendChild(el("div", { "class":"hit" }, "No match. Type a full email and use \u201cAdd typed email\u201d.")); h.hidden = false; return; }
+        users.forEach(function(u){
+          var b = el("button", { type:"button", "class":"hit" }, u.name || u.email); b.appendChild(el("small", null, [u.email, u.title, u.dept].filter(Boolean).join(" \u00b7 ")));
+          b.addEventListener("click", function(){ addPart(u.name, u.email); $("nsFind").value = ""; h.hidden = true; });
+          h.appendChild(b);
+        });
+        h.hidden = false;
+      }).catch(function(e){ var h = $("nsHits"); h.textContent = ""; h.appendChild(el("div", { "class":"hit" }, "Directory search failed (" + e.message + "). Add emails manually.")); h.hidden = false; });
+    }, 300);
+  });
+  $("btnAddMail").addEventListener("click", function(){
+    var v = $("nsFind").value.trim(); if (!validMail(v)) { $("nsErr").textContent = "Type a full email address first."; return; }
+    $("nsErr").textContent = ""; addPart(v.split("@")[0], v); $("nsFind").value = ""; $("nsHits").hidden = true;
+  });
+  $("btnLastPart").addEventListener("click", function(){ load(LS.lastPart, []).forEach(function(p){ addPart(p.name, p.email); }); });
+  function sessionCode(type){
+    var d = $("nsDate").value || today(), pre = type === "BPS review" ? "BPS" : type === "Safety audit" ? "AUD" : "MON";
+    return pre + "-" + d.slice(5, 7) + d.slice(8, 10) + "-" + Math.random().toString(36).slice(2, 5).toUpperCase();
+  }
+  function sessionLink(id){ return location.href.split("#")[0].split("?")[0] + "?kind=ehs&s=" + encodeURIComponent(id); }
+  var lastLink = "";
+  $("btnCreateSess").addEventListener("click", function(){
+    var type = $("nsType").value, title = $("nsTitle").value.trim(), date = $("nsDate").value; $("nsErr").textContent = "";
+    if (!title) { $("nsErr").textContent = "Please enter a title."; return; }
+    if (!date) { $("nsErr").textContent = "Please choose the date."; return; }
+    if (!parts.length) { $("nsErr").textContent = "Add at least one participant."; return; }
+    var id = sessionCode(type), btn = $("btnCreateSess"); btn.disabled = true; btn.textContent = "Creating\u2026";
+    rpost({ action:"createsession", sessionId: id, type: type, title: title, date: date, area: $("nsArea").value.trim(), lead: $("nsLead").value.trim(),
+      leadEmail: rev.auth.email, participants: parts.map(function(p){ return p.name; }).join("; "), participantEmails: parts.map(function(p){ return p.email; }).join(";"), notes: $("nsNotes").value.trim() })
+      .then(function(){
+        save(LS.lastPart, parts.slice()); lastLink = sessionLink(id); $("nsCode").textContent = id; $("nsDone").hidden = false;
+        $("nsMsg").textContent = parts.length + " participant(s) invited by email."; parts = []; renderChips(); $("nsTitle").value = ""; loadRev();
+      }).catch(function(e){ $("nsErr").textContent = e.status === 409 ? "That code already exists. Try again." : "Could not create the session (" + e.message + ")."; })
+      .then(function(){ btn.disabled = false; btn.textContent = "Create session and invite"; });
+  });
+  function copy(text, msgEl){
+    var done = function(){ msgEl.textContent = "Link copied."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){ prompt("Copy this link", text); });
+    else prompt("Copy this link", text);
+  }
+  $("btnCopyLink").addEventListener("click", function(){ copy(lastLink, $("nsMsg")); });
+  function renderSessions(){
+    var box = $("sList"); box.textContent = ""; if (!rev.auth || rev.auth.kind !== "ehs") return;
+    var list = rev.sessions.slice().sort(function(a, b){ return String(b.SessionDate).localeCompare(String(a.SessionDate)); });
+    if (!list.length) { box.appendChild(el("p", { "class":"sub" }, "No review sessions yet.")); return; }
+    list.forEach(function(s){
+      var n = rev.rows.filter(function(r){ return r.SessionID === s.SessionID; }), hi = n.filter(function(r){ return r.Severity === "High" || r.Severity === "Critical"; }).length;
+      var count = String(s.ParticipantEmails || "").split(/[;,]/).filter(function(x){ return x.trim(); }).length;
+      var c = el("div", { "class":"h-card" }), top = el("div", { "class":"h-top" });
+      top.appendChild(el("b", null, s.Title)); top.appendChild(el("span", { "class":"badge" + (String(s.Status).toLowerCase() === "closed" ? " s-done" : " s-open") }, s.Status || "Open")); c.appendChild(top);
+      c.appendChild(el("p", { "class":"h-txt" }, s.Type + " \u00b7 " + fmt(s.SessionDate) + (s.Area ? " \u00b7 " + s.Area : "")));
+      c.appendChild(el("div", { "class":"h-meta" }, count + " participants \u00b7 " + n.length + " concerns (" + hi + " high/critical) \u00b7 code " + s.SessionID));
+      if (s.Participants) c.appendChild(el("div", { "class":"h-meta" }, s.Participants));
+      var row = el("div", { "class":"row", style:"margin-top:4px" });
+      var fl = el("button", { type:"button", "class":"btn sm" }, "Show concerns"); fl.addEventListener("click", function(){ setPane("reports"); $("qSess").value = s.SessionID; renderRev(); });
+      var cp = el("button", { type:"button", "class":"btn sm" }, "Copy link"); var msg = el("small", { "class":"ok" }); cp.addEventListener("click", function(){ copy(sessionLink(s.SessionID), msg); });
+      row.appendChild(fl); row.appendChild(cp);
+      if (String(s.Status).toLowerCase() !== "closed") {
+        var cl = el("button", { type:"button", "class":"btn sm primary" }, "Close and email summary");
+        cl.addEventListener("click", function(){
+          if (!confirm("Close this session and email the summary to all participants?")) return;
+          cl.disabled = true; cl.textContent = "Closing\u2026";
+          rpost({ action:"closesession", sessionId: s.SessionID }).then(function(){ s.Status = "Closed"; loadRev(); })
+            .catch(function(e){ cl.disabled = false; cl.textContent = "Close and email summary"; msg.textContent = "Could not close (" + e.message + ")."; });
+        });
+        row.appendChild(cl);
+      }
+      row.appendChild(msg); c.appendChild(row); box.appendChild(c);
+    });
+  }
+
+  /* ---------- init ---------- */
+  var u = load(LS.user, {}); $("fName").value = u.name || ""; $("fEmail").value = u.email || "";
+  var q = new URLSearchParams(location.search), qk = kindFromParam(q.get("kind")) || kindFromParam(load("irSafetyKind", "")) || "ehs";
+  state.kind = qk; renderKind(); renderLocal();
+  rev.auth = load(LS.rev, null);
+  var sp = q.get("s"), saved = load(LS.sess, null);
+  if (sp) { state.kind = "ehs"; renderKind(); $("sessCode").value = sp; joinSession(sp, false); }
+  else if (saved && saved.s && Date.now() - saved.at < 16 * 3600e3) { state.session = saved.s; renderSession(); }
+  if (q.get("tab") === "rev") { if (rev.auth && rev.auth.kind !== qk) rev.auth = null; $("rKind").value = qk; openTab("rev"); }
+})();
+</script>
+</body>
+</html>
