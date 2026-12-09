@@ -31,7 +31,6 @@ svg.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-wid
 .nav-sub.on,.nav-link.on{background:var(--red-soft);color:var(--red);font-weight:650}
 .nav-sub.on svg,.nav-link.on svg{color:var(--red)}
 .side-foot{padding:8px 12px 18px;border-top:1px solid #f0f1f4}
-.side-foot .nav-link{font-weight:500}
 .scrim{position:fixed;inset:0;background:rgba(16,24,40,.45);z-index:45;display:none}
 
 /* ================= shell, top bar, page ================= */
@@ -155,6 +154,19 @@ input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--red);fl
 .sess-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}.sess-meta .ok{font-weight:650}.sess-meta .warn{color:#92400e;font-weight:650}
 .ci-ok{color:#166534;font-weight:650;margin:10px 0 0}
 
+/* ===== usual participants: tick who is invited (BBS audit) ===== */
+.dgroup{margin:12px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dgroup-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 14px;font-weight:650;font-size:14px;color:#fff}
+.dgroup.mand .dgroup-h{background:#15803d}.dgroup.oth .dgroup-h{background:#6b7280}
+.dgroup-h small{font-weight:500;opacity:.92;margin-right:6px}
+.dgroup-h .btn{height:28px;padding:0 10px;font-size:12px;background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.45)}
+.dgroup-h .btn:hover{background:rgba(255,255,255,.28)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 14px;padding:8px 14px}
+.dpick{display:flex;align-items:center;gap:10px;padding:7px 2px;font-size:14px;font-weight:500;color:var(--ink);margin:0;cursor:pointer}
+.dpick.off{color:var(--muted);cursor:default}
+.dfind{margin-left:auto;border:0;background:none;color:var(--red);font-weight:650;font-size:12.5px;padding:0;white-space:nowrap}
+.att-sec td{background:#f7f8fa;font-weight:700;font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--slate);padding:8px 6px}
+
 /* ================= panels: right-hand panel on desktop, bottom sheet on phones ================= */
 .sheet-bg{position:fixed;inset:0;background:rgba(16,24,40,.5);z-index:60}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:#fff;border-radius:18px 18px 0 0;max-height:92vh;overflow:auto;padding:8px clamp(16px,4vw,24px) calc(20px + env(safe-area-inset-bottom));box-shadow:var(--shadow);max-width:720px;margin:0 auto}
@@ -208,6 +220,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px
   .card{padding:16px}.pagehead h2{font-size:22px}
   .inline{grid-template-columns:1fr}
   .topbar{padding:0 14px}.topbar h1{font-size:19px}
+  .dgrid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -287,9 +300,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px
       <div class="alert" role="note"><svg class="ic"><use href="#i-alert"/></svg><span id="emergencyTxt"></span></div>
       <div class="modebar" id="sessBar" hidden><span id="sessTxt"></span><button type="button" class="linkbtn" id="btnSessLeave">Leave session</button></div>
       <div class="sessrow" id="sessJoin">
-        <div class="sessrow-top"><span><svg class="ic"><use href="#i-users"/></svg>Part of a review session? <small>Monthly review, BPS review or audit</small></span><button type="button" class="linkbtn" id="btnSessToggle">Enter session code</button></div>
+        <div class="sessrow-top"><span><svg class="ic"><use href="#i-users"/></svg>Part of a review session? <small>Monthly review, BBS audit or safety audit</small></span><button type="button" class="linkbtn" id="btnSessToggle">Enter session code</button></div>
         <div id="sessForm" hidden>
-          <div class="inline"><input id="sessCode" placeholder="Session code, e.g. BPS-1209-AB1" autocapitalize="characters" autocomplete="off" aria-label="Session code"><button type="button" class="btn" id="btnSessJoin">Join</button></div>
+          <div class="inline"><input id="sessCode" placeholder="Session code, e.g. BBS-1209-AB1" autocapitalize="characters" autocomplete="off" aria-label="Session code"><button type="button" class="btn" id="btnSessJoin">Join</button></div>
           <p class="err" id="sessErr"></p>
         </div>
       </div>
@@ -305,8 +318,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px
         </section>
         <section class="card">
           <div class="chead"><span class="step">2</span><div><h3>Where and what did you see?</h3><p>The more precise, the faster it gets fixed.</p></div></div>
-          <div class="fg"><label for="fLoc">Location <em>*</em></label><input id="fLoc" placeholder="Plant / area / line / bay" maxlength="120"></div>
-          <div class="fg"><label for="fDesc">Description <em>*</em></label><textarea id="fDesc" maxlength="1000" placeholder="Describe what you saw, and since when."></textarea><div class="count"><span id="descCount">0</span> / 1000</div></div>
+          <div class="fg"><label for="fLoc" id="locLbl">Building / area <em>*</em></label><input id="fLoc" placeholder="e.g. Tower A - Ground Floor" maxlength="120"></div>
+          <div id="ehsFields" hidden>
+            <div class="two">
+              <div class="fg"><label for="fDept">Department / business <span class="opt">optional</span></label><input id="fDept" placeholder="e.g. PTL Mechanical lab" maxlength="80"></div>
+              <div class="fg"><label for="fObs">Observers <span class="opt">optional</span></label><input id="fObs" placeholder="e.g. Ramesh KV, Sunil Kumar M" maxlength="160"></div>
+            </div>
+          </div>
+          <div class="fg"><label for="fDesc">Observation / description <em>*</em></label><textarea id="fDesc" maxlength="1000" placeholder="Describe what you saw, and since when."></textarea><div class="count"><span id="descCount">0</span> / 1000</div></div>
         </section>
       </div>
 
@@ -391,7 +410,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px
 
   <div id="rBox" hidden>
     <div class="who"><span id="rWho"></span><span><button type="button" class="btn sm" id="btnRRefresh">Refresh</button> <button type="button" class="btn sm ghost" id="btnRLogout">Sign out</button></span></div>
-    <div class="subtabs" id="rTabs"><button type="button" class="btn on" id="rtReports">General concerns</button><button type="button" class="btn" id="rtSessions" hidden>BPS / Audit</button></div>
+    <div class="subtabs" id="rTabs"><button type="button" class="btn on" id="rtReports">General concerns</button><button type="button" class="btn" id="rtSessions" hidden>BBS / Audit</button></div>
     <p class="err" id="rListErr"></p>
 
     <div id="paneReports">
@@ -406,18 +425,22 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px
     </div>
 
     <div id="paneSessions" hidden>
-      <div class="pane-head"><h3>Review sessions</h3><button type="button" class="btn primary sm" id="btnNewSess"><svg class="ic"><use href="#i-plus"/></svg>New session</button></div>
+      <div class="pane-head"><h3>BBS audits and review sessions</h3><button type="button" class="btn primary sm" id="btnNewSess"><svg class="ic"><use href="#i-plus"/></svg>New session</button></div>
       <section class="card" id="nsCard" hidden>
-        <div class="chead"><span class="step">+</span><div><h3>New review session</h3><p>Participants get an email with the session link.</p></div></div>
+        <div class="chead"><span class="step">+</span><div><h3>New session</h3><p>Tick the participants. They get an email with the session link.</p></div></div>
         <div class="two" style="margin-top:0"><div class="fg"><label for="nsType">Type</label><select id="nsType"></select></div><div class="fg"><label for="nsDate">Date</label><input type="date" id="nsDate"></div></div>
         <div class="two"><div class="fg"><label for="nsTime">Start time</label><input type="time" id="nsTime"></div><div class="fg"><label for="nsArea">Area</label><input id="nsArea" maxlength="80"></div></div>
-        <div class="fg"><label for="nsTitle">Title</label><input id="nsTitle" placeholder="e.g. BPS review - Dec 2026" maxlength="100"></div>
+        <div class="fg"><label for="nsTitle">Title</label><input id="nsTitle" placeholder="e.g. BBS audit - Dec 2026" maxlength="100"></div>
         <div class="fg"><label for="nsLead">Lead</label><input id="nsLead" maxlength="80"></div>
-        <div class="fg"><label for="nsFind">Participants <span class="opt">search the company directory</span></label>
+        <div class="fg"><label>Participants</label>
+          <p class="sub" style="margin:0 0 4px">Mandatory participants are ticked by default. Untick anyone who is not needed, and tick the others who join.</p>
+          <div id="nsDefaults"></div>
+          <label for="nsFind" style="margin-top:14px">Add someone else <span class="opt">search the company directory</span></label>
           <input id="nsFind" placeholder="Type a name or email (min 2 letters)" autocomplete="off">
           <div class="hits" id="nsHits" hidden></div>
           <div id="nsChips"></div>
           <div class="row tight" style="margin-top:8px"><button type="button" class="btn sm" id="btnAddMail">Add typed email</button><button type="button" class="btn sm" id="btnLastPart">Reuse last session's participants</button></div>
+          <p class="sub" id="nsCount" style="margin:10px 0 0"></p>
         </div>
         <div class="fg"><label for="nsNotes">Notes <span class="opt">optional</span></label><input id="nsNotes" maxlength="200"></div>
         <p class="err" id="nsErr"></p>
@@ -453,8 +476,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px
   <div id="dEdit">
     <h4>Update this report</h4>
     <div class="fg"><label for="eStatus">Status</label><select id="eStatus"></select></div>
-    <div class="two"><div class="fg"><label for="eAssign">Assigned to <span class="opt">name or email</span></label><input id="eAssign" maxlength="80"></div><div class="fg"><label for="eDue">Due date</label><input type="date" id="eDue"></div></div>
-    <div class="fg"><label for="eNote" id="eNoteLbl">Note <span class="opt">the reporter sees it in History</span></label><textarea id="eNote" maxlength="600" style="min-height:80px"></textarea></div>
+    <div class="two"><div class="fg"><label for="eAssign">Responsibility <span class="opt">name or email</span></label><input id="eAssign" maxlength="80"></div><div class="fg"><label for="eDue">Closure due date</label><input type="date" id="eDue"></div></div>
+    <div class="fg"><label for="eNote" id="eNoteLbl">Corrective action / note <span class="opt">the first note becomes the corrective action in the audit report</span></label><textarea id="eNote" maxlength="600" style="min-height:80px"></textarea></div>
     <p class="err" id="eErr"></p>
     <div class="row"><button type="button" class="btn primary" id="btnESave">Save</button><button type="button" class="btn ghost" id="btnEClose">Close</button></div>
   </div>
@@ -488,7 +511,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px
   <div class="row"><button type="button" class="btn primary" id="btnASave">Save attendance</button><button type="button" class="btn ghost" id="btnAClose">Close</button></div>
 </div>
 
-<!-- PDF report: build, preview, send -->
+<!-- audit report: build, preview, send -->
 <div class="sheet" id="pSheet" role="dialog" aria-modal="true" aria-labelledby="pTitle" hidden>
   <div class="grab"></div>
   <h3 id="pTitle">Session report</h3>
@@ -498,7 +521,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px
   <div id="pDone" hidden>
     <div class="sum" id="pSum"></div>
     <div class="note" id="pNote"></div>
-    <div class="row"><a class="btn" id="pOpen" target="_blank" rel="noopener">Preview PDF</a><a class="btn" id="pDown">Download PDF</a></div>
+    <div class="row"><a class="btn" id="pOpen" target="_blank" rel="noopener">Preview PDF</a><a class="btn" id="pDown">Download PDF</a><button type="button" class="btn" id="pXlsx">Download Excel</button></div>
   </div>
   <p class="err" id="pErr"></p>
   <div class="row"><button type="button" class="btn primary" id="btnPSend" hidden>Send and close session</button><button type="button" class="btn ghost" id="btnPClose">Cancel</button></div>
@@ -515,6 +538,33 @@ var CONFIG = {
   videoMaxMB: 25,      // short video: largest file accepted (the flow also has a size limit; test with a real clip)
   videoMaxSec: 30,     // short video: longest clip
   feedbackEmail: "sivaprakash.s@irco.com",   // "Provide app feedback" link in the sidebar (leave empty to hide it)
+  // Report format of the BBS audit sheet. "Type of Concern Report" = the category of the report, renamed here as in your sheet. Add more pairs if needed.
+  concernTypes: { "Unsafe act": "Unsafe Behavior", "Unsafe condition": "Unsafe Condition" },
+  // Usual participants of the BBS audit (from the attendee list of the audit sheet). The lead ticks who is invited when creating the session.
+  // group "mandatory" = pre-ticked and counted as absent in the report when not present; "other" = optional. An empty email = not known yet:
+  // the page shows a "find email" link next to the name (the choice is remembered on that device), or type it here.
+  defaultParticipants: [
+    { name: "Ramesh KV", email: "KV.Ramesh@irco.com", group: "mandatory" },
+    { name: "Sunil Kumar M", email: "sunilkumar.muniraju@irco.com", group: "mandatory" },
+    { name: "Mohit Juneja", email: "Mohit.Juneja@irco.com", group: "mandatory" },
+    { name: "Madhu AB", email: "Madhu.Ab@irco.com", group: "mandatory" },
+    { name: "Jay Chander", email: "Jay.Chander@irco.com", group: "mandatory" },
+    { name: "Rubina Kampli", email: "Rubina.Kampli@irco.com", group: "mandatory" },
+    { name: "Padmakumar", email: "Padmakumar.M@irco.com", group: "mandatory" },
+    { name: "Abdulkadir Amir", email: "Abdulkadir.Amir@irco.com", group: "mandatory" },
+    { name: "Rohit Gupta", email: "Rohit_Gupta@irco.com", group: "mandatory" },
+    { name: "Rohith Thyagaraj", email: "T_Rohith@irco.com", group: "mandatory" },
+    { name: "Manjunath Kosgi", email: "MKOSGI@irco.com", group: "mandatory" },
+    { name: "Vijay Dutt Nagaraj", email: "vdutt@irco.com", group: "mandatory" },
+    { name: "Mohan Madaiah", email: "MohanK.Madaiah@irco.com", group: "mandatory" },
+    { name: "Puttaraju Naik", email: "Puttaraju.Naik.Ext@irco.com", group: "other" },
+    { name: "Abhilash T", email: "Abhilash.T@irco.com", group: "other" },
+    { name: "Shashank K", email: "Shashank.K@irco.com", group: "other" },
+    { name: "Yashwanth NS", email: "Yashwanth.Ns@irco.com", group: "other" },
+    { name: "Manivasagan", email: "Manivasagan_Krishnapillay@irco.com", group: "other" },
+    { name: "Vairavasundaram S", email: "svairava@irco.com", group: "other" },
+    { name: "Girisha DS", email: "Ds.Girisha@irco.com", group: "other" }
+  ],
   emergency: "Immediate danger or injury? Call plant security / the emergency number first, then report here."
 };
 
@@ -523,7 +573,7 @@ var CONFIG = {
 
   /* ======================================================================================
      IR Eureka - Safety & Facilities page (EHS + Facilities)
-     Tabs per module: New / History / Reviewer. Module switcher: i2V Ideas | EHS | Facilities.
+     Module switch: i2V Ideas | EHS | Facilities.  Views per module: New report / History / Reviewer.
      Everything dynamic is rendered with textContent. Server rules live in the flow (see POWER_AUTOMATE_SETUP.md).
      ====================================================================================== */
   var KINDS = {
@@ -538,8 +588,8 @@ var CONFIG = {
   };
   var SEVS = [["Low","#16a34a"],["Medium","#d97706"],["High","#dc2626"],["Critical","#7f1d1d"]];
   var SEV_COLOR = {}; SEVS.forEach(function(s){ SEV_COLOR[s[0]] = s[1]; });
-  var SESSION_TYPES = ["Monthly EHS review","BPS review","Safety audit"];
-  var LS = { user:"irSafetyUser", local:"irSafetyLocal", rev:"irSafetyRev", hist:"irSafetyHist", sess:"irSafetySession", lastPart:"irSafetyLastPart", ci:"irSafetyCheckin", kind:"irSafetyKind" };
+  var SESSION_TYPES = ["Monthly EHS review","BBS audit","Safety audit"];   // BBS = Behavior Based Safety
+  var LS = { user:"irSafetyUser", local:"irSafetyLocal", rev:"irSafetyRev", hist:"irSafetyHist", sess:"irSafetySession", lastPart:"irSafetyLastPart", ci:"irSafetyCheckin", kind:"irSafetyKind", defEmail:"irSafetyDefEmail" };
   var VID = { maxMB: CONFIG.videoMaxMB || 25, maxSec: CONFIG.videoMaxSec || 30 };
   var VIDEXT = { "video/mp4":"mp4", "video/quicktime":"mov", "video/webm":"webm", "video/3gpp":"3gp" };
   var VIDMIME = { mp4:"video/mp4", mov:"video/quicktime", webm:"video/webm", "3gp":"video/3gpp" };
@@ -567,8 +617,8 @@ var CONFIG = {
   function who(e){ return String(e || "").split("@")[0]; }
   function splitList(v){ return String(v || "").split(/[;,]/).map(function(x){ return x.trim(); }).filter(Boolean); }
   function isDone(r, kind){ return KINDS[kind || state.kind].doneStatuses.indexOf(String(r.Status || "")) > -1; }
-  function emptyMsg(text){ return el("div", { "class":"empty" }, text); }
   function isTrue(v){ return v === true || /^true$/i.test(String(v || "")); }
+  function emptyMsg(text){ return el("div", { "class":"empty" }, text); }
 
   /* ---------- network ---------- */
   function checkUrl(){ if (CONFIG.flowUrl.indexOf("http") !== 0) throw new Error("the flow URL is not configured yet"); }
@@ -616,7 +666,7 @@ var CONFIG = {
   }
   function loadImg(src){ return new Promise(function(ok, bad){ var i = new Image(); i.onload = function(){ ok(i); }; i.onerror = function(){ bad(new Error("image")); }; i.src = src; }); }
 
-  /* ---------- sheets (one shared backdrop; side panel on desktop, bottom sheet on phones) ---------- */
+  /* ---------- sheets (one shared backdrop) ---------- */
   var SHEETS = ["dSheet","hSheet","aSheet","pSheet"];
   function openSheet(id){ SHEETS.forEach(function(s){ $(s).hidden = s !== id; }); $("sBg").hidden = false; $(id).scrollTop = 0; }
   function closeSheets(){ SHEETS.forEach(function(s){ $(s).hidden = true; }); $("sBg").hidden = true; rev.current = null; stopVideos(); if (window.__onSheetClose) { var f = window.__onSheetClose; window.__onSheetClose = null; f(); } }
@@ -631,7 +681,7 @@ var CONFIG = {
     var K = KINDS[state.kind], t = state.tab, ehs = state.kind === "ehs", title, sub;
     if (t === "new") { title = K.title; sub = K.sub; }
     else if (t === "hist") { title = "My reports"; sub = "Follow the status and comments on the " + K.short + " reports you sent."; }
-    else { title = "Reviewer workspace"; sub = ehs ? "Triage concerns, run BPS / audit review sessions and send the closing report." : "Triage and resolve facility issues."; }
+    else { title = "Reviewer workspace"; sub = ehs ? "Triage concerns, run BBS audits and review sessions, and send the closing report." : "Triage and resolve facility issues."; }
     $("eyebrow").textContent = K.short + "  \u00b7  " + TAB_LABEL[t]; $("pageTitle").textContent = title; $("pageSub").textContent = sub;
     document.title = title + " \u2013 IR Eureka"; renderNav();
   }
@@ -674,12 +724,15 @@ var CONFIG = {
 
   function chip(label, color, on, onClick, cls){
     var b = el("button", { type:"button", "class":"chip" + (on ? " on" : "") + (cls ? " " + cls : ""), role:"radio", "aria-checked": String(!!on) }, label);
-    b.style.setProperty("--tc", color || "#64748b"); if (onClick) b.addEventListener("click", onClick);
+    b.style.setProperty("--tc", color || "#172033"); if (onClick) b.addEventListener("click", onClick);
     return b;
   }
   function renderKind(){
     var K = KINDS[state.kind], ehs = state.kind === "ehs";
-    $("ehsExtra").hidden = !ehs; $("dangerRow").hidden = !ehs;
+    $("ehsExtra").hidden = !ehs; $("dangerRow").hidden = !ehs; $("ehsFields").hidden = !ehs;
+    $("locLbl").firstChild.nodeValue = ehs ? "Building / area " : "Location ";
+    $("fLoc").placeholder = ehs ? "e.g. Tower A - Ground Floor" : "Plant / area / line / bay";
+    document.querySelector("label[for=fDesc]").firstChild.nodeValue = ehs ? "Observation / description " : "Description ";
     $("emergencyTxt").textContent = CONFIG.emergency; $("submitNote").textContent = K.owner + " is notified by email.";
     var c = $("cats"); c.textContent = "";
     K.cats.forEach(function(name){ c.appendChild(chip(name, "#172033", state.cat === name, function(){ state.cat = name; renderKind(); })); });
@@ -819,7 +872,6 @@ var CONFIG = {
   $("fileVidRec").addEventListener("change", onVideo); $("fileVidPick").addEventListener("change", onVideo);
   $("btnNoVideo").addEventListener("click", clearVideo);
   function fileToB64(f){ return new Promise(function(ok, bad){ var r = new FileReader(); r.onload = function(){ ok(String(r.result).split(",")[1] || ""); }; r.onerror = function(){ bad(new Error("could not read the video")); }; r.readAsDataURL(f); }); }
-
   $("fDesc").addEventListener("input", function(){ $("descCount").textContent = $("fDesc").value.length; });
 
   /* ---------- submit ---------- */
@@ -828,7 +880,8 @@ var CONFIG = {
     return KINDS[state.kind].prefix + "-" + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds()) + "-" + rnd;
   }
   $("btnSubmit").addEventListener("click", function(){
-    var name = $("fName").value.trim(), mail = $("fEmail").value.trim().toLowerCase(), loc = $("fLoc").value.trim(), desc = $("fDesc").value.trim();
+    var name = $("fName").value.trim(), mail = $("fEmail").value.trim().toLowerCase(), loc = $("fLoc").value.trim(), desc = $("fDesc").value.trim(),
+        dept = state.kind === "ehs" ? $("fDept").value.trim() : "", obs = state.kind === "ehs" ? $("fObs").value.trim() : "";
     var err = !state.cat ? "Please choose a category (step 1)." : !state.sev ? "Please choose a severity (step 1)." : !loc ? "Please enter the location (step 2)." : desc.length < 5 ? "Please describe what you saw (step 2)." :
               !name ? "Please enter your name (step 4)." : !validMail(mail) ? "Please enter a valid email (step 4)." : "";
     $("formErr").textContent = err; if (err) return;
@@ -837,7 +890,7 @@ var CONFIG = {
     var id = makeId(), kind = state.kind, sess = kind === "ehs" ? state.session : null, vid = state.video;
     Promise.all([annotated(), vid ? fileToB64(vid.file) : Promise.resolve("")]).then(function(res){
       var payload = { action:"submit", kind: kind, reportId: id, submittedAt: new Date().toISOString(), name: name, email: mail,
-        category: state.cat, severity: state.sev, location: loc, description: desc, imageBase64: res[0],
+        category: state.cat, severity: state.sev, location: loc + (dept ? " | " + dept : ""), description: desc + (obs ? "\nObservers: " + obs : ""), imageBase64: res[0],
         videoBase64: res[1], videoExt: vid ? vid.ext : "",
         pinX: state.mark ? state.mark.x : "", pinY: state.mark ? state.mark.y : "",
         danger: kind === "ehs" && $("fDanger").checked, sessionId: sess ? sess.SessionID : "", sessionTitle: sess ? sess.Title : "" };
@@ -852,7 +905,7 @@ var CONFIG = {
   });
   $("btnAnother").addEventListener("click", function(){
     state.image = null; state.mark = null; state.cat = ""; state.sev = ""; showPhoto(); clearVideo(); $("vidErr").textContent = "";
-    $("fLoc").value = ""; $("fDesc").value = ""; $("descCount").textContent = "0"; $("fDanger").checked = false; $("formErr").textContent = "";
+    $("fLoc").value = ""; $("fDesc").value = ""; $("fDept").value = ""; $("fObs").value = ""; $("descCount").textContent = "0"; $("fDanger").checked = false; $("formErr").textContent = "";
     $("doneCard").hidden = true; $("formCard").hidden = false; renderKind(); window.scrollTo(0, 0);
   });
   function renderLocal(){
@@ -973,9 +1026,8 @@ var CONFIG = {
   }
   $("btnHdClose").addEventListener("click", closeSheets);
 
-
   /* ======================================================================================
-     Reviewer (owner code). General concerns = all reports of the module; BPS / Audit = review sessions (EHS)
+     Reviewer (owner code). General concerns = all reports of the module; BBS / Audit = review sessions (EHS)
      ====================================================================================== */
   function loadRevAuth(){
     var a = load(LS.rev, null);
@@ -1103,10 +1155,82 @@ var CONFIG = {
   });
 
   /* ======================================================================================
-     EHS review sessions (BPS / Audit): create, check-ins, attendance, close with a PDF report
+     EHS review sessions (BBS / Audit): create, check-ins, attendance, close with a PDF report
      ====================================================================================== */
-  var parts = [];   // {name,email}
-  $("btnNewSess").addEventListener("click", function(){ var c = $("nsCard"); c.hidden = !c.hidden; if (!c.hidden) { c.scrollIntoView({ behavior:"smooth", block:"start" }); $("nsTitle").focus(); } });
+  var parts = [];   // extra people added by search / typed email {name,email}; the usual participants are in the checklist below
+
+  /* ---------- usual participants (CONFIG.defaultParticipants): the lead ticks who is invited ---------- */
+  var lcase = function(v){ return String(v || "").trim().toLowerCase(); };
+  function normName(v){ return lcase(v).replace(/[^a-z]/g, ""); }
+  function defaultList(){
+    var ov = load(LS.defEmail, {});
+    return (CONFIG.defaultParticipants || []).map(function(p){
+      var email = lcase(p.email) || lcase(ov[p.name]);
+      return { name:p.name, email:email, group:p.group === "mandatory" ? "mandatory" : "other", key: email || "name:" + normName(p.name) };
+    });
+  }
+  function findDefault(email, name){
+    email = lcase(email); var nn = normName(name), list = defaultList();
+    for (var i = 0; i < list.length; i++) { if ((email && list[i].email === email) || (!list[i].email && nn && normName(list[i].name) === nn)) return list[i]; }
+    return null;
+  }
+  function isMandatory(email, name){ var d = findDefault(email, name); return !!d && d.group === "mandatory"; }
+  function niceName(n){ var m = String(n || "").match(/^([^,]+),\s*(.+)$/); return m ? (m[2] + " " + m[1]).trim() : String(n || ""); }   // "KV, Ramesh" -> "Ramesh KV"
+  function shownName(email, name){ var d = findDefault(email, name); return d ? d.name : niceName(name || email); }
+  var defOn = null, resolving = null;   // defOn: key -> ticked ; resolving: usual participant waiting for an email from the directory search
+  function resetDefaults(){ defOn = {}; defaultList().forEach(function(p){ defOn[p.key] = p.group === "mandatory" && !!p.email; }); }
+  function selectedPeople(){
+    if (!defOn) resetDefaults();
+    var out = [], seen = {};
+    defaultList().forEach(function(p){ if (defOn[p.key] && p.email && !seen[p.email]) { seen[p.email] = 1; out.push({ name:p.name, email:p.email }); } });
+    parts.forEach(function(p){ if (!seen[p.email]) { seen[p.email] = 1; out.push({ name:p.name, email:p.email }); } });
+    return out;
+  }
+  function updateCount(){ var n = selectedPeople().length; $("nsCount").textContent = n + " participant" + (n === 1 ? "" : "s") + " will be invited by email."; }
+  function renderDefaults(){
+    if (!defOn) resetDefaults();
+    var box = $("nsDefaults"); box.textContent = ""; var list = defaultList();
+    if (resolving) {   // makes clear that the next directory pick fills the email of this usual participant
+      var hint = el("div", { "class":"note" }, "Pick the directory entry for " + resolving.name + " below, or type the full email and press Add typed email. "), cx = el("button", { type:"button", "class":"linkbtn" }, "Cancel");
+      cx.addEventListener("click", function(){ resolving = null; renderDefaults(); }); hint.appendChild(cx); box.appendChild(hint);
+    }
+    [["mandatory", "Mandatory participants", "mand"], ["other", "Other usual participants", "oth"]].forEach(function(g){
+      var items = list.filter(function(p){ return p.group === g[0]; }); if (!items.length) return;
+      var wrap = el("div", { "class":"dgroup " + g[2] }), head = el("div", { "class":"dgroup-h" }), grid = el("div", { "class":"dgrid" });
+      var n = items.filter(function(p){ return defOn[p.key]; }).length, right = el("span");
+      head.appendChild(el("span", null, g[1])); right.appendChild(el("small", null, n + " of " + items.length + " selected"));
+      var all = el("button", { type:"button", "class":"btn" }, "All"), none = el("button", { type:"button", "class":"btn" }, "None");
+      all.addEventListener("click", function(){ items.forEach(function(p){ if (p.email) defOn[p.key] = true; }); renderDefaults(); });
+      none.addEventListener("click", function(){ items.forEach(function(p){ defOn[p.key] = false; }); renderDefaults(); });
+      right.appendChild(all); right.appendChild(document.createTextNode(" ")); right.appendChild(none); head.appendChild(right); wrap.appendChild(head);
+      items.forEach(function(p){
+        var lab = el("label", { "class":"dpick" + (p.email ? "" : " off") }), cb = el("input", { type:"checkbox" }); cb.checked = !!defOn[p.key]; cb.disabled = !p.email;
+        cb.addEventListener("change", function(){ defOn[p.key] = cb.checked; renderDefaults(); });
+        lab.appendChild(cb); lab.appendChild(el("span", null, p.name));
+        if (!p.email) {
+          var f = el("button", { type:"button", "class":"dfind" }, "find email");
+          f.addEventListener("click", function(e){ e.preventDefault(); resolving = p; renderDefaults(); var inp = $("nsFind"); inp.value = p.name.replace(/\s+[A-Z]{1,3}$/, ""); inp.focus(); inp.dispatchEvent(new Event("input")); });
+          lab.appendChild(f);
+        }
+        grid.appendChild(lab);
+      });
+      wrap.appendChild(grid); box.appendChild(wrap);
+    });
+    updateCount();
+  }
+  // a person chosen in the directory search: fills the email of a usual participant, ticks a usual participant, or becomes an extra chip
+  function pickPerson(name, email){
+    email = lcase(email); if (!validMail(email)) return;
+    if (!defOn) resetDefaults();
+    if (resolving) {
+      var ov = load(LS.defEmail, {}), d = resolving; resolving = null; ov[d.name] = email; save(LS.defEmail, ov);
+      delete defOn[d.key]; defOn[email] = true; renderDefaults(); return;
+    }
+    var d2 = findDefault(email, name);
+    if (d2 && d2.email) { defOn[d2.key] = true; renderDefaults(); return; }
+    addPart(name, email);
+  }
+  $("btnNewSess").addEventListener("click", function(){ var c = $("nsCard"); c.hidden = !c.hidden; if (!c.hidden) { renderDefaults(); renderChips(); c.scrollIntoView({ behavior:"smooth", block:"start" }); $("nsTitle").focus(); } });
   function renderChips(){
     var box = $("nsChips"); box.textContent = "";
     parts.forEach(function(p, i){
@@ -1114,11 +1238,12 @@ var CONFIG = {
       var x = el("button", { type:"button", "aria-label":"Remove " + (p.name || p.email) }, "\u00d7"); x.addEventListener("click", function(){ parts.splice(i, 1); renderChips(); });
       c.appendChild(x); box.appendChild(c);
     });
+    updateCount();
   }
   function addPart(name, email){
-    email = String(email || "").trim().toLowerCase(); if (!validMail(email)) return;
-    if (parts.some(function(p){ return p.email === email; })) return;
-    parts.push({ name: name || email, email: email }); renderChips();
+    email = lcase(email); if (!validMail(email)) return;
+    if (selectedPeople().some(function(p){ return p.email === email; })) return;
+    parts.push({ name: niceName(name) || email, email: email }); renderChips();
   }
   // directory search (Office 365 Users through the flow), shared by the session form and the attendance sheet
   function bindFind(inputId, hitsId, onPick){
@@ -1142,29 +1267,34 @@ var CONFIG = {
       }, 300);
     });
   }
-  bindFind("nsFind", "nsHits", addPart);
+  bindFind("nsFind", "nsHits", pickPerson);
   $("btnAddMail").addEventListener("click", function(){
     var v = $("nsFind").value.trim(); if (!validMail(v)) { $("nsErr").textContent = "Type a full email address first."; return; }
-    $("nsErr").textContent = ""; addPart(v.split("@")[0], v); $("nsFind").value = ""; $("nsHits").hidden = true;
+    $("nsErr").textContent = ""; pickPerson(v.split("@")[0], v); $("nsFind").value = ""; $("nsHits").hidden = true;
   });
-  $("btnLastPart").addEventListener("click", function(){ load(LS.lastPart, []).forEach(function(p){ addPart(p.name, p.email); }); });
+  $("btnLastPart").addEventListener("click", function(){
+    var last = load(LS.lastPart, []); if (!last.length) { $("nsErr").textContent = "There is no earlier session on this device yet."; return; }
+    $("nsErr").textContent = ""; resetDefaults(); Object.keys(defOn).forEach(function(k){ defOn[k] = false; }); parts = [];
+    last.forEach(function(p){ var d = findDefault(p.email, p.name); if (d && d.email) defOn[d.key] = true; else addPart(p.name, p.email); });
+    renderDefaults(); renderChips();
+  });
   function sessionCode(type){
-    var d = $("nsDate").value || today(), pre = type === "BPS review" ? "BPS" : type === "Safety audit" ? "AUD" : "MON";
+    var d = $("nsDate").value || today(), pre = type === "BBS audit" || type === "BPS review" ? "BBS" : type === "Safety audit" ? "AUD" : "MON";
     return pre + "-" + d.slice(5, 7) + d.slice(8, 10) + "-" + Math.random().toString(36).slice(2, 5).toUpperCase();
   }
   function sessionLink(id){ return location.href.split("#")[0].split("?")[0] + "?kind=ehs&s=" + encodeURIComponent(id); }
   var lastLink = "";
   $("btnCreateSess").addEventListener("click", function(){
-    var type = $("nsType").value, title = $("nsTitle").value.trim(), date = $("nsDate").value; $("nsErr").textContent = "";
+    var type = $("nsType").value, title = $("nsTitle").value.trim(), date = $("nsDate").value, people = selectedPeople(); $("nsErr").textContent = "";
     if (!title) { $("nsErr").textContent = "Please enter a title."; return; }
     if (!date) { $("nsErr").textContent = "Please choose the date."; return; }
-    if (!parts.length) { $("nsErr").textContent = "Add at least one participant."; return; }
+    if (!people.length) { $("nsErr").textContent = "Tick or add at least one participant."; return; }
     var id = sessionCode(type), btn = $("btnCreateSess"); btn.disabled = true; btn.textContent = "Creating\u2026";
     rpost({ action:"createsession", sessionId: id, type: type, title: title, date: date, startTime: $("nsTime").value, area: $("nsArea").value.trim(), lead: $("nsLead").value.trim(),
-      leadEmail: curRev().email, participants: parts.map(function(p){ return p.name; }).join("; "), participantEmails: parts.map(function(p){ return p.email; }).join(";"), notes: $("nsNotes").value.trim() })
+      leadEmail: curRev().email, participants: people.map(function(p){ return p.name; }).join("; "), participantEmails: people.map(function(p){ return p.email; }).join(";"), notes: $("nsNotes").value.trim() })
       .then(function(){
-        save(LS.lastPart, parts.slice()); lastLink = sessionLink(id); $("nsCode").textContent = id; $("nsDone").hidden = false;
-        $("nsMsg").textContent = parts.length + " participant(s) invited by email."; parts = []; renderChips(); $("nsTitle").value = ""; loadRev();
+        save(LS.lastPart, people); lastLink = sessionLink(id); $("nsCode").textContent = id; $("nsDone").hidden = false;
+        $("nsMsg").textContent = people.length + " participant(s) invited by email."; parts = []; resetDefaults(); renderDefaults(); renderChips(); $("nsTitle").value = ""; loadRev();
       }).catch(function(e){ $("nsErr").textContent = e.status === 409 ? "That code already exists. Try again." : "Could not create the session (" + e.message + ")."; })
       .then(function(){ btn.disabled = false; btn.textContent = "Create session and invite"; });
   });
@@ -1181,6 +1311,7 @@ var CONFIG = {
   function sessionCheckins(s){ return rev.checkins.filter(function(c){ return String(c.sessionId).toUpperCase() === String(s.SessionID).toUpperCase(); }); }
   function renderSessions(){
     var box = $("sList"); box.textContent = ""; if (!curRev() || state.kind !== "ehs") return;
+    renderDefaults(); renderChips();
     var list = rev.sessions.slice().sort(function(a, b){ return String(b.SessionDate).localeCompare(String(a.SessionDate)); });
     if (!list.length) { $("nsCard").hidden = false; box.appendChild(emptyMsg("No review sessions yet. Create the first one above.")); return; }
     list.forEach(function(s){
@@ -1204,6 +1335,7 @@ var CONFIG = {
         var cl = el("button", { type:"button", "class":"btn sm primary" }, "Close session"); cl.addEventListener("click", function(){ startReport(s, "close"); }); row.appendChild(cl);
       } else {
         var dl = el("button", { type:"button", "class":"btn sm" }, "Download PDF"); dl.addEventListener("click", function(){ downloadSavedPdf(s, dl, msg); }); row.appendChild(dl);
+        var xl = el("button", { type:"button", "class":"btn sm" }, "Download Excel"); xl.addEventListener("click", function(){ downloadXlsx(s, xl, msg); }); row.appendChild(xl);
         var rs = el("button", { type:"button", "class":"btn sm primary" }, "Re-send report"); rs.addEventListener("click", function(){ startReport(s, "resend"); }); row.appendChild(rs);
       }
       row.appendChild(msg); c.appendChild(row); box.appendChild(c);
@@ -1212,14 +1344,16 @@ var CONFIG = {
 
   /* ---------- attendance (the lead confirms who was present) ---------- */
   var att = { s:null, rows:[] };
+  // everybody who was invited, checked in, or was added by the lead; each row knows if it is a mandatory participant
   function buildAttendance(s){
     var names = String(s.Participants || "").split(";").map(function(x){ return x.trim(); }), inv = splitList(s.ParticipantEmails).map(function(e, i){ return { email: e.toLowerCase(), name: names[i] || e }; });
     var latest = {}; sessionCheckins(s).forEach(function(c){ var k = String(c.email).toLowerCase(); if (!latest[k] || String(c.time) > String(latest[k].time)) latest[k] = c; });
     var saved = attSaved(s) ? splitList(s.AttendeeEmails).map(function(e){ return e.toLowerCase(); }) : null, savedNames = String(s.Attendees || "").split(";").map(function(x){ return x.trim(); }), seen = {}, rows = [];
     function present(email, def){ return saved ? saved.indexOf(email) > -1 : def; }
-    inv.forEach(function(p){ var ci = latest[p.email]; seen[p.email] = 1; rows.push({ email:p.email, name:p.name, tag:"invited", time: ci ? ci.time : "", present: present(p.email, !!ci) }); });
-    Object.keys(latest).forEach(function(k){ if (seen[k]) return; seen[k] = 1; var ci = latest[k]; rows.push({ email:k, name: ci.name || k, tag:"walk-in", time: ci.time, present: present(k, true) }); });
-    if (saved) saved.forEach(function(e, i){ if (seen[e]) return; seen[e] = 1; rows.push({ email:e, name: savedNames[i] || e, tag:"added", time:"", present:true }); });
+    function mk(email, name, tag, time, pres){ return { email:email, name:shownName(email, name), tag:tag, time:time, present:pres, group: isMandatory(email, name) ? "mandatory" : "other" }; }
+    inv.forEach(function(p){ var ci = latest[p.email]; seen[p.email] = 1; rows.push(mk(p.email, p.name, "invited", ci ? ci.time : "", present(p.email, !!ci))); });
+    Object.keys(latest).forEach(function(k){ if (seen[k]) return; seen[k] = 1; var ci = latest[k]; rows.push(mk(k, ci.name || k, "walk-in", ci.time, present(k, true))); });
+    if (saved) saved.forEach(function(e, i){ if (seen[e]) return; seen[e] = 1; rows.push(mk(e, savedNames[i] || e, "added", "", true)); });
     return rows;
   }
   function openAttendance(s, note){
@@ -1230,18 +1364,22 @@ var CONFIG = {
   function renderAttendance(){
     var t = $("aTable"); t.textContent = "";
     if (!att.rows.length) { var r0 = el("tr"), c0 = el("td"); c0.colSpan = 2; c0.textContent = "No participants yet. Add people below."; r0.appendChild(c0); t.appendChild(r0); return; }
-    att.rows.forEach(function(p, i){
-      var tr = el("tr"), td1 = el("td"), cb = el("input", { type:"checkbox", "aria-label":"Present: " + p.name }); cb.checked = !!p.present;
-      cb.addEventListener("change", function(){ p.present = cb.checked; }); td1.appendChild(cb); tr.appendChild(td1);
-      var td2 = el("td"), nm = el("span", null, p.name); td2.appendChild(nm);
-      td2.appendChild(el("span", { "class":"tag" + (p.tag === "walk-in" ? " walk" : p.tag === "added" ? " add" : "") }, p.tag === "walk-in" ? "walk-in" : p.tag === "added" ? "added by lead" : "invited"));
-      td2.appendChild(el("small", null, p.email + (p.time ? " \u00b7 checked in " + hm(p.time) : " \u00b7 not checked in"))); tr.appendChild(td2); t.appendChild(tr);
+    [["mandatory", "Mandatory participants"], ["other", "Other participants"]].forEach(function(g){
+      var items = att.rows.filter(function(p){ return p.group === g[0]; }); if (!items.length) return;
+      var hr = el("tr", { "class":"att-sec" }), hc = el("td"); hc.colSpan = 2; hc.textContent = g[1] + " \u00b7 " + items.filter(function(p){ return p.present; }).length + " of " + items.length + " present"; hr.appendChild(hc); t.appendChild(hr);
+      items.forEach(function(p){
+        var tr = el("tr"), td1 = el("td"), cb = el("input", { type:"checkbox", "aria-label":"Present: " + p.name }); cb.checked = !!p.present;
+        cb.addEventListener("change", function(){ p.present = cb.checked; renderAttendance(); }); td1.appendChild(cb); tr.appendChild(td1);
+        var td2 = el("td"); td2.appendChild(el("span", null, p.name));
+        td2.appendChild(el("span", { "class":"tag" + (p.tag === "walk-in" ? " walk" : p.tag === "added" ? " add" : "") }, p.tag === "walk-in" ? "walk-in" : p.tag === "added" ? "added by lead" : "invited"));
+        td2.appendChild(el("small", null, p.email + (p.time ? " \u00b7 checked in " + hm(p.time) : " \u00b7 not checked in"))); tr.appendChild(td2); t.appendChild(tr);
+      });
     });
   }
   function attAdd(name, email){
     email = String(email || "").trim().toLowerCase(); if (!validMail(email)) return;
     var ex = att.rows.filter(function(p){ return p.email === email; })[0];
-    if (ex) ex.present = true; else att.rows.push({ email: email, name: name || email, tag:"added", time:"", present:true });
+    if (ex) ex.present = true; else att.rows.push({ email: email, name: shownName(email, name), tag:"added", time:"", present:true, group: isMandatory(email, name) ? "mandatory" : "other" });
     renderAttendance();
   }
   bindFind("aFind", "aHits", attAdd);
@@ -1365,140 +1503,104 @@ var CONFIG = {
     return out;
   };
 
-  /* ---------- session report layout ---------- */
+  /* ======================================================================================
+     Audit report in the format of the team's sheet: "Attendees" block (mandatory present / mandatory absent / other present) + action table.
+     The same model feeds the PDF and the Excel download.
+     ====================================================================================== */
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function dParts(v, asDay){
+    var m = asDay ? String(v || "").match(/^(\d{4})-(\d{2})-(\d{2})/) : null;
+    if (m) return { d:+m[3], m:+m[2] - 1, y:+m[1] };
+    var t = toDate(v); return t ? { d:t.getDate(), m:t.getMonth(), y:t.getFullYear() } : null;
+  }
+  function dShort(v, asDay){ var p = dParts(v, asDay); return p ? p.d + "-" + MON[p.m] + "-" + p.y : ""; }
+  function dLong(v, asDay){ var p = dParts(v, asDay); return p ? pad(p.d) + " " + MON[p.m] + " " + p.y : ""; }
+  function tShort(v){ var t = toDate(v); if (!t) return ""; var h = t.getHours(); return (h % 12 || 12) + ":" + pad(t.getMinutes()) + " " + (h >= 12 ? "PM" : "AM"); }
+  var SHEET_COLS = [["Action ID",52],["Type of Concern Report",50],["Dept /Business",54],["Date",48],["Time",32],["Building",54],["Observers",62],["Observation / Description",110],["Corrective action",110],["Responsibility",62],["Status",34],["Closure due date",48],["Closed date",48],["Comments",44]];
+  function sheetCells(r){ return [r.id, r.type, r.dept, r.date, r.time, r.building, r.observers, r.text, r.corrective, r.responsibility, r.status, r.due, r.closed, r.comments]; }
+  function sheetRows(s){
+    return sessionRows(s).slice().sort(function(a, b){ return String(a.Timestamp).localeCompare(String(b.Timestamp)); }).map(function(r){
+      var hs = rowsFor(rev.history, r.ReportID).slice().sort(function(a, b){ return String(a.Timestamp).localeCompare(String(b.Timestamp)); });
+      var notes = hs.filter(function(h){ return String(h.Comment || "").trim(); });
+      // corrective action = the first note written when the action was assigned (or the first note); comments = the latest later note
+      var corr = notes.filter(function(h){ return /^(action assigned|under review)$/i.test(h.Status); })[0] || notes[0] || null, last = notes.length ? notes[notes.length - 1] : null;
+      var loc = String(r.LocationText || "").split(" | "), dsc = String(r.Description || ""), om = dsc.match(/\n?Observers:\s*([^\n]+)\s*$/i), done = isDone(r, "ehs");
+      return { id:r.ReportID, type:(CONFIG.concernTypes || {})[r.Category] || r.Category || "", dept:loc.slice(1).join(" | "), date:dShort(r.Timestamp), time:tShort(r.Timestamp), building:loc[0] || "",
+        observers: om ? om[1].trim() : (r.ReporterName || ""), text: (om ? dsc.slice(0, om.index) : dsc).trim(), corrective: corr ? String(corr.Comment).trim() : "", responsibility:r.AssignedTo || "",
+        status: done ? "Closed" : "Open", due: dayKey(r.DueDate) ? dShort(r.DueDate, true) : "", closed: done && r.ClosedDate ? dShort(r.ClosedDate) : "", comments: last && last !== corr ? String(last.Comment).trim() : "",
+        severity:r.Severity, hasPhoto:isTrue(r.HasPhoto), raw:r };
+    });
+  }
+  function attendeeModel(s){
+    var rows = buildAttendance(s), present = rows.filter(function(p){ return p.present; });
+    var absent = defaultList().filter(function(d){ return d.group === "mandatory" && !present.some(function(p){ return (d.email && p.email === d.email) || (!d.email && normName(p.name) === normName(d.name)); }); });
+    return { mandPresent: present.filter(function(p){ return p.group === "mandatory"; }).map(function(p){ return p.name; }),
+             mandAbsent: absent.map(function(d){ return d.name; }),
+             otherPresent: present.filter(function(p){ return p.group !== "mandatory"; }).map(function(p){ return p.name; }), presentCount: present.length };
+  }
+  function sheetModel(s){
+    return { s:s, heading:(s.Type || "Audit") + " report", subheading:s.Title + (s.Area ? " \u00b7 " + s.Area : ""), dateLong:dLong(s.SessionDate, true) + (s.StartTime ? "  " + s.StartTime : ""), att:attendeeModel(s), rows:sheetRows(s) };
+  }
+
   function layoutReport(d, c){
-    var W = d.W, H = d.H, M = 36, CW = W - 2 * M, y = 0;
-    var INK = "#172033", SLATE = "#556176", MUTED = "#7b8494", LINE = "#dde2e8", RED = "#d71920", BG = "#f4f6f8", ZEBRA = "#fafbfc";
-    function firstPage(){
+    var W = d.W, H = d.H, M = 22, CW = W - 2 * M, y = 0, K = "#000000", tot = SHEET_COLS.reduce(function(a, x){ return a + x[1]; }, 0);
+    var cols = SHEET_COLS.map(function(x){ return { h:x[0], w:x[1] * CW / tot }; });
+    function box(x, yy, w, h, fill, stroke){ d.rect(x, yy, w, h, fill || null, stroke || null, 0.6); }
+    function trunc(str, w, size, bold){ return wrapText(str, w, size, bold, 1)[0] || ""; }
+    function first(){
       d.newPage(); var lx = M;
-      if (c.logo) { var lh = 30, lw = c.logo.w / c.logo.h * lh; d.image(c.logo.name, M, 24, lw, lh); lx = M + lw + 14; }
-      d.text(lx, 42, c.heading, 20, true, INK); d.text(lx, 58, c.subheading, 10.5, false, SLATE);
-      var g = "Generated " + c.generated; d.text(W - M - sw(g, 8.5, false), 42, g, 8.5, false, MUTED);
-      d.rect(M, 68, CW, 2, RED); y = 86;
+      if (c.logo) { var lh = 28, lw = c.logo.w / c.logo.h * lh; d.image(c.logo.name, M, 16, lw, lh); lx = M + lw + 12; }
+      d.text(lx, 32, c.m.heading, 17, true, "#172033"); d.text(lx, 46, c.m.subheading, 9.5, false, "#556176");
+      var g = "Generated " + c.generated; d.text(W - M - sw(g, 8, false), 32, g, 8, false, "#7b8494");
+      d.rect(M, 54, CW, 1.6, "#d71920"); y = 66;
     }
-    function nextPage(){ d.newPage(); d.text(M, 24, c.runHead, 8.5, false, SLATE); d.line(M, 30, W - M, 30, LINE, 0.6); y = 46; }
-    function ensure(h){ if (y + h > H - 46) { nextPage(); return true; } return false; }
-    function section(t){ ensure(40); d.rect(M, y, 3, 13, RED); d.text(M + 9, y + 10.5, t, 11.5, true, INK); y += 24; }
-    function thead(cols){
-      d.rect(M, y, CW, 18, BG); var x = M;
-      cols.forEach(function(col){ d.text(x + 5, y + 12, col.h, 8, true, SLATE); x += col.w; });
-      y += 18;
+    function nextPage(){ d.newPage(); d.text(M, 14, c.runHead, 8, false, "#556176"); d.line(M, 20, W - M, 20, "#dde2e8", 0.6); y = 30; }
+    function ensure(h){ if (y + h > H - 40) { nextPage(); return true; } return false; }
+    first();
+    // ---- attendees block, as in the sheet
+    var a = c.m.att, cw5 = CW / 5, rh = 14, n = Math.max(a.mandAbsent.length, Math.ceil(a.mandPresent.length / 2), Math.ceil(a.otherPresent.length / 2), 1);
+    box(M, y, CW, 17, "#000000", K);
+    d.text(M + cw5 * 1.5 - sw("Attendees", 9.5, true) / 2, y + 12, "Attendees", 9.5, true, "#ffffff"); d.text(M + cw5 * 3 + 6, y + 12, "DATE: " + c.m.dateLong, 9.5, true, "#ffffff"); y += 17;
+    box(M, y, cw5 * 2, 26, "#00b050", K); d.text(M + 5, y + 16, "Mandatory Participants Present", 9, true, "#ffffff");
+    box(M + cw5 * 2, y, cw5, 26, "#ff0000", K); d.text(M + cw5 * 2 + 5, y + 11, "Mandatory", 8.5, true, "#ffffff"); d.text(M + cw5 * 2 + 5, y + 21, "Participants Absent", 8.5, true, "#ffffff");
+    box(M + cw5 * 3, y, cw5 * 2, 26, "#808080", K); d.text(M + cw5 * 3 + 5, y + 16, "Other participants Present", 9, true, "#ffffff"); y += 26;
+    for (var i = 0; i < n; i++) {
+      [a.mandPresent[i], a.mandPresent[n + i], a.mandAbsent[i], a.otherPresent[i], a.otherPresent[n + i]].forEach(function(nm, k){
+        box(M + k * cw5, y, cw5, rh, null, K); if (nm) d.text(M + k * cw5 + 4, y + 10, trunc(nm, cw5 - 8, 8.5, false), 8.5, false, "#111111");
+      });
+      y += rh;
     }
-    function trunc(s, w, size, bold){ var l = wrapText(s, w, size, bold, 1)[0] || ""; return l; }
-
-    firstPage();
-    // -- session details
-    var items = [["Type", c.s.Type], ["Title", c.s.Title], ["Date and time", c.when], ["Area", c.s.Area || "-"], ["Lead", c.lead], ["Session code", c.s.SessionID]];
-    var cw3 = CW / 3;
-    items.forEach(function(it, i){
-      var cx = M + (i % 3) * cw3, cy = y + Math.floor(i / 3) * 36;
-      d.text(cx, cy + 8, it[0], 8, false, MUTED);
-      var ls = wrapText(it[1], cw3 - 12, 10, true, 2); ls.forEach(function(l, k){ d.text(cx, cy + 21 + k * 11, l, 10, true, INK); });
+    y += 14;
+    // ---- action table, as in the sheet
+    function thead(){
+      var hs = cols.map(function(c0){ return wrapText(c0.h, c0.w - 6, 6.8, true, 3); }), hh = Math.max.apply(null, hs.map(function(x){ return x.length; })) * 8.2 + 8, x = M;
+      hs.forEach(function(ls, k){ box(x, y, cols[k].w, hh, "#ccffcc", K); ls.forEach(function(l, j){ d.text(x + 3, y + 10 + j * 8.2, l, 6.8, true, "#111111"); }); x += cols[k].w; }); y += hh;
+    }
+    thead();
+    if (!c.m.rows.length) { box(M, y, CW, 20, null, K); d.text(M + 6, y + 13, "No concerns were recorded in this session.", 8, false, "#556176"); y += 20; }
+    c.m.rows.forEach(function(r){
+      var ls = sheetCells(r).map(function(v, k){ return wrapText(v, cols[k].w - 6, 6.8, k === 0, 18); }), h = Math.max(Math.max.apply(null, ls.map(function(x){ return x.length; })) * 8.2 + 7, 20), x = M;
+      if (ensure(h)) thead();
+      ls.forEach(function(lines, k){ box(x, y, cols[k].w, h, null, K); lines.forEach(function(l, j){ d.text(x + 3, y + 9.5 + j * 8.2, l, 6.8, k === 0, "#111111"); }); x += cols[k].w; }); y += h;
     });
-    y += 80;
-    // -- KPIs
-    var K = [["Concerns", c.stats.total], ["High / Critical", c.stats.high], ["Open", c.stats.open], ["Closed", c.stats.closed], ["Present", c.present.length]], kw = (CW - 4 * 10) / 5;
-    K.forEach(function(k, i){
-      var kx = M + i * (kw + 10); d.rect(kx, y, kw, 46, "#ffffff", LINE, 0.8);
-      d.text(kx + 10, y + 26, String(k[1]), 20, true, i === 1 && k[1] ? RED : INK); d.text(kx + 10, y + 39, k[0], 8.5, false, SLATE);
-    });
-    y += 62;
-    // -- severity + category bars
-    var colW = (CW - 24) / 2, sy = y;
-    d.text(M, sy + 8, "By severity", 9.5, true, INK);
-    var maxS = Math.max.apply(null, [1].concat(c.stats.sev.map(function(s){ return s.n; })));
-    c.stats.sev.forEach(function(s, i){
-      var by = sy + 16 + i * 14; d.text(M, by + 9, s.k, 8.5, false, SLATE);
-      d.rect(M + 70, by + 1, colW - 110, 9, ZEBRA, LINE, 0.4); if (s.n) d.rect(M + 70, by + 1, Math.max(2, (colW - 110) * s.n / maxS), 9, s.c);
-      d.text(M + colW - 30, by + 9, String(s.n), 8.5, true, INK);
-    });
-    var cx2 = M + colW + 24; d.text(cx2, sy + 8, "By category", 9.5, true, INK);
-    var cats = c.stats.cats.slice(0, 4), maxC = Math.max.apply(null, [1].concat(cats.map(function(s){ return s.n; })));
-    if (!cats.length) d.text(cx2, sy + 26, "No concerns were raised in this session.", 8.5, false, MUTED);
-    cats.forEach(function(s, i){
-      var by = sy + 16 + i * 14; d.text(cx2, by + 9, trunc(s.k, 110, 8.5, false), 8.5, false, SLATE);
-      d.rect(cx2 + 118, by + 1, colW - 158, 9, ZEBRA, LINE, 0.4); d.rect(cx2 + 118, by + 1, Math.max(2, (colW - 158) * s.n / maxC), 9, "#2563eb");
-      d.text(cx2 + colW - 30, by + 9, String(s.n), 8.5, true, INK);
-    });
-    y = sy + 82;
-
-    // -- attendance
-    section("Attendance");
-    var AC = [{ h:"Name", w:200 }, { h:"Email", w:290 }, { h:"Check-in", w:140 }, { h:"How", w:132 }];
-    if (!c.present.length) { d.text(M, y + 8, "Attendance was not recorded.", 9, false, MUTED); y += 20; }
-    else {
-      thead(AC);
-      c.present.forEach(function(p, i){
-        if (ensure(20)) thead(AC);
-        if (i % 2) d.rect(M, y, CW, 18, ZEBRA);
-        var x = M;
-        [trunc(p.name, 190, 9, true), trunc(p.email, 280, 8.5, false), p.time ? c.fmtTime(p.time) : "-", p.tag === "walk-in" ? "Walk-in" : p.tag === "added" ? "Added by lead" : "Invited"].forEach(function(v, k){
-          d.text(x + 5, y + 12, v, k === 0 ? 9 : 8.5, k === 0, k === 3 && p.tag !== "invited" ? "#92400e" : INK); x += AC[k].w;
+    // ---- photos (not part of the sheet; kept as an appendix)
+    var pics = c.m.rows.filter(function(r){ return c.thumbs[r.id]; });
+    if (pics.length) {
+      y += 18; ensure(140); d.text(M, y + 8, "Photos (" + pics.length + ")", 10, true, "#172033"); y += 18;
+      var per = 6, cwp = CW / per;
+      for (var p0 = 0; p0 < pics.length; p0 += per) {
+        ensure(108);
+        pics.slice(p0, p0 + per).forEach(function(r, k){
+          var th = c.thumbs[r.id], bx = M + k * cwp, sc = Math.min((cwp - 10) / th.w, 80 / th.h);
+          d.image(th.name, bx + 2, y, th.w * sc, th.h * sc); d.text(bx + 2, y + 90, trunc(r.id, cwp - 6, 6.5, true), 6.5, true, "#111111"); d.text(bx + 2, y + 98, trunc((r.type || "") + " \u00b7 " + (r.building || ""), cwp - 6, 6.5, false), 6.5, false, "#556176");
         });
-        d.line(M, y + 18, M + CW, y + 18, LINE, 0.4); y += 18;
-      });
+        y += 108;
+      }
     }
-    if (c.absent.length) {
-      y += 6; var al = wrapText("Absent: " + c.absent.map(function(p){ return p.name; }).join(", "), CW, 8.5, false, 3);
-      ensure(al.length * 11 + 6); al.forEach(function(l){ d.text(M, y + 9, l, 8.5, false, SLATE); y += 11; });
-    }
-    y += 12;
-
-    // -- concerns table
-    section("Concerns raised (" + c.rows.length + ")");
-    var CC = [{ h:"ID", w:78 }, { h:"Category", w:76 }, { h:"Severity", w:46 }, { h:"Location", w:86 }, { h:"Description", w:196 }, { h:"Assigned to", w:86 }, { h:"Due", w:56 }, { h:"Status", w:66 }, { h:"Photo", w:72 }];
-    if (!c.rows.length) { d.text(M, y + 8, "No concerns were raised in this session.", 9, false, MUTED); y += 20; }
-    else {
-      thead(CC);
-      c.rows.forEach(function(r, i){
-        var th = c.thumbs[r.ReportID], lead = 9.8;
-        var cells = [wrapText(r.ReportID, CC[0].w - 8, 7.5, true, 3), wrapText(r.Category, CC[1].w - 8, 8, false, 4), [r.Severity || "-"], wrapText(r.LocationText, CC[3].w - 8, 8, false, 5),
-                     wrapText(r.Description, CC[4].w - 8, 8, false, 12), wrapText(r.AssignedTo || "-", CC[5].w - 8, 8, false, 4), [dayKey(r.DueDate) ? c.fmtDay(r.DueDate) : "-"], wrapText(r.Status, CC[7].w - 8, 8, false, 3)];
-        var lines = Math.max.apply(null, cells.map(function(x){ return x.length; })), rh = Math.max(lines * lead + 10, th ? 60 : 22);
-        if (ensure(rh + 2)) thead(CC);
-        if (i % 2) d.rect(M, y, CW, rh, ZEBRA);
-        var x = M;
-        cells.forEach(function(ls, k){
-          var col = k === 2 ? (c.sevColor[r.Severity] || INK) : (k === 6 && c.overdue(r) ? RED : INK);
-          ls.forEach(function(l, n){ d.text(x + 4, y + 11 + n * lead, l, k === 0 ? 7.5 : 8, k === 0 || k === 2, col); });
-          x += CC[k].w;
-        });
-        if (th) { var bw = 62, bh = 48, sc = Math.min(bw / th.w, bh / th.h), iw = th.w * sc, ih = th.h * sc; d.image(th.name, x + 4, y + 5, iw, ih); }
-        else if (r.HasPhoto === true || /^true$/i.test(String(r.HasPhoto))) d.text(x + 4, y + 12, "In the tool", 7.5, false, MUTED);
-        d.line(M, y + rh, M + CW, y + rh, LINE, 0.4); y += rh;
-      });
-    }
-    y += 12;
-
-    // -- open actions
-    var open = c.rows.filter(function(r){ return !c.isDone(r); }).sort(function(a, b){ return (dayKey(a.DueDate) || "9999").localeCompare(dayKey(b.DueDate) || "9999"); });
-    section("Open actions (" + open.length + ")");
-    var OC = [{ h:"ID", w:118 }, { h:"Concern", w:274 }, { h:"Assigned to", w:140 }, { h:"Due", w:76 }, { h:"Status", w:90 }, { h:"Severity", w:64 }];
-    if (!open.length) { d.text(M, y + 8, "No open actions: every concern from this session is closed.", 9, false, MUTED); y += 20; }
-    else {
-      thead(OC);
-      open.forEach(function(r, i){
-        var txt = wrapText((r.Category || "") + ": " + (r.Description || ""), OC[1].w - 8, 8, false, 2), rh = Math.max(txt.length * 9.8 + 8, 20);
-        if (ensure(rh + 2)) thead(OC);
-        if (i % 2) d.rect(M, y, CW, rh, ZEBRA);
-        var x = M, od = c.overdue(r);
-        d.text(x + 4, y + 11, trunc(r.ReportID, OC[0].w - 8, 7.5, true), 7.5, true, INK); x += OC[0].w;
-        txt.forEach(function(l, n){ d.text(x + 4, y + 11 + n * 9.8, l, 8, false, INK); }); x += OC[1].w;
-        d.text(x + 4, y + 11, trunc(r.AssignedTo || "Unassigned", OC[2].w - 10, 8, false), 8, false, r.AssignedTo ? INK : "#92400e"); x += OC[2].w;
-        d.text(x + 4, y + 11, dayKey(r.DueDate) ? c.fmtDay(r.DueDate) + (od ? " (overdue)" : "") : "-", 8, od, od ? RED : INK); x += OC[3].w;
-        d.text(x + 4, y + 11, trunc(r.Status, 82, 8, false), 8, false, INK); x += OC[4].w;
-        d.text(x + 4, y + 11, r.Severity || "-", 8, true, c.sevColor[r.Severity] || INK);
-        d.line(M, y + rh, M + CW, y + rh, LINE, 0.4); y += rh;
-      });
-    }
-    var ny = y + 22 <= H - 46 ? y + 18 : H - 38;   // never start a new page just for this line
-    d.text(M, ny, "Report prepared by " + c.lead + " from the IR Eureka session record. Statuses are as of " + c.generated + ".", 8, false, MUTED);
-
-    // -- footer + page numbers
-    var foot = "IR Eureka \u00b7 " + c.s.Title + " \u00b7 " + c.s.SessionID;
+    var foot = "IR Eureka \u00b7 " + c.m.s.Title + " \u00b7 " + c.m.s.SessionID;
     d.pages.forEach(function(pg, i){
-      d.page = pg; d.line(M, H - 34, W - M, H - 34, LINE, 0.6); d.text(M, H - 22, foot, 8, false, MUTED);
-      var pn = "Page " + (i + 1) + " of " + d.pages.length; d.text(W - M - sw(pn, 8, false), H - 22, pn, 8, false, MUTED);
+      d.page = pg; d.line(M, H - 30, W - M, H - 30, "#dde2e8", 0.6); d.text(M, H - 18, foot, 7.5, false, "#7b8494");
+      var pn = "Page " + (i + 1) + " of " + d.pages.length; d.text(W - M - sw(pn, 7.5, false), H - 18, pn, 7.5, false, "#7b8494");
     });
   }
 
@@ -1517,37 +1619,108 @@ var CONFIG = {
 
   var pdfCtx = null;   // { s, mode, bytes, url }
   function buildSessionPdf(s, step){
-    var rows = sessionRows(s).sort(function(a, b){ return String(a.Timestamp).localeCompare(String(b.Timestamp)); }), thumbs = {}, logo = null, withPhoto = rows.filter(function(r){ return isTrue(r.HasPhoto); }).slice(0, 40), done = 0;
+    var m = sheetModel(s), thumbs = {}, logo = null, withPhoto = m.rows.filter(function(r){ return r.hasPhoto; }).slice(0, 40), done = 0;
     step("Loading the logo\u2026", 0.03);
     return logoOf().then(function(l){
       logo = l;
       var queue = withPhoto.slice(), workers = [], nWork = Math.min(4, queue.length);
-      function work(){ var r = queue.shift(); if (!r) return Promise.resolve(); return thumbOf(r).then(function(t){ if (t) thumbs[r.ReportID] = t; done++; step("Loading photos " + done + " / " + withPhoto.length + "\u2026", 0.05 + 0.75 * done / withPhoto.length); return work(); }); }
+      function work(){ var r = queue.shift(); if (!r) return Promise.resolve(); return thumbOf(r.raw).then(function(t){ if (t) thumbs[r.id] = t; done++; step("Loading photos " + done + " / " + withPhoto.length + "\u2026", 0.05 + 0.75 * done / withPhoto.length); return work(); }); }
       for (var i = 0; i < nWork; i++) workers.push(work());
       return Promise.all(workers);
     }).then(function(){
       step("Building the PDF\u2026", 0.85);
       var d = new PdfDoc(), logoName = logo ? d.addImage(logo.bytes, logo.w, logo.h) : null;
       Object.keys(thumbs).forEach(function(k){ var t = thumbs[k]; t.name = d.addImage(t.bytes, t.w, t.h); });
-      var names = String(s.Participants || "").split(";").map(function(x){ return x.trim(); }), invMail = splitList(s.ParticipantEmails).map(function(e){ return e.toLowerCase(); });
-      var latest = {}; sessionCheckins(s).forEach(function(ci){ var k = String(ci.email).toLowerCase(); if (!latest[k] || String(ci.time) > String(latest[k].time)) latest[k] = ci; });
-      var att2 = buildAttendance(s), present = att2.filter(function(p){ return p.present; }), absent = att2.filter(function(p){ return !p.present && p.tag === "invited"; });
-      var sevN = {}, catN = {}; rows.forEach(function(r){ sevN[r.Severity] = (sevN[r.Severity] || 0) + 1; catN[r.Category || "Other"] = (catN[r.Category || "Other"] || 0) + 1; });
-      var nOpen = rows.filter(function(r){ return !isDone(r, "ehs"); }).length;
-      var stats = { total: rows.length, open: nOpen, closed: rows.length - nOpen, high: rows.filter(function(r){ return r.Severity === "High" || r.Severity === "Critical"; }).length,
-        sev: SEVS.map(function(v){ return { k:v[0], c:v[1], n:sevN[v[0]] || 0 }; }), cats: Object.keys(catN).map(function(k){ return { k:k, n:catN[k] }; }).sort(function(a, b){ return b.n - a.n; }) };
-      var lead = (s.Lead || who(s.LeadEmail)) + (s.LeadEmail ? " (" + s.LeadEmail + ")" : "");
-      var now = new Date(), gen = now.toLocaleDateString(undefined, { day:"2-digit", month:"short", year:"numeric" }) + " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
-      layoutReport(d, { s: s, rows: rows, thumbs: thumbs, logo: logoName ? { name: logoName, w: logo.w, h: logo.h } : null, stats: stats, present: present, absent: absent, lead: lead, generated: gen,
-        heading: s.Type + " report", subheading: s.Title, runHead: "IR Eureka \u00b7 " + s.Type + " \u00b7 " + s.Title,
-        when: fmtDay(s.SessionDate) + (s.StartTime ? ", " + s.StartTime : ""), fmtTime: fmtDT, fmtDay: fmtDay, isDone: function(r){ return isDone(r, "ehs"); },
-        overdue: function(r){ var k = dayKey(r.DueDate); return !!k && !isDone(r, "ehs") && k < today(); }, sevColor: SEV_COLOR });
-      var bytes = d.build({ title: s.Type + " report: " + s.Title, author: s.Lead || "IR Eureka" });
+      var now = new Date(), gen = dShort(now) + " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
+      layoutReport(d, { m: m, thumbs: thumbs, logo: logoName ? { name: logoName, w: logo.w, h: logo.h } : null, generated: gen, runHead: "IR Eureka \u00b7 " + m.heading + " \u00b7 " + s.Title });
+      var bytes = d.build({ title: m.heading + ": " + s.Title, author: s.Lead || "IR Eureka" });
       step("Report ready.", 1);
-      return { bytes: bytes, pages: d.pages.length, photos: Object.keys(thumbs).length, stats: stats, present: present.length, absent: absent.length };
+      var open = m.rows.filter(function(r){ return r.status === "Open"; }).length;
+      return { bytes: bytes, pages: d.pages.length, photos: Object.keys(thumbs).length, present: m.att.presentCount, model: m,
+        stats: { total: m.rows.length, open: open, closed: m.rows.length - open, high: m.rows.filter(function(r){ return r.severity === "High" || r.severity === "Critical"; }).length } };
     });
   }
   function bytesB64(u8){ var s = "", n = 0x8000; for (var i = 0; i < u8.length; i += n) s += String.fromCharCode.apply(null, u8.subarray(i, i + n)); return btoa(s); }
+
+  /* ---------- Excel (.xlsx) in the same format: tiny zip writer, no library ---------- */
+  var CRC_T = null;
+  function crc32(u8){
+    if (!CRC_T) { CRC_T = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CRC_T[n] = c >>> 0; } }
+    var x = 0xFFFFFFFF; for (var i = 0; i < u8.length; i++) x = CRC_T[(x ^ u8[i]) & 255] ^ (x >>> 8); return (x ^ 0xFFFFFFFF) >>> 0;
+  }
+  function zipStore(files){
+    var enc = new TextEncoder(), out = [], central = [], off = 0;
+    var u16 = function(n){ return [n & 255, (n >> 8) & 255]; }, u32 = function(n){ return [n & 255, (n >> 8) & 255, (n >> 16) & 255, (n >>> 24) & 255]; };
+    function push(a){ out.push(Uint8Array.from(a)); off += a.length; }
+    files.forEach(function(f){
+      var nm = Array.from(enc.encode(f.name)), data = f.data, crc = crc32(data), start = off;
+      push([].concat(u32(0x04034b50), u16(20), u16(0), u16(0), u16(0), u16(0x21), u32(crc), u32(data.length), u32(data.length), u16(nm.length), u16(0), nm));
+      out.push(data); off += data.length;
+      central.push([].concat(u32(0x02014b50), u16(20), u16(20), u16(0), u16(0), u16(0), u16(0x21), u32(crc), u32(data.length), u32(data.length), u16(nm.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(start), nm));
+    });
+    var cStart = off, cSize = 0; central.forEach(function(c){ push(c); cSize += c.length; });
+    push([].concat(u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length), u32(cSize), u32(cStart), u16(0)));
+    var total = 0; out.forEach(function(p){ total += p.length; }); var res = new Uint8Array(total), pos = 0; out.forEach(function(p){ res.set(p, pos); pos += p.length; }); return res;
+  }
+  function xmlEsc(v){ return String(v == null ? "" : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function colL(i){ return String.fromCharCode(65 + i); }
+  function buildXlsx(m){
+    var cells = {}, merges = [], heights = {}, maxR = 0, maxC = 0;
+    function put(r, c, text, st){ cells[r + ":" + c] = { text:text, st:st }; if (r > maxR) maxR = r; if (c > maxC) maxC = c; }
+    function span(r, c1, c2, text, st){ put(r, c1, text, st); for (var c = c1 + 1; c <= c2; c++) put(r, c, "", st); if (c2 > c1) merges.push(colL(c1) + r + ":" + colL(c2) + r); }
+    var a = m.att, n = Math.max(a.mandAbsent.length, Math.ceil(a.mandPresent.length / 2), Math.ceil(a.otherPresent.length / 2), 1);
+    span(1, 0, 6, "Attendees", 1); span(1, 7, 8, "DATE: " + m.dateLong, 2);
+    span(2, 0, 3, "Mandatory Participants Present", 3); span(2, 4, 6, "Mandatory Participants Absent", 4); span(2, 7, 8, "Other participants Present", 5); heights[2] = 30;
+    for (var i = 0; i < n; i++) {
+      var r = 3 + i; span(r, 0, 1, a.mandPresent[i] || "", 6); span(r, 2, 3, a.mandPresent[n + i] || "", 6); span(r, 4, 6, a.mandAbsent[i] || "", 6); put(r, 7, a.otherPresent[i] || "", 6); put(r, 8, a.otherPresent[n + i] || "", 6);
+    }
+    var hr = 3 + n + 1; SHEET_COLS.forEach(function(c, k){ put(hr, k, c[0], 7); }); heights[hr] = 32;
+    m.rows.forEach(function(row, i){ sheetCells(row).forEach(function(v, k){ put(hr + 1 + i, k, v, 6); }); });
+    if (!m.rows.length) span(hr + 1, 0, 13, "No concerns were recorded in this session.", 6);
+    var rowsXml = "";
+    for (var rr = 1; rr <= maxR; rr++) {
+      var cx = "";
+      for (var cc = 0; cc <= maxC; cc++) {
+        var ce = cells[rr + ":" + cc]; if (!ce) continue; var ref = colL(cc) + rr;
+        cx += ce.text === "" ? '<c r="' + ref + '" s="' + ce.st + '"/>' : '<c r="' + ref + '" s="' + ce.st + '" t="inlineStr"><is><t xml:space="preserve">' + xmlEsc(ce.text) + "</t></is></c>";
+      }
+      rowsXml += '<row r="' + rr + '"' + (heights[rr] ? ' ht="' + heights[rr] + '" customHeight="1"' : "") + ">" + cx + "</row>";
+    }
+    var widths = [14, 16, 18, 12, 9, 18, 20, 45, 45, 18, 9, 12, 12, 16], colsXml = widths.map(function(w, k){ return '<col min="' + (k + 1) + '" max="' + (k + 1) + '" width="' + w + '" customWidth="1"/>'; }).join("");
+    var NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"', HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+    var sheet = HEAD + "<worksheet " + NS + '><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>' + colsXml + "</cols><sheetData>" + rowsXml + "</sheetData>" +
+      (merges.length ? '<mergeCells count="' + merges.length + '">' + merges.map(function(x){ return '<mergeCell ref="' + x + '"/>'; }).join("") + "</mergeCells>" : "") +
+      '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToHeight="0"/></worksheet>';
+    var fill = function(rgb){ return '<fill><patternFill patternType="solid"><fgColor rgb="FF' + rgb + '"/><bgColor indexed="64"/></patternFill></fill>'; };
+    var xf = function(font, fl, border, al){ return '<xf numFmtId="0" fontId="' + font + '" fillId="' + fl + '" borderId="' + border + '" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment ' + al + "/></xf>"; };
+    var styles = HEAD + "<styleSheet " + NS + '><fonts count="3"><font><sz val="10"/><name val="Calibri"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="10"/><name val="Calibri"/></font></fonts>' +
+      '<fills count="7"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' + fill("000000") + fill("00B050") + fill("FF0000") + fill("808080") + fill("CCFFCC") + "</fills>" +
+      '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color auto="1"/></left><right style="thin"><color auto="1"/></right><top style="thin"><color auto="1"/></top><bottom style="thin"><color auto="1"/></bottom><diagonal/></border></borders>' +
+      '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8">' +
+      xf(0, 0, 0, 'vertical="top"') + xf(1, 2, 0, 'horizontal="center" vertical="center"') + xf(1, 2, 0, 'horizontal="left" vertical="center"') + xf(1, 3, 0, 'horizontal="left" vertical="center" wrapText="1"') +
+      xf(1, 4, 0, 'horizontal="left" vertical="center" wrapText="1"') + xf(1, 5, 0, 'horizontal="left" vertical="center"') + xf(0, 0, 1, 'vertical="top" wrapText="1"') + xf(2, 6, 1, 'horizontal="center" vertical="center" wrapText="1"') +
+      '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+    var REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", enc = new TextEncoder();
+    var files = [
+      ["[Content_Types].xml", HEAD + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+      ["_rels/.rels", HEAD + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="' + REL + '/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ["xl/workbook.xml", HEAD + "<workbook " + NS + ' xmlns:r="' + REL + '"><sheets><sheet name="BBS audit" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+      ["xl/_rels/workbook.xml.rels", HEAD + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="' + REL + '/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + REL + '/styles" Target="styles.xml"/></Relationships>'],
+      ["xl/styles.xml", styles], ["xl/worksheets/sheet1.xml", sheet]
+    ].map(function(f){ return { name:f[0], data:enc.encode(f[1]) }; });
+    return zipStore(files);
+  }
+  function saveBlob(bytes, name, mime){
+    var url = URL.createObjectURL(new Blob([bytes], { type:mime })), a = el("a", { href:url, download:name, target:"_blank", rel:"noopener" });
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  }
+  var XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+  function downloadXlsx(s, btn, msgEl){
+    if (btn) btn.disabled = true;
+    try { saveBlob(buildXlsx(sheetModel(s)), s.SessionID + "_audit.xlsx", XLSX_MIME); if (msgEl) msgEl.textContent = "Excel downloaded."; }
+    catch(e){ if (msgEl) msgEl.textContent = "Could not build the Excel file (" + e.message + ")."; }
+    if (btn) btn.disabled = false;
+  }
 
   /* ---------- close / re-send flow: build, preview, send ---------- */
   function startReport(s, mode){
@@ -1564,17 +1737,17 @@ var CONFIG = {
     buildSessionPdf(s, function(t, p){ if (alive) { $("pStep").textContent = t; $("pFill").style.width = Math.round(p * 100) + "%"; } }).then(function(res){
       if (!alive) return;
       pdfCtx.bytes = res.bytes; pdfCtx.res = res; pdfCtx.url = URL.createObjectURL(new Blob([res.bytes], { type:"application/pdf" }));
-      $("pOpen").href = pdfCtx.url; $("pDown").href = pdfCtx.url; $("pDown").setAttribute("download", s.SessionID + ".pdf");
+      $("pOpen").href = pdfCtx.url; $("pDown").href = pdfCtx.url; $("pDown").setAttribute("download", s.SessionID + ".pdf"); $("pXlsx").onclick = function(){ downloadXlsx(s, $("pXlsx"), $("pErr")); };
       var sm = $("pSum"); sm.textContent = "";
       [["Pages", res.pages], ["Concerns", res.stats.total], ["Open actions", res.stats.open], ["Photos", res.photos], ["Present", res.present], ["Size", Math.round(res.bytes.length / 1024) + " KB"]].forEach(function(kv){ var x = el("div"); x.appendChild(el("b", null, String(kv[1]))); x.appendChild(el("span", null, kv[0])); sm.appendChild(x); });
       var to = splitList(s.AttendeeEmails).length;
-      $("pNote").textContent = "Check the preview first. The PDF is saved to SharePoint and e-mailed to the " + to + " attendee(s), the lead and the EHS owner. Absent invitees are not e-mailed." + (resend ? " Statuses are taken as they are now." : " Closing a session does not close its concerns.");
+      $("pNote").textContent = "Check the preview first. The PDF follows the format of your audit sheet (attendees, then the action table). It is saved to SharePoint and e-mailed to the " + to + " attendee(s), the lead and the EHS owner. Absent invitees are not e-mailed. The Excel file has the same layout, ready to paste into the audit sheet." + (resend ? " Statuses are taken as they are now." : " Closing a session does not close its concerns.");
       $("pDone").hidden = false; $("btnPSend").hidden = false;
     }).catch(function(e){ if (alive) { $("pErr").textContent = "Could not build the report (" + e.message + ")."; $("pStep").textContent = ""; } });
   }
   $("btnPClose").addEventListener("click", closeSheets);
   $("btnPSend").addEventListener("click", function(){
-    var c = pdfCtx; if (!c || !c.bytes) return; var btn = $("btnPSend"); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Sending\u2026'; $("pErr").textContent = "";
+    var c = pdfCtx; if (!c || !c.bytes) return; var btn = $("btnPSend"); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Sending\u2026'; $("pErr").textContent = "";
     var st = c.res.stats;
     rpost({ action:"closesession", sessionId: c.s.SessionID, pdfBase64: bytesB64(c.bytes), concerns: st.total, highCount: st.high, openCount: st.open }).then(function(){
       c.s.Status = "Closed"; $("pStep").textContent = "Sent. The session is closed and the report is on its way."; $("btnPSend").hidden = true; $("btnPClose").textContent = "Done"; renderSessions(); loadRev();
@@ -1583,7 +1756,7 @@ var CONFIG = {
   });
 
   /* ---------- test hooks (read-only helpers used by the browser tests) ---------- */
-  window.__eureka = { buildSessionPdf: buildSessionPdf, PdfDoc: PdfDoc, wrapText: wrapText, sw: sw, HW: HW, HB: HB, state: state, rev: rev, hist: hist };
+  window.__eureka = { sheetModel: sheetModel, buildXlsx: buildXlsx, buildSessionPdf: buildSessionPdf, PdfDoc: PdfDoc, wrapText: wrapText, sw: sw, HW: HW, HB: HB, state: state, rev: rev, hist: hist };
 
   /* ---------- init ---------- */
   (function init(){
