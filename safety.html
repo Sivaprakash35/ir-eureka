@@ -6,146 +6,257 @@
 <meta name="theme-color" content="#d71920">
 <title>IR Eureka – Safety &amp; Facilities</title>
 <style>
-:root{color-scheme:light;--red:#d71920;--red-soft:#fff1f2;--red-line:#f5c2c5;--ink:#172033;--slate:#556176;--muted:#7b8494;--line:#dde2e8;--canvas:#f4f6f8;--card:#fff;--green:#16a34a;--shadow:0 8px 28px rgba(23,32,51,.12);--shadow-sm:0 2px 10px rgba(23,32,51,.06);font-family:"Segoe UI",Arial,Helvetica,sans-serif}
+:root{color-scheme:light;--red:#d71920;--red-dark:#b30f17;--red-soft:#fdf1f1;--red-line:#f3c9cb;--ink:#172033;--slate:#475467;--muted:#6b7686;--line:#e4e7ec;--line2:#d0d5dd;--canvas:#f5f6f8;--card:#fff;--green:#16a34a;--shadow:0 12px 32px rgba(16,24,40,.16);--sh-sm:0 1px 2px rgba(16,24,40,.05);--r:12px;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--canvas);color:var(--ink);-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--canvas);color:var(--ink);-webkit-tap-highlight-color:transparent;font-size:15px;line-height:1.5}
 button{font-family:inherit;cursor:pointer}[hidden]{display:none!important}
 img{max-width:100%}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.header-inner{max-width:1100px;margin:0 auto;padding:10px clamp(14px,4vw,24px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.ir-logo{height:32px;display:block}
-.brand{padding-left:14px;border-left:1px solid var(--line)}
-.brand h1{margin:0;font-size:18px;letter-spacing:-.3px}.brand p{margin:0;font-size:12px;color:var(--slate)}
-.nav{display:flex;gap:4px;margin-left:auto}
-.nav button,.nav a{border:0;background:transparent;color:var(--slate);font-weight:650;font-size:13.5px;padding:9px 14px;border-radius:8px;text-decoration:none}
-.nav button:hover,.nav a:hover{background:#f1f3f6;color:var(--ink)}
-.nav button.active{background:var(--ink);color:#fff}
-main{max-width:760px;width:100%;margin:0 auto;padding:clamp(14px,4vw,24px)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,4vw,22px);box-shadow:var(--shadow-sm);margin-bottom:14px}
+svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+
+/* ---------- app bar: brand + module switch, then the view tabs ---------- */
+header.appbar{position:static;background:#fff;border-bottom:1px solid var(--line)}
+.appbar-in{max-width:1040px;margin:0 auto;padding:12px clamp(16px,4vw,24px);display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.brandrow{display:flex;align-items:center;gap:12px;min-width:0}
+.ir-logo{height:30px;display:block}
+.brand{padding-left:12px;border-left:1px solid var(--line2)}
+.brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.1px;line-height:1.2}
+.brand p{margin:0;font-size:12px;color:var(--muted)}
+.seg{display:inline-flex;background:#edeff3;padding:3px;border-radius:10px;gap:2px}
+.seg a,.seg button{display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;color:var(--slate);font:600 13.5px/1 "Segoe UI",system-ui,sans-serif;padding:9px 14px;border-radius:8px;text-decoration:none}
+.seg a:hover,.seg button:hover{color:var(--ink)}
+.seg .on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.14);cursor:default}
+.seg .on svg{color:var(--red)}
+nav.tabsbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.tabsbar-in{max-width:1040px;margin:0 auto;padding:0 clamp(10px,3vw,20px);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabsbar-in::-webkit-scrollbar{display:none}
+.tabsbar button{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--muted);font:600 14px/1 "Segoe UI",system-ui,sans-serif;padding:15px 14px 13px;border-bottom:2px solid transparent;white-space:nowrap}
+.tabsbar button:hover{color:var(--ink)}
+.tabsbar button.active{color:var(--ink);border-bottom-color:var(--red)}
+.tabsbar button.active svg{color:var(--red)}
+.tabsbar .count{background:var(--red);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
+
+/* ---------- page ---------- */
+main{max-width:1040px;width:100%;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,4vw,24px) 40px}
+.pagehead{margin:0 0 18px}
+.eyebrow{margin:0 0 4px;font-size:11.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--red)}
+.pagehead h2{margin:0 0 4px;font-size:24px;letter-spacing:-.3px;line-height:1.25}
+.pagehead p{margin:0;color:var(--slate);font-size:14.5px;max-width:70ch}
 h2{margin:0 0 6px;font-size:20px}h3{margin:0 0 8px;font-size:16px}
-.sub{margin:0 0 14px;color:var(--slate);font-size:14px;line-height:1.45}
-.kinds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.kind{display:flex;flex-direction:column;gap:3px;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-align:left}
-.kind b{font-size:15.5px}.kind small{font-size:12px;color:var(--slate)}
-.kind.on{border-color:var(--red);background:var(--red-soft)}
-.btn{height:46px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:600}
-.btn.primary{background:var(--red);border-color:var(--red);color:#fff}.btn.primary:disabled{opacity:.45;cursor:not-allowed}
-.btn.sm{height:36px;padding:0 12px;font-size:13.5px}.btn.ghost{background:transparent}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.row .btn{flex:1;min-width:120px}
-.danger{display:flex;gap:10px;align-items:flex-start;background:#fef2f2;border:1px solid #fca5a5;color:#7f1d1d;padding:10px 12px;border-radius:10px;font-size:13.5px;margin-bottom:12px}
-.modebar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--ink);color:#fff;font-size:13.5px}
-.linkbtn{border:0;background:none;color:#f5c2c5;font-weight:700;font-size:13px;padding:4px}
-label{display:block;font-size:13px;font-weight:600;color:var(--slate);margin:12px 0 5px}label em{color:var(--red);font-style:normal}
-input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
-textarea{min-height:96px;resize:vertical}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.err{color:var(--red);font-size:12.5px;min-height:16px;margin-top:4px}.ok{color:#166534;font-size:13px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.chip{--tc:#64748b;border:1.5px solid var(--tc);color:var(--tc);background:#fff;border-radius:999px;padding:6px 12px;font:600 13.5px "Segoe UI",system-ui,sans-serif;min-height:36px}
-.chip.on{background:var(--tc);color:#fff}
-.chip.static{display:inline-block;min-height:0;padding:1px 8px;font-size:11.5px;cursor:default;background:color-mix(in srgb,var(--tc) 10%,#fff);margin-right:4px}
-.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:600;color:var(--ink);font-size:14px}.chk input{width:20px;height:20px}
-.stage{position:relative;width:100%;border-radius:12px;overflow:hidden;background:#000;user-select:none;-webkit-user-select:none;margin-top:8px;cursor:crosshair}
+.sub{margin:0 0 14px;color:var(--slate);font-size:14px;line-height:1.5}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh-sm);margin-bottom:16px}
+.col .card{margin-bottom:0}
+.chead{display:flex;gap:12px;align-items:flex-start;margin:0 0 16px}
+.step{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;flex:none;margin-top:1px}
+.chead h3{margin:0;font-size:15.5px;font-weight:650;line-height:1.3}
+.chead p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.opt{font-weight:500;color:var(--muted);font-size:12.5px;margin-left:6px}
+
+/* ---------- alerts and session ---------- */
+.alert{display:flex;gap:10px;align-items:flex-start;background:#fff4f4;border:1px solid var(--red-line);border-left:4px solid var(--red);color:#7a1d1d;padding:10px 14px;border-radius:10px;font-size:13.5px;margin:0 0 16px}
+.alert svg{color:var(--red);margin-top:1px}
+.sessrow{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:13.5px;color:var(--slate)}
+.sessrow-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sessrow-top span{display:inline-flex;align-items:center;gap:8px}.sessrow-top small{color:var(--muted)}
+.inline{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
+.linkbtn{border:0;background:none;color:var(--red);font-weight:650;font-size:13.5px;padding:4px 2px}
+.linkbtn:hover{text-decoration:underline}
+.modebar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 16px;padding:11px 14px;border-radius:10px;background:var(--ink);color:#fff;font-size:13.5px}
+.modebar .linkbtn{color:#f5c2c5}
+.ci-card{border-left:4px solid var(--green)}
+
+/* ---------- forms ---------- */
+label{display:block;font-size:13px;font-weight:600;color:var(--slate);margin:0 0 6px}label em{color:var(--red);font-style:normal}
+.fg{margin-top:16px}.chead+.fg,.fg:first-child{margin-top:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.two>.fg{margin-top:0}
+input,textarea,select{width:100%;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line2);border-radius:8px;padding:0 12px;height:42px;outline:none;transition:border-color .12s,box-shadow .12s}
+textarea{height:auto;min-height:112px;padding:10px 12px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#98a2b3}
+input:focus,textarea:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(215,25,32,.12)}
+input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--red);flex:none}
+.err{color:var(--red);font-size:12.5px;min-height:0;margin:6px 0 0}.err:empty{display:none}
+.ok{color:#166534;font-size:13px}
+.count{font-size:12px;color:var(--muted);text-align:right;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{--tc:#172033;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);color:var(--ink);background:#fff;border-radius:8px;padding:0 12px;font:600 13.5px "Segoe UI",system-ui,sans-serif;min-height:38px}
+.chip:hover{border-color:#98a2b3}
+.chip.on{background:var(--tc);border-color:var(--tc);color:#fff}
+.sevs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sevs .chip{justify-content:center}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--tc);flex:none}
+.chip.on .dot{background:#fff}
+.chip.static{display:inline-flex;min-height:0;padding:1px 9px;border-radius:999px;font-size:11.5px;cursor:default;color:var(--tc);background:color-mix(in srgb,var(--tc) 9%,#fff);border-color:color-mix(in srgb,var(--tc) 30%,#fff);margin-right:6px}
+.danger-row{display:flex;gap:10px;align-items:center;margin-top:16px;padding:11px 14px;border:1px solid var(--red-line);background:var(--red-soft);border-radius:10px;font-size:14px;font-weight:600;color:#7a1d1d;cursor:pointer}
+.danger-row small{display:block;font-weight:500;color:#8a4b4b;font-size:12.5px}
+
+/* ---------- evidence tiles ---------- */
+.tile{display:flex;align-items:center;gap:12px;border:1px dashed var(--line2);border-radius:10px;padding:12px;background:#fafbfc;flex-wrap:wrap}
+.tile .ico{width:40px;height:40px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--slate);flex:none}
+.tile .txt{flex:1;min-width:140px}.tile b{display:block;font-size:14px}.tile small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
+.tile .acts{display:flex;gap:6px;flex-wrap:wrap}
+.tile+.stage,.tile+.vid{margin-top:10px}
+.stage{position:relative;width:100%;border-radius:10px;overflow:hidden;background:#000;user-select:none;-webkit-user-select:none;cursor:crosshair}
 .stage img{display:block;width:100%;height:auto}
 .mark{position:absolute;width:30px;height:30px;border:4px solid var(--red);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 0 2px #fff}
-.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:650;white-space:nowrap;background:#eef2ff;color:#3730a3}
+.vid{width:100%;max-height:260px;border-radius:10px;background:#000;display:block}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--line2);background:#fff;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;transition:background .12s,border-color .12s}
+.btn:hover{background:#f6f7f9;border-color:#b7bfcc}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}.btn.primary:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{height:34px;padding:0 12px;font-size:13px}.btn.sm svg{width:16px;height:16px}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--slate)}.btn.ghost:hover{background:#eef0f4}
+.btn.block{width:100%;height:46px;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.row .btn{flex:1;min-width:120px}
+.row.tight .btn{flex:none;min-width:0}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;display:inline-block;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.submitnote{margin:10px 0 0;font-size:12.5px;color:var(--muted);text-align:center}
+
+/* ---------- lists, badges, kpis ---------- */
+.badge{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:650;white-space:nowrap;background:#eef2ff;color:#3730a3}
 .badge.s-open{background:#fef3c7;color:#92400e}.badge.s-done{background:#d1fae5;color:#065f46}.badge.s-rej{background:#fee2e2;color:#991b1b}
-.h-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);display:grid;gap:6px;cursor:pointer;margin-bottom:8px}
-.h-card:hover{border-color:var(--red-line)}
+.h-card{--tc:#c3c9d4;border:1px solid var(--line);border-left:4px solid var(--tc);border-radius:10px;padding:12px 14px;background:#fff;display:grid;gap:4px;cursor:pointer;margin-bottom:8px;transition:box-shadow .12s,border-color .12s}
+.h-card:hover{box-shadow:0 3px 10px rgba(16,24,40,.08)}
 .h-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.h-id{font-family:Consolas,monospace;font-size:12.5px;color:var(--slate)}.h-txt{margin:0;font-size:14.5px}.h-meta{font-size:12.5px;color:var(--muted)}
+.h-id{font-family:Consolas,"Cascadia Mono",monospace;font-size:12px;color:var(--muted)}
+.h-txt{margin:0;font-size:14.5px;font-weight:600}.h-txt.plain{font-weight:400;color:var(--slate)}
+.h-meta{font-size:12.5px;color:var(--muted)}
 .overdue{color:var(--red);font-weight:700}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}
-.kpi{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);text-align:center}
-.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--slate)}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:10px}
-.filters select,.filters input{height:42px;padding:0 10px;font-size:14.5px}
-.tabs{display:flex;gap:6px;margin:0 0 12px}.tabs button{flex:1}
-.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.who{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;font-size:13.5px;color:var(--slate)}
-.sheet-bg{position:fixed;inset:0;background:rgba(10,14,22,.5);z-index:40}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--card);border-radius:18px 18px 0 0;max-height:92vh;overflow:auto;padding:8px clamp(16px,4vw,24px) calc(18px + env(safe-area-inset-bottom));box-shadow:var(--shadow);max-width:760px;margin:0 auto}
-.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:6px auto 12px}
-.d-img{margin:10px 0;min-height:90px;display:grid;place-items:center;background:var(--canvas);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.d-img img{width:100%;height:auto;display:block}
-.d-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.d-grid div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-.d-grid span{display:block;font-size:12px;color:var(--muted)}.d-grid b{font-size:14.5px;word-break:break-word}
-.pchip{display:inline-flex;align-items:center;gap:6px;background:#eef2ff;color:#3730a3;border-radius:999px;padding:4px 6px 4px 12px;font-size:13px;margin:3px 4px 0 0}
+.empty{border:1px dashed var(--line2);border-radius:var(--r);padding:30px 16px;text-align:center;color:var(--muted);background:#fff;font-size:14px;margin:0 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh-sm)}
+.kpi b{display:block;font-size:26px;line-height:1.15;letter-spacing:-.5px}.kpi span{font-size:12.5px;color:var(--muted)}
+.kpi:nth-child(2) b{color:var(--red)}.kpi:nth-child(3) b{color:#b45309}
+.filters{display:grid;grid-template-columns:minmax(160px,2fr) repeat(3,minmax(110px,1fr));gap:8px;margin-bottom:12px}
+.filters select,.filters input{height:40px;font-size:14px}
+.who{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:13.5px;color:var(--slate)}
+.subtabs{display:inline-flex;background:#edeff3;padding:3px;border-radius:10px;gap:2px;margin:0 0 16px}
+.subtabs .btn{border:0;background:transparent;height:34px;padding:0 16px;flex:none;min-width:0;color:var(--slate);font-size:13.5px}
+.subtabs .btn.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.14)}
+.pane-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px}.pane-head h3{margin:0}
+.auth{max-width:440px;margin:12px auto 16px;text-align:left}
+.auth-ic{width:44px;height:44px;border-radius:12px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;margin:0 0 12px}.auth-ic svg{width:22px;height:22px}
+.auth h2{font-size:19px}
+
+/* ---------- done, sessions, people ---------- */
+.center{text-align:center}.done-ic{width:64px;height:64px;border-radius:50%;background:var(--green);display:grid;place-items:center;margin:4px auto 12px}
+.ids{font-family:Consolas,"Cascadia Mono",monospace;font-size:14px;background:var(--canvas);border:1px solid var(--line);padding:10px;border-radius:8px;margin:12px auto;word-break:break-all;max-width:420px}
+.donecard{max-width:560px;margin:8px auto 16px}
+.pchip{display:inline-flex;align-items:center;gap:6px;background:#eef2ff;color:#3730a3;border-radius:999px;padding:4px 6px 4px 12px;font-size:13px;margin:6px 6px 0 0}
 .pchip button{border:0;background:rgba(55,48,163,.15);color:#3730a3;border-radius:50%;width:20px;height:20px;line-height:18px;padding:0}
-.hits{border:1px solid var(--line);border-radius:10px;margin-top:4px;overflow:hidden}
+.hits{border:1px solid var(--line);border-radius:8px;margin-top:6px;overflow:hidden;background:#fff}
 .hit{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fff;padding:9px 12px;font-size:14px}
 .hit:last-child{border-bottom:0}.hit:hover{background:var(--red-soft)}.hit small{display:block;color:var(--muted)}
-.codebox{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:10px 0;padding:12px 14px;border-radius:12px;background:var(--red-soft);border:1px solid var(--red-line)}
-.codebox b{font-family:Consolas,monospace;font-size:24px;letter-spacing:1px;color:var(--red)}
-.spinner{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:inline-block;animation:sp .8s linear infinite;vertical-align:-3px;margin-right:8px}
-@keyframes sp{to{transform:rotate(360deg)}}
-.center{text-align:center}.done-ic{width:74px;height:74px;border-radius:50%;background:var(--green);display:grid;place-items:center;margin:6px auto 12px}
-.ids{font-family:Consolas,monospace;font-size:14px;background:var(--canvas);border:1px solid var(--line);padding:10px;border-radius:10px;margin:12px 0;word-break:break-all}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
-@media(max-width:560px){.brand{border-left:0;padding-left:0}.nav{margin-left:0;width:100%}.nav>*{flex:1;text-align:center;padding:9px 6px}.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+.codebox{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0 0;padding:12px 14px;border-radius:10px;background:var(--red-soft);border:1px solid var(--red-line)}
+.codebox b{font-family:Consolas,monospace;font-size:22px;letter-spacing:1px;color:var(--red)}
+.sess-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}.sess-meta .ok{font-weight:650}.sess-meta .warn{color:#92400e;font-weight:650}
+.ci-ok{color:#166534;font-weight:650;margin:10px 0 0}
 
-/* ===== v7: module switcher, History, video, check-in, attendance, PDF ===== */
-.modsw{background:#fff;border-bottom:1px solid var(--line)}
-.modsw-in{max-width:1100px;margin:0 auto;padding:8px clamp(14px,4vw,24px);display:flex;gap:6px;flex-wrap:wrap}
-.modsw a,.modsw button{border:1px solid var(--line);background:#fff;color:var(--slate);font-weight:650;font-size:13.5px;padding:7px 16px;border-radius:999px;text-decoration:none;font-family:inherit;cursor:pointer}
-.modsw a:hover{background:#f1f3f6;color:var(--ink)}
-.modsw .on{background:var(--ink);color:#fff;border-color:var(--ink);cursor:default}
-.tl-h{margin:14px 0 4px;font-size:14px}
+/* ---------- sheets: bottom sheet on phones, side panel on desktop ---------- */
+.sheet-bg{position:fixed;inset:0;background:rgba(16,24,40,.5);z-index:40}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:#fff;border-radius:16px 16px 0 0;max-height:92vh;overflow:auto;padding:8px clamp(16px,4vw,24px) calc(20px + env(safe-area-inset-bottom));box-shadow:var(--shadow);max-width:720px;margin:0 auto}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line2);margin:6px auto 14px}
+.sheet h3{font-size:17px}
+.xbtn{position:sticky;top:4px;z-index:3;display:block;margin:0 0 -34px auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--slate);font-size:22px;line-height:1;padding:0}
+.xbtn:hover{background:#f1f3f6;color:var(--ink)}
+.sheet .h-top,.sheet>h3,.sheet>.sub{padding-right:42px}
+.sheet h4{margin:18px 0 6px;font-size:14px}
+.tl-h{margin:18px 0 8px}
+.d-img{margin:12px 0;min-height:90px;display:grid;place-items:center;background:var(--canvas);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.d-img img{width:100%;height:auto;max-height:340px;object-fit:contain;display:block;background:#0b1220}
+.media{margin:12px 0}
+.d-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.d-grid div{background:#f7f8fa;border-radius:8px;padding:8px 10px}
+.d-grid span{display:block;font-size:12px;color:var(--muted)}.d-grid b{font-size:14px;word-break:break-word}
 .tl{position:relative;margin:4px 0 0 6px;padding-left:18px;border-left:2px solid var(--line)}
-.tl-i{position:relative;padding:0 0 12px}
+.tl-i{position:relative;padding:0 0 14px}
 .tl-i:before{content:"";position:absolute;left:-25px;top:3px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--tc,#6366f1)}
-.tl-t{font-size:12px;color:var(--muted)}
-.tl-c{margin:3px 0 0;font-size:14px;white-space:pre-wrap;word-break:break-word}
-.media{margin:10px 0}
-.vid{width:100%;max-height:340px;border-radius:12px;background:#000;margin-top:8px;display:block}
-.who small{color:var(--muted)}
-.subtabs{display:flex;gap:6px;margin:0 0 12px}.subtabs button{flex:1}
-.subtabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.att{width:100%;border-collapse:collapse;font-size:14px}
-.att td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
-.att td:first-child{width:44px}
-.att input[type=checkbox]{width:24px;height:24px}
-.att small{display:block;color:var(--muted);font-size:12px}
-.tag{display:inline-block;font-size:11.5px;font-weight:650;padding:1px 8px;border-radius:999px;background:#eef2ff;color:#3730a3;margin-left:4px}
+.tl-t{font-size:12px;color:var(--muted)}.tl-c{margin:3px 0 0;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.att{width:100%;border-collapse:collapse;font-size:14px}.att td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:middle}.att td:first-child{width:44px}
+.att input[type=checkbox]{width:22px;height:22px}.att small{display:block;color:var(--muted);font-size:12px}
+.tag{display:inline-block;font-size:11.5px;font-weight:650;padding:1px 8px;border-radius:999px;background:#eef2ff;color:#3730a3;margin-left:6px}
 .tag.walk{background:#fef3c7;color:#92400e}.tag.add{background:#e0f2fe;color:#075985}
-.pbar{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0}
-.pbar i{display:block;height:100%;background:var(--red);width:0;transition:width .2s}
-.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}
-.sum div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}.sum b{display:block;font-size:18px}.sum span{font-size:12px;color:var(--muted)}
-.ci-ok{color:#166534;font-weight:650;margin:6px 0 0}
-.note{background:var(--canvas);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--slate);margin:10px 0}
-.sess-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}
-.sess-meta .ok{font-weight:650}.sess-meta .warn{color:#92400e;font-weight:650}
+.pbar{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:12px 0}.pbar i{display:block;height:100%;background:var(--red);width:0;transition:width .2s}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:12px 0}
+.sum div{background:#f7f8fa;border-radius:8px;padding:8px 10px}.sum b{display:block;font-size:18px}.sum span{font-size:12px;color:var(--muted)}
+.note{background:#f7f8fa;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--slate);margin:12px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px}
+
+@media(min-width:900px){
+  .sheet{left:auto;right:0;top:0;bottom:0;max-height:none;width:560px;max-width:none;border-radius:0;padding:20px 28px 28px;margin:0}
+  .grab{display:none}
+}
+@media(max-width:860px){
+  .grid2{grid-template-columns:1fr}
+  .filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}
+}
+@media(max-width:640px){
+  input,textarea,select{font-size:16px}
+  .appbar-in{padding-bottom:10px}
+  .brand p{display:none}
+  .seg{width:100%}.seg a,.seg button{flex:1;justify-content:center;padding:9px 6px}
+  .tabsbar-in{padding:0 8px}.tabsbar button{flex:1;justify-content:center;padding:14px 8px 12px}
+  .two{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .sevs{grid-template-columns:repeat(2,1fr)}
+  .card{padding:16px}.pagehead h2{font-size:21px}
+  .inline{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<header><div class="header-inner">
-  <img class="ir-logo" src="ir-logo.png" alt="Ingersoll Rand">
-  <div class="brand"><h1>IR Eureka</h1><p id="brandSub">Safety &amp; Facilities &middot; See it. Report it.</p></div>
-  <nav class="nav" aria-label="Main">
-    <button type="button" class="active" id="tabNew">New</button>
-    <button type="button" id="tabHist">History</button>
-    <button type="button" id="tabRev">Reviewer</button>
-  </nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+</svg>
+
+<header class="appbar"><div class="appbar-in">
+  <div class="brandrow">
+    <img class="ir-logo" src="ir-logo.png" alt="Ingersoll Rand">
+    <div class="brand"><h1>IR Eureka</h1><p>See it. Report it. Close it.</p></div>
+  </div>
+  <div class="seg" role="navigation" aria-label="Module">
+    <a href="./" id="modIdeas"><svg class="ic"><use href="#i-bulb"/></svg>i2V Ideas</a>
+    <button type="button" id="modEhs"><svg class="ic"><use href="#i-shield"/></svg>EHS</button>
+    <button type="button" id="modFac"><svg class="ic"><use href="#i-tool"/></svg>Facilities</button>
+  </div>
 </div></header>
-<div class="modsw"><div class="modsw-in" role="navigation" aria-label="Module">
-  <a href="./" id="modIdeas">i2V Ideas</a>
-  <button type="button" id="modEhs">EHS</button>
-  <button type="button" id="modFac">Facilities</button>
-</div></div>
+<nav class="tabsbar" aria-label="View"><div class="tabsbar-in">
+  <button type="button" class="active" id="tabNew"><svg class="ic"><use href="#i-edit"/></svg>New report</button>
+  <button type="button" id="tabHist"><svg class="ic"><use href="#i-clock"/></svg>History</button>
+  <button type="button" id="tabRev"><svg class="ic"><use href="#i-lock"/></svg>Reviewer</button>
+</div></nav>
 
 <main>
-<!-- ================= NEW ================= -->
+<div class="pagehead">
+  <p class="eyebrow" id="eyebrow"></p>
+  <h2 id="pageTitle"></h2>
+  <p id="pageSub"></p>
+</div>
+
+<!-- ================= NEW REPORT ================= -->
 <div id="viewNew">
-  <section class="card" id="ciCard" hidden>
-    <h3>I am here</h3>
-    <p class="sub" id="ciTxt"></p>
+  <section class="card ci-card" id="ciCard" hidden>
+    <div class="chead"><span class="step" style="background:var(--green)">&#10003;</span><div><h3>You joined a review session</h3><p id="ciTxt"></p></div></div>
     <div id="ciForm">
-      <div class="two">
-        <div><label for="ciName">Your name <em>*</em></label><input id="ciName" autocomplete="name"></div>
-        <div><label for="ciMail">Your email <em>*</em></label><input id="ciMail" type="email" inputmode="email" autocomplete="email"></div>
+      <div class="two" style="margin-top:0">
+        <div class="fg"><label for="ciName">Your name <em>*</em></label><input id="ciName" autocomplete="name"></div>
+        <div class="fg"><label for="ciMail">Your email <em>*</em></label><input id="ciMail" type="email" inputmode="email" autocomplete="email"></div>
       </div>
       <p class="err" id="ciErr"></p>
       <div class="row"><button type="button" class="btn primary" id="btnCheckin">I am here - check in</button></div>
@@ -153,50 +264,70 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
     <p class="ci-ok" id="ciOk" hidden></p>
   </section>
 
-  <section class="card" id="formCard">
-    <h2 id="formTitle">Report a safety concern</h2>
-    <p class="sub" id="formSub"></p>
-
+  <div id="formCard">
     <div id="ehsExtra" hidden>
-      <div class="danger" role="note"><span aria-hidden="true">&#9888;</span><span id="emergencyTxt"></span></div>
+      <div class="alert" role="note"><svg class="ic"><use href="#i-alert"/></svg><span id="emergencyTxt"></span></div>
       <div class="modebar" id="sessBar" hidden><span id="sessTxt"></span><button type="button" class="linkbtn" id="btnSessLeave">Leave session</button></div>
-      <div id="sessJoin">
-        <label for="sessCode">Part of a review session? (Monthly / BPS review / Audit)</label>
-        <div class="two" style="grid-template-columns:1fr auto"><input id="sessCode" placeholder="Session code (optional)" autocapitalize="characters" autocomplete="off"><button type="button" class="btn" id="btnSessJoin">Join</button></div>
-        <p class="err" id="sessErr"></p>
+      <div class="sessrow" id="sessJoin">
+        <div class="sessrow-top"><span><svg class="ic"><use href="#i-users"/></svg>Part of a review session? <small>Monthly review, BPS review or audit</small></span><button type="button" class="linkbtn" id="btnSessToggle">Enter session code</button></div>
+        <div id="sessForm" hidden>
+          <div class="inline"><input id="sessCode" placeholder="Session code, e.g. BPS-1209-AB1" autocapitalize="characters" autocomplete="off" aria-label="Session code"><button type="button" class="btn" id="btnSessJoin">Join</button></div>
+          <p class="err" id="sessErr"></p>
+        </div>
       </div>
     </div>
 
-    <div class="two">
-      <div><label for="fName">Your name <em>*</em></label><input id="fName" autocomplete="name"></div>
-      <div><label for="fEmail">Your email <em>*</em></label><input id="fEmail" type="email" inputmode="email" autocomplete="email"></div>
+    <div class="grid2">
+      <div class="col">
+        <section class="card">
+          <div class="chead"><span class="step">1</span><div><h3>What happened?</h3><p>Choose the closest category and severity.</p></div></div>
+          <div class="fg"><label id="catLbl">Category <em>*</em></label><div class="chips" id="cats" role="radiogroup" aria-labelledby="catLbl"></div></div>
+          <div class="fg"><label id="sevLbl">Severity <em>*</em></label><div class="chips sevs" id="sevs" role="radiogroup" aria-labelledby="sevLbl"></div></div>
+          <label class="danger-row" id="dangerRow" hidden><input type="checkbox" id="fDanger"><span>Immediate danger<small>Alerts the EHS owner right away</small></span></label>
+        </section>
+        <section class="card">
+          <div class="chead"><span class="step">2</span><div><h3>Where and what did you see?</h3><p>The more precise, the faster it gets fixed.</p></div></div>
+          <div class="fg"><label for="fLoc">Location <em>*</em></label><input id="fLoc" placeholder="Plant / area / line / bay" maxlength="120"></div>
+          <div class="fg"><label for="fDesc">Description <em>*</em></label><textarea id="fDesc" maxlength="1000" placeholder="Describe what you saw, and since when."></textarea><div class="count"><span id="descCount">0</span> / 1000</div></div>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card">
+          <div class="chead"><span class="step">3</span><div><h3>Add evidence <span class="opt">optional</span></h3><p>A photo or a short video helps the reviewer.</p></div></div>
+          <div class="tile">
+            <span class="ico"><svg class="ic"><use href="#i-camera"/></svg></span>
+            <div class="txt"><b>Photo</b><small id="photoSub">Tap the photo afterwards to mark the exact spot.</small></div>
+            <div class="acts"><button type="button" class="btn sm" id="btnCamera">Take</button><button type="button" class="btn sm" id="btnUpload">Choose</button><button type="button" class="btn sm ghost" id="btnNoPhoto" hidden>Remove</button></div>
+          </div>
+          <input type="file" id="fileCamera" accept="image/*" capture="environment" hidden>
+          <input type="file" id="fileUpload" accept="image/*" hidden>
+          <div class="stage" id="stage" hidden><img id="photo" alt="Report photo"></div>
+          <p class="err" id="photoErr"></p>
+          <div class="tile" style="margin-top:10px">
+            <span class="ico"><svg class="ic"><use href="#i-video"/></svg></span>
+            <div class="txt"><b id="vidLbl">Short video</b><small id="vidSub">Up to 30 seconds.</small></div>
+            <div class="acts"><button type="button" class="btn sm" id="btnVidRec">Record</button><button type="button" class="btn sm" id="btnVidPick">Choose</button><button type="button" class="btn sm ghost" id="btnNoVideo" hidden>Remove</button></div>
+          </div>
+          <input type="file" id="fileVidRec" accept="video/*" capture="environment" hidden>
+          <input type="file" id="fileVidPick" accept="video/*" hidden>
+          <video id="vidPrev" class="vid" controls playsinline preload="metadata" hidden style="margin-top:10px"></video>
+          <p class="err" id="vidErr"></p>
+        </section>
+        <section class="card">
+          <div class="chead"><span class="step">4</span><div><h3>Your details</h3><p>So the reviewer can follow up with you.</p></div></div>
+          <div class="fg"><label for="fName">Name <em>*</em></label><input id="fName" autocomplete="name"></div>
+          <div class="fg"><label for="fEmail">Email <em>*</em></label><input id="fEmail" type="email" inputmode="email" autocomplete="email"></div>
+          <p class="err" id="formErr"></p>
+          <div style="margin-top:16px"><button type="button" class="btn primary block" id="btnSubmit">Submit report</button></div>
+          <p class="submitnote" id="submitNote"></p>
+        </section>
+      </div>
     </div>
+  </div>
 
-    <label>Photo (optional) &mdash; tap the photo to mark the spot</label>
-    <div class="row" style="margin-top:0"><button type="button" class="btn" id="btnCamera">Take photo</button><button type="button" class="btn" id="btnUpload">Choose photo</button><button type="button" class="btn ghost" id="btnNoPhoto" hidden>Remove photo</button></div>
-    <input type="file" id="fileCamera" accept="image/*" capture="environment" hidden>
-    <input type="file" id="fileUpload" accept="image/*" hidden>
-    <div class="stage" id="stage" hidden><img id="photo" alt="Report photo"></div>
-    <p class="err" id="photoErr"></p>
-
-    <label id="vidLbl">Short video (optional) &mdash; up to 30 seconds</label>
-    <div class="row" style="margin-top:0"><button type="button" class="btn" id="btnVidRec">Record video</button><button type="button" class="btn" id="btnVidPick">Choose video</button><button type="button" class="btn ghost" id="btnNoVideo" hidden>Remove video</button></div>
-    <input type="file" id="fileVidRec" accept="video/*" capture="environment" hidden>
-    <input type="file" id="fileVidPick" accept="video/*" hidden>
-    <video id="vidPrev" class="vid" controls playsinline preload="metadata" hidden></video>
-    <p class="err" id="vidErr"></p>
-
-    <label id="catLbl">Category <em>*</em></label><div class="chips" id="cats" role="radiogroup" aria-labelledby="catLbl"></div>
-    <label id="sevLbl">Severity <em>*</em></label><div class="chips" id="sevs" role="radiogroup" aria-labelledby="sevLbl"></div>
-    <label class="chk" id="dangerRow" hidden><input type="checkbox" id="fDanger"> Immediate danger (alerts the EHS owner right away)</label>
-    <label for="fLoc">Location <em>*</em></label><input id="fLoc" placeholder="Plant / area / line / bay" maxlength="120">
-    <label for="fDesc">What did you see? <em>*</em></label><textarea id="fDesc" maxlength="1000"></textarea>
-    <p class="err" id="formErr"></p>
-    <div class="row"><button type="button" class="btn primary" id="btnSubmit">Submit report</button></div>
-  </section>
-
-  <section class="card center" id="doneCard" hidden>
-    <div class="done-ic"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+  <section class="card center donecard" id="doneCard" hidden>
+    <div class="done-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
     <h2>Report sent</h2>
     <p class="sub" id="doneTxt">The responsible person has been notified.</p>
     <div class="ids" id="doneId"></div>
@@ -205,19 +336,21 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
   </section>
 
   <section class="card" id="localCard" hidden>
-    <h3>Sent from this device</h3><div id="localList"></div>
+    <div class="chead" style="margin-bottom:10px"><div><h3>Sent from this device</h3></div></div><div id="localList"></div>
   </section>
 </div>
 
 <!-- ================= HISTORY (own reports) ================= -->
 <div id="viewHist" hidden>
-  <section class="card" id="hLogin">
-    <h2 id="hTitle">History</h2>
-    <p class="sub">Follow your own reports: every status change and comment, with your photo or video. Use the email you reported with and the 6-digit access code from your confirmation email.</p>
-    <label for="hMail">Email</label><input id="hMail" type="email" inputmode="email" autocomplete="email" placeholder="name@irco.com">
-    <label for="hCode">Access code</label><input id="hCode" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="40" placeholder="6-digit code">
+  <section class="card auth" id="hLogin">
+    <div class="auth-ic"><svg class="ic"><use href="#i-clock"/></svg></div>
+    <h2 id="hTitle">Sign in to see your reports</h2>
+    <p class="sub">Use the email you reported with and the 6-digit access code from your confirmation email.</p>
+    <div class="fg"><label for="hMail">Email</label><input id="hMail" type="email" inputmode="email" autocomplete="email" placeholder="name@irco.com"></div>
+    <div class="fg"><label for="hCode">Access code</label><input id="hCode" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="40" placeholder="6-digit code"></div>
     <p class="err" id="hErr"></p><p class="ok" id="hInfo" role="status"></p>
-    <div class="row"><button type="button" class="btn primary" id="btnHLogin">Show my reports</button><button type="button" class="btn ghost" id="btnHSend">Email me my access code</button></div>
+    <div class="row"><button type="button" class="btn primary" id="btnHLogin">Show my reports</button></div>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn ghost" id="btnHSend">Email me my access code</button></div>
   </section>
   <div id="hBox" hidden>
     <div class="who"><span id="hWho"></span><span><button type="button" class="btn sm" id="btnHRefresh">Refresh</button> <button type="button" class="btn sm ghost" id="btnHLogout">Sign out</button></span></div>
@@ -228,11 +361,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 
 <!-- ================= REVIEWER ================= -->
 <div id="viewRev" hidden>
-  <section class="card" id="rLogin">
+  <section class="card auth" id="rLogin">
+    <div class="auth-ic"><svg class="ic"><use href="#i-lock"/></svg></div>
     <h2>Reviewer sign-in</h2>
     <p class="sub" id="rSub"></p>
-    <label for="rMail">Your email</label><input id="rMail" type="email" inputmode="email" autocomplete="email">
-    <label for="rCode">Reviewer code</label><input id="rCode" type="password" autocomplete="off">
+    <div class="fg"><label for="rMail">Your email</label><input id="rMail" type="email" inputmode="email" autocomplete="email"></div>
+    <div class="fg"><label for="rCode">Reviewer code</label><input id="rCode" type="password" autocomplete="off"></div>
     <p class="err" id="rErr"></p>
     <div class="row"><button type="button" class="btn primary" id="btnRLogin">Sign in</button></div>
   </section>
@@ -244,23 +378,25 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 
     <div id="paneReports">
       <div class="kpis"><div class="kpi"><b id="kOpen">0</b><span>Open</span></div><div class="kpi"><b id="kHigh">0</b><span>High / Critical open</span></div><div class="kpi"><b id="kOver">0</b><span>Overdue</span></div><div class="kpi"><b id="kAll">0</b><span>Total</span></div></div>
-      <div class="filters"><input type="search" id="qText" placeholder="Search"><select id="qStatus"></select><select id="qSev"></select><select id="qSess"></select></div>
+      <div class="filters"><input type="search" id="qText" placeholder="Search reports" aria-label="Search reports"><select id="qStatus" aria-label="Status"></select><select id="qSev" aria-label="Severity"></select><select id="qSess" aria-label="Session"></select></div>
       <div id="rList"></div>
     </div>
 
     <div id="paneSessions" hidden>
-      <section class="card">
-        <h3>New review session</h3>
-        <div class="two"><div><label for="nsType">Type</label><select id="nsType"></select></div><div><label for="nsDate">Date</label><input type="date" id="nsDate"></div></div>
-        <div class="two"><div><label for="nsTime">Start time</label><input type="time" id="nsTime"></div><div><label for="nsArea">Area</label><input id="nsArea" maxlength="80"></div></div>
-        <label for="nsTitle">Title</label><input id="nsTitle" placeholder="e.g. BPS review - Dec 2026" maxlength="100">
-        <label for="nsLead">Lead</label><input id="nsLead" maxlength="80">
-        <label for="nsFind">Participants &mdash; search the company directory</label>
-        <input id="nsFind" placeholder="Type a name or email (min 2 letters)" autocomplete="off">
-        <div class="hits" id="nsHits" hidden></div>
-        <div id="nsChips"></div>
-        <div class="row" style="margin-top:6px"><button type="button" class="btn sm" id="btnAddMail">Add typed email</button><button type="button" class="btn sm" id="btnLastPart">Reuse last session's participants</button></div>
-        <label for="nsNotes">Notes (optional)</label><input id="nsNotes" maxlength="200">
+      <div class="pane-head"><h3>Review sessions</h3><button type="button" class="btn primary sm" id="btnNewSess"><svg class="ic"><use href="#i-plus"/></svg>New session</button></div>
+      <section class="card" id="nsCard" hidden>
+        <div class="chead"><span class="step">+</span><div><h3>New review session</h3><p>Participants get an email with the session link.</p></div></div>
+        <div class="two" style="margin-top:0"><div class="fg"><label for="nsType">Type</label><select id="nsType"></select></div><div class="fg"><label for="nsDate">Date</label><input type="date" id="nsDate"></div></div>
+        <div class="two"><div class="fg"><label for="nsTime">Start time</label><input type="time" id="nsTime"></div><div class="fg"><label for="nsArea">Area</label><input id="nsArea" maxlength="80"></div></div>
+        <div class="fg"><label for="nsTitle">Title</label><input id="nsTitle" placeholder="e.g. BPS review - Dec 2026" maxlength="100"></div>
+        <div class="fg"><label for="nsLead">Lead</label><input id="nsLead" maxlength="80"></div>
+        <div class="fg"><label for="nsFind">Participants <span class="opt">search the company directory</span></label>
+          <input id="nsFind" placeholder="Type a name or email (min 2 letters)" autocomplete="off">
+          <div class="hits" id="nsHits" hidden></div>
+          <div id="nsChips"></div>
+          <div class="row tight" style="margin-top:8px"><button type="button" class="btn sm" id="btnAddMail">Add typed email</button><button type="button" class="btn sm" id="btnLastPart">Reuse last session's participants</button></div>
+        </div>
+        <div class="fg"><label for="nsNotes">Notes <span class="opt">optional</span></label><input id="nsNotes" maxlength="200"></div>
         <p class="err" id="nsErr"></p>
         <div class="row"><button type="button" class="btn primary" id="btnCreateSess">Create session and invite</button></div>
         <div class="codebox" id="nsDone" hidden><span>Session code</span><b id="nsCode"></b><button type="button" class="btn sm" id="btnCopyLink">Copy link</button><small class="ok" id="nsMsg"></small></div>
@@ -278,16 +414,17 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 <div class="sheet" id="dSheet" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
   <div class="grab"></div>
   <div class="h-top"><h3 id="dTitle"></h3><span class="badge" id="dBadge"></span></div>
+  <p class="h-txt" id="dText" style="font-weight:500"></p>
+  <div class="d-grid" id="dGrid"></div>
   <div class="d-img"><span class="h-meta" id="dImgMsg">No photo</span><img id="dImg" alt="Report photo" hidden></div>
   <div class="media" id="dVidBox" hidden><video id="dVid" class="vid" controls playsinline preload="metadata"></video><span class="h-meta" id="dVidMsg"></span></div>
-  <p class="h-txt" id="dText"></p>
-  <div class="d-grid" id="dGrid"></div>
   <h4 class="tl-h">History</h4>
   <div class="tl" id="dTl"></div>
   <div id="dEdit">
-    <label for="eStatus">Status</label><select id="eStatus"></select>
-    <div class="two"><div><label for="eAssign">Assigned to (name or email)</label><input id="eAssign" maxlength="80"></div><div><label for="eDue">Due date</label><input type="date" id="eDue"></div></div>
-    <label for="eNote" id="eNoteLbl">Closure / action note (the reporter sees it in History)</label><textarea id="eNote" maxlength="600" style="min-height:70px"></textarea>
+    <h4>Update this report</h4>
+    <div class="fg"><label for="eStatus">Status</label><select id="eStatus"></select></div>
+    <div class="two"><div class="fg"><label for="eAssign">Assigned to <span class="opt">name or email</span></label><input id="eAssign" maxlength="80"></div><div class="fg"><label for="eDue">Due date</label><input type="date" id="eDue"></div></div>
+    <div class="fg"><label for="eNote" id="eNoteLbl">Note <span class="opt">the reporter sees it in History</span></label><textarea id="eNote" maxlength="600" style="min-height:80px"></textarea></div>
     <p class="err" id="eErr"></p>
     <div class="row"><button type="button" class="btn primary" id="btnESave">Save</button><button type="button" class="btn ghost" id="btnEClose">Close</button></div>
   </div>
@@ -297,10 +434,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 <div class="sheet" id="hSheet" role="dialog" aria-modal="true" aria-labelledby="hdTitle" hidden>
   <div class="grab"></div>
   <div class="h-top"><h3 id="hdTitle"></h3><span class="badge" id="hdBadge"></span></div>
+  <p class="h-txt" id="hdText" style="font-weight:500"></p>
+  <div class="d-grid" id="hdGrid"></div>
   <div class="d-img"><span class="h-meta" id="hdImgMsg">No photo</span><img id="hdImg" alt="Your photo" hidden></div>
   <div class="media" id="hdVidBox" hidden><video id="hdVid" class="vid" controls playsinline preload="metadata"></video><span class="h-meta" id="hdVidMsg"></span></div>
-  <p class="h-txt" id="hdText"></p>
-  <div class="d-grid" id="hdGrid"></div>
   <h4 class="tl-h">Status history</h4>
   <div class="tl" id="hdTl"></div>
   <div class="row"><button type="button" class="btn" id="btnHdClose">Close</button></div>
@@ -312,10 +449,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
   <h3 id="aTitle">Attendance</h3>
   <p class="sub" id="aSub"></p>
   <table class="att" id="aTable"></table>
-  <label for="aFind">Add a person &mdash; search the company directory</label>
-  <input id="aFind" placeholder="Type a name or email (min 2 letters)" autocomplete="off">
-  <div class="hits" id="aHits" hidden></div>
-  <div class="row" style="margin-top:6px"><button type="button" class="btn sm" id="btnAAddMail">Add typed email</button></div>
+  <div class="fg"><label for="aFind">Add a person <span class="opt">search the company directory</span></label>
+    <input id="aFind" placeholder="Type a name or email (min 2 letters)" autocomplete="off">
+    <div class="hits" id="aHits" hidden></div>
+    <div class="row tight" style="margin-top:8px"><button type="button" class="btn sm" id="btnAAddMail">Add typed email</button></div>
+  </div>
   <p class="err" id="aErr"></p><p class="ok" id="aOk" role="status"></p>
   <div class="row"><button type="button" class="btn primary" id="btnASave">Save attendance</button><button type="button" class="btn ghost" id="btnAClose">Close</button></div>
 </div>
@@ -330,7 +468,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
   <div id="pDone" hidden>
     <div class="sum" id="pSum"></div>
     <div class="note" id="pNote"></div>
-    <div class="row"><a class="btn" id="pOpen" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none">Preview PDF</a><a class="btn" id="pDown" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none">Download PDF</a></div>
+    <div class="row"><a class="btn" id="pOpen" target="_blank" rel="noopener">Preview PDF</a><a class="btn" id="pDown">Download PDF</a></div>
   </div>
   <p class="err" id="pErr"></p>
   <div class="row"><button type="button" class="btn primary" id="btnPSend" hidden>Send and close session</button><button type="button" class="btn ghost" id="btnPClose">Cancel</button></div>
@@ -354,16 +492,16 @@ var CONFIG = {
 
   /* ======================================================================================
      IR Eureka - Safety & Facilities page (EHS + Facilities)
-     Tabs per module: New / History / Reviewer. Module switcher: i2V Ideas | EHS | Facilities.
+     Module switch: i2V Ideas | EHS | Facilities.  Views per module: New report / History / Reviewer.
      Everything dynamic is rendered with textContent. Server rules live in the flow (see POWER_AUTOMATE_SETUP.md).
      ====================================================================================== */
   var KINDS = {
     ehs: { label:"Safety concern", short:"EHS", prefix:"EHS", title:"Report a safety concern",
-           sub:"Unsafe condition, near miss, injury or environmental issue. The EHS owner is notified.", brand:"EHS \u00b7 See it. Report it.",
+           sub:"Unsafe condition, near miss, injury or environmental issue. The EHS owner is notified by email.", owner:"The EHS owner",
            cats:["Unsafe condition","Unsafe act","Near miss","Injury / First aid","Spill / Environmental","Fire / Emergency","Ergonomics","PPE","Machine guarding","Audit finding","Other"],
            statuses:["Reported","Under review","Action assigned","Verified closed","Rejected"], doneStatuses:["Verified closed","Rejected"] },
     facilities: { label:"Facility issue", short:"Facilities", prefix:"FAC", title:"Report a facility issue",
-           sub:"Building, utilities, housekeeping. The Facilities owner is notified.", brand:"Facilities \u00b7 See it. Report it.",
+           sub:"Building, utilities or housekeeping. The Facilities owner is notified by email.", owner:"The Facilities owner",
            cats:["Electrical","Plumbing / Water","HVAC","Lighting","Building / Civil","Housekeeping","Pest","Restroom / Canteen","Parking / Roads","Other"],
            statuses:["New","Acknowledged","In progress","Resolved","Closed","Rejected"], doneStatuses:["Resolved","Closed","Rejected"] }
   };
@@ -385,7 +523,7 @@ var CONFIG = {
   function save(k, v){ try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
   function el(tag, attrs, text){ var n = document.createElement(tag); for (var k in (attrs || {})) n.setAttribute(k, attrs[k]); if (text != null) n.textContent = text; return n; }
   function pad(n){ return String(n).padStart(2, "0"); }
-  function toDate(v){ if (!v) return null; var d = new Date(String(v).replace(" ", "T")); return isNaN(d) ? null : d; }
+  function toDate(v){ if (!v) return null; var d = v instanceof Date ? v : new Date(String(v).replace(" ", "T")); return isNaN(d) ? null : d; }
   function fmt(v){ var d = toDate(v); return d ? d.toLocaleDateString(undefined, { day:"2-digit", month:"short", year:"numeric" }) : ""; }
   function fmtDT(v){ var d = toDate(v); return d ? d.toLocaleString(undefined, { day:"2-digit", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit" }) : ""; }
   function hm(v){ var d = typeof v === "number" ? new Date(v) : toDate(v); return d ? pad(d.getHours()) + ":" + pad(d.getMinutes()) : ""; }
@@ -399,6 +537,7 @@ var CONFIG = {
   function splitList(v){ return String(v || "").split(/[;,]/).map(function(x){ return x.trim(); }).filter(Boolean); }
   function isDone(r, kind){ return KINDS[kind || state.kind].doneStatuses.indexOf(String(r.Status || "")) > -1; }
   function isTrue(v){ return v === true || /^true$/i.test(String(v || "")); }
+  function emptyMsg(text){ return el("div", { "class":"empty" }, text); }
 
   /* ---------- network ---------- */
   function checkUrl(){ if (CONFIG.flowUrl.indexOf("http") !== 0) throw new Error("the flow URL is not configured yet"); }
@@ -448,17 +587,30 @@ var CONFIG = {
 
   /* ---------- sheets (one shared backdrop) ---------- */
   var SHEETS = ["dSheet","hSheet","aSheet","pSheet"];
-  function openSheet(id){ SHEETS.forEach(function(s){ $(s).hidden = s !== id; }); $("sBg").hidden = false; }
+  function openSheet(id){ SHEETS.forEach(function(s){ $(s).hidden = s !== id; }); $("sBg").hidden = false; $(id).scrollTop = 0; }
   function closeSheets(){ SHEETS.forEach(function(s){ $(s).hidden = true; }); $("sBg").hidden = true; rev.current = null; stopVideos(); if (window.__onSheetClose) { var f = window.__onSheetClose; window.__onSheetClose = null; f(); } }
   function stopVideos(){ ["dVid","hdVid"].forEach(function(id){ var v = $(id); try { v.pause(); } catch(e){} }); }
+  SHEETS.forEach(function(id){ var s = $(id), x = el("button", { type:"button", "class":"xbtn", "aria-label":"Close" }, "\u00d7"); x.addEventListener("click", closeSheets); s.insertBefore(x, s.children[1]); });
   $("sBg").addEventListener("click", closeSheets);
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !$("sBg").hidden) closeSheets(); });
+
+  /* ---------- page head: always says where you are ---------- */
+  var TAB_LABEL = { "new":"New report", hist:"History", rev:"Reviewer" };
+  function renderHead(){
+    var K = KINDS[state.kind], t = state.tab, ehs = state.kind === "ehs", title, sub;
+    if (t === "new") { title = K.title; sub = K.sub; }
+    else if (t === "hist") { title = "My reports"; sub = "Follow the status and comments on the " + K.short + " reports you sent."; }
+    else { title = "Reviewer workspace"; sub = ehs ? "Triage concerns, run BPS / audit review sessions and send the closing report." : "Triage and resolve facility issues."; }
+    $("eyebrow").textContent = K.short + "  \u00b7  " + TAB_LABEL[t]; $("pageTitle").textContent = title; $("pageSub").textContent = sub;
+    document.title = title + " \u2013 IR Eureka";
+  }
 
   /* ---------- navigation ---------- */
   var TABS = { "new":["viewNew","tabNew"], hist:["viewHist","tabHist"], rev:["viewRev","tabRev"] };
   function openTab(t){
     state.tab = t;
-    Object.keys(TABS).forEach(function(k){ $(TABS[k][0]).hidden = k !== t; $(TABS[k][1]).classList.toggle("active", k === t); });
+    Object.keys(TABS).forEach(function(k){ $(TABS[k][0]).hidden = k !== t; var b = $(TABS[k][1]); b.classList.toggle("active", k === t); b.setAttribute("aria-current", k === t ? "page" : "false"); });
+    renderHead();
     if (t === "hist") showHist();
     if (t === "rev") { if (curRev()) loadRev(); else showRev(); }
     window.scrollTo(0, 0);
@@ -484,30 +636,29 @@ var CONFIG = {
 
   function chip(label, color, on, onClick, cls){
     var b = el("button", { type:"button", "class":"chip" + (on ? " on" : "") + (cls ? " " + cls : ""), role:"radio", "aria-checked": String(!!on) }, label);
-    b.style.setProperty("--tc", color || "#64748b"); if (onClick) b.addEventListener("click", onClick);
+    b.style.setProperty("--tc", color || "#172033"); if (onClick) b.addEventListener("click", onClick);
     return b;
   }
   function renderKind(){
     var K = KINDS[state.kind], ehs = state.kind === "ehs";
     $("modEhs").classList.toggle("on", ehs); $("modFac").classList.toggle("on", !ehs);
     $("modEhs").setAttribute("aria-current", ehs ? "page" : "false"); $("modFac").setAttribute("aria-current", ehs ? "false" : "page");
-    $("brandSub").textContent = K.brand; $("formTitle").textContent = K.title; $("formSub").textContent = K.sub;
     $("ehsExtra").hidden = !ehs; $("dangerRow").hidden = !ehs;
-    $("emergencyTxt").textContent = CONFIG.emergency;
+    $("emergencyTxt").textContent = CONFIG.emergency; $("submitNote").textContent = K.owner + " is notified by email.";
     var c = $("cats"); c.textContent = "";
-    K.cats.forEach(function(name){ c.appendChild(chip(name, "#2563eb", state.cat === name, function(){ state.cat = name; renderKind(); })); });
+    K.cats.forEach(function(name){ c.appendChild(chip(name, "#172033", state.cat === name, function(){ state.cat = name; renderKind(); })); });
     var s = $("sevs"); s.textContent = "";
-    SEVS.forEach(function(v){ s.appendChild(chip(v[0], v[1], state.sev === v[0], function(){ state.sev = v[0]; renderKind(); })); });
+    SEVS.forEach(function(v){ var b = chip(v[0], v[1], state.sev === v[0], function(){ state.sev = v[0]; renderKind(); }); b.insertBefore(el("span", { "class":"dot" }), b.firstChild); s.appendChild(b); });
     $("rSub").textContent = "For the " + (ehs ? "EHS" : "Facilities") + " owner and reviewers. Use the reviewer code you were given.";
     $("rtSessions").hidden = !ehs; $("rTabs").hidden = !ehs;
-    renderSession(); renderCheckin();
+    renderHead(); renderSession(); renderCheckin();
   }
 
   /* ---------- EHS review session: join by code ---------- */
   function renderSession(){
     var s = state.kind === "ehs" ? state.session : null;
     $("sessBar").hidden = !s; $("sessJoin").hidden = !!s;
-    $("sessTxt").textContent = s ? s.Type + ": " + s.Title + (s.SessionDate ? " \u00b7 " + fmtDay(s.SessionDate) : "") + " (" + s.SessionID + ")" : "";
+    $("sessTxt").textContent = s ? "Review session: " + s.Type + " \u00b7 " + s.Title + (s.SessionDate ? " \u00b7 " + fmtDay(s.SessionDate) : "") + " (" + s.SessionID + ")" : "";
   }
   function joinSession(code, quiet){
     code = String(code || "").trim().toUpperCase(); $("sessErr").textContent = "";
@@ -515,9 +666,11 @@ var CONFIG = {
     return post({ action:"checksession", kind:"ehs", sessionId: code }).then(function(d){
       state.session = { SessionID: d.SessionID, Type: d.Type, Title: d.Title, SessionDate: d.SessionDate, Area: d.Area };
       save(LS.sess, { s: state.session, at: Date.now() }); renderSession(); renderCheckin();
-    }).catch(function(e){ if (!quiet) $("sessErr").textContent = e.status === 404 ? "This session code is not valid or the session is closed." : "Could not check the session (" + e.message + ")."; });
+    }).catch(function(e){ if (!quiet) { $("sessForm").hidden = false; $("sessErr").textContent = e.status === 404 ? "This session code is not valid or the session is closed." : "Could not check the session (" + e.message + ")."; } });
   }
+  $("btnSessToggle").addEventListener("click", function(){ var f = $("sessForm"); f.hidden = !f.hidden; if (!f.hidden) $("sessCode").focus(); });
   $("btnSessJoin").addEventListener("click", function(){ joinSession($("sessCode").value); });
+  $("sessCode").addEventListener("keydown", function(e){ if (e.key === "Enter") joinSession($("sessCode").value); });
   $("btnSessLeave").addEventListener("click", function(){ state.session = null; save(LS.sess, null); renderSession(); renderCheckin(); });
 
   /* ---------- self check-in ("I am here") ---------- */
@@ -562,6 +715,7 @@ var CONFIG = {
   }
   function showPhoto(){
     var has = !!state.image; $("stage").hidden = !has; $("btnNoPhoto").hidden = !has;
+    $("photoSub").textContent = !has ? "Tap the photo afterwards to mark the exact spot." : state.mark ? "Photo added, spot marked." : "Photo added. Tap the photo to mark the exact spot.";
     if (has) $("photo").src = state.image;
     var m = $("stage").querySelector(".mark"); if (m) m.remove();
     if (has && state.mark) addMarkEl();
@@ -599,14 +753,15 @@ var CONFIG = {
     var m = String(f.name || "").toLowerCase().match(/\.(mp4|mov|webm|3gp)$/);
     return m ? m[1] : (VIDEXT[String(f.type || "").toLowerCase()] || "mp4");
   }
+  function vidSub(){ $("vidSub").textContent = state.video ? "Video added (" + (state.video.file.size / 1048576).toFixed(1) + " MB)." : "Up to " + VID.maxSec + " seconds."; }
   function setVideo(f, url){
     if (state.video && state.video.url !== url) URL.revokeObjectURL(state.video.url);
     state.video = { file: f, url: url, ext: vidExt(f) };
-    var v = $("vidPrev"); v.src = url; v.hidden = false; $("btnNoVideo").hidden = false;
+    var v = $("vidPrev"); v.src = url; v.hidden = false; $("btnNoVideo").hidden = false; vidSub();
   }
   function clearVideo(){
     if (state.video) URL.revokeObjectURL(state.video.url);
-    state.video = null; var v = $("vidPrev"); try { v.pause(); } catch(e){} v.removeAttribute("src"); v.load(); v.hidden = true; $("btnNoVideo").hidden = true;
+    state.video = null; var v = $("vidPrev"); try { v.pause(); } catch(e){} v.removeAttribute("src"); v.load(); v.hidden = true; $("btnNoVideo").hidden = true; vidSub();
   }
   function onVideo(e){
     var f = e.target.files && e.target.files[0]; e.target.value = ""; $("vidErr").textContent = "";
@@ -628,6 +783,7 @@ var CONFIG = {
   $("fileVidRec").addEventListener("change", onVideo); $("fileVidPick").addEventListener("change", onVideo);
   $("btnNoVideo").addEventListener("click", clearVideo);
   function fileToB64(f){ return new Promise(function(ok, bad){ var r = new FileReader(); r.onload = function(){ ok(String(r.result).split(",")[1] || ""); }; r.onerror = function(){ bad(new Error("could not read the video")); }; r.readAsDataURL(f); }); }
+  $("fDesc").addEventListener("input", function(){ $("descCount").textContent = $("fDesc").value.length; });
 
   /* ---------- submit ---------- */
   function makeId(){
@@ -636,8 +792,8 @@ var CONFIG = {
   }
   $("btnSubmit").addEventListener("click", function(){
     var name = $("fName").value.trim(), mail = $("fEmail").value.trim().toLowerCase(), loc = $("fLoc").value.trim(), desc = $("fDesc").value.trim();
-    var err = !name ? "Please enter your name." : !validMail(mail) ? "Please enter a valid email." : !state.cat ? "Please choose a category." :
-              !state.sev ? "Please choose a severity." : !loc ? "Please enter the location." : desc.length < 5 ? "Please describe what you saw." : "";
+    var err = !state.cat ? "Please choose a category (step 1)." : !state.sev ? "Please choose a severity (step 1)." : !loc ? "Please enter the location (step 2)." : desc.length < 5 ? "Please describe what you saw (step 2)." :
+              !name ? "Please enter your name (step 4)." : !validMail(mail) ? "Please enter a valid email (step 4)." : "";
     $("formErr").textContent = err; if (err) return;
     save(LS.user, { name: name, email: mail });
     var btn = $("btnSubmit"); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>' + (state.video ? "Uploading\u2026" : "Sending\u2026");
@@ -651,7 +807,7 @@ var CONFIG = {
       return post(payload).then(function(){
         var l = load(LS.local, []); l.unshift({ id: id, kind: kind, cat: state.cat, sev: state.sev, loc: loc, at: payload.submittedAt }); save(LS.local, l.slice(0, 30));
         $("doneId").textContent = id;
-        $("doneTxt").textContent = (kind === "ehs" ? "The EHS owner" : "The Facilities owner") + " has been notified." + (sess ? " Added to: " + sess.Title + "." : "");
+        $("doneTxt").textContent = KINDS[kind].owner + " has been notified." + (sess ? " Added to: " + sess.Title + "." : "");
         $("formCard").hidden = true; $("doneCard").hidden = false; renderLocal(); window.scrollTo(0, 0);
       });
     }).catch(function(e){ $("formErr").textContent = "Could not send (" + e.message + "). Please check your connection and try again." + (vid ? " If the video is large, try a shorter clip." : ""); })
@@ -659,13 +815,13 @@ var CONFIG = {
   });
   $("btnAnother").addEventListener("click", function(){
     state.image = null; state.mark = null; state.cat = ""; state.sev = ""; showPhoto(); clearVideo(); $("vidErr").textContent = "";
-    $("fLoc").value = ""; $("fDesc").value = ""; $("fDanger").checked = false;
+    $("fLoc").value = ""; $("fDesc").value = ""; $("descCount").textContent = "0"; $("fDanger").checked = false; $("formErr").textContent = "";
     $("doneCard").hidden = true; $("formCard").hidden = false; renderKind(); window.scrollTo(0, 0);
   });
   function renderLocal(){
     var l = load(LS.local, []), box = $("localList"); box.textContent = ""; $("localCard").hidden = !l.length;
     l.slice(0, 8).forEach(function(r){
-      var c = el("div", { "class":"h-card" }); c.style.cursor = "default";
+      var c = el("div", { "class":"h-card" }); c.style.cursor = "default"; c.style.setProperty("--tc", SEV_COLOR[r.sev] || "#c3c9d4");
       var top = el("div", { "class":"h-top" }); top.appendChild(el("span", { "class":"h-id" }, r.id));
       top.appendChild(chip(r.sev, SEV_COLOR[r.sev], false, null, "static")); c.appendChild(top);
       c.appendChild(el("p", { "class":"h-txt" }, (KINDS[r.kind] ? KINDS[r.kind].label : r.kind) + " \u00b7 " + r.cat + " \u00b7 " + r.loc));
@@ -711,9 +867,8 @@ var CONFIG = {
   /* ---------- History (the reporter's own reports: email + access code) ---------- */
   function showHist(){
     $("hLogin").hidden = !!hist.auth; $("hBox").hidden = !hist.auth;
-    $("hTitle").textContent = "History \u00b7 " + KINDS[state.kind].short;
     if (!hist.auth) { var u = load(LS.user, {}); if (!$("hMail").value) $("hMail").value = u.email || ""; return; }
-    $("hWho").textContent = hist.auth.email;
+    $("hWho").textContent = "Signed in as " + hist.auth.email + " \u00b7 " + KINDS[state.kind].short + " reports";
     if (!hist.rows.length && !hist.loading) loadHist(); else renderHist();
   }
   $("btnHLogin").addEventListener("click", function(){
@@ -746,9 +901,10 @@ var CONFIG = {
   }
   function renderHist(){
     var box = $("hList"); box.textContent = ""; var K = KINDS[state.kind];
-    if (!hist.rows.length) { box.appendChild(el("p", { "class":"sub" }, "You have not sent any " + K.short + " report with this email yet.")); return; }
+    if (!hist.rows.length) { box.appendChild(emptyMsg("You have not sent any " + K.short + " report with this email yet.")); return; }
     hist.rows.slice().sort(function(a, b){ return String(b.Timestamp).localeCompare(String(a.Timestamp)); }).forEach(function(r){
       var c = el("div", { "class":"h-card", tabindex:"0" }), top = el("div", { "class":"h-top" }), left = el("span");
+      c.style.setProperty("--tc", SEV_COLOR[r.Severity] || "#c3c9d4");
       left.appendChild(chip(r.Severity || "-", SEV_COLOR[r.Severity], false, null, "static")); left.appendChild(el("span", { "class":"h-id" }, r.ReportID)); top.appendChild(left);
       top.appendChild(el("span", { "class":"badge" + (isDone(r) ? (/reject/i.test(r.Status) ? " s-rej" : " s-done") : (r.Status === K.statuses[0] ? "" : " s-open")) }, r.Status || "-")); c.appendChild(top);
       c.appendChild(el("p", { "class":"h-txt" }, (r.Category || "") + " \u00b7 " + (r.LocationText || "")));
@@ -780,7 +936,6 @@ var CONFIG = {
   }
   $("btnHdClose").addEventListener("click", closeSheets);
 
-
   /* ======================================================================================
      Reviewer (owner code). General concerns = all reports of the module; BPS / Audit = review sessions (EHS)
      ====================================================================================== */
@@ -794,7 +949,7 @@ var CONFIG = {
     var a = curRev();
     $("rLogin").hidden = !!a; $("rBox").hidden = !a;
     if (!a) { var u = load(LS.user, {}); if (!$("rMail").value) $("rMail").value = u.email || ""; return; }
-    $("rWho").textContent = KINDS[state.kind].short + " reviewer: " + a.email;
+    $("rWho").textContent = "Signed in as " + a.email + " \u00b7 " + KINDS[state.kind].short + " reviewer";
     var s = $("nsType"); if (!s.options.length) SESSION_TYPES.forEach(function(t){ s.appendChild(el("option", { value:t }, t)); });
     if (!$("nsDate").value) $("nsDate").value = today();
     if (!$("nsLead").dataset.touched) $("nsLead").value = (a.email || "").split("@")[0];
@@ -861,9 +1016,10 @@ var CONFIG = {
       if (q && [r.ReportID, r.Category, r.LocationText, r.Description, r.ReporterName, r.AssignedTo].join(" ").toLowerCase().indexOf(q) < 0) return false; return true;
     }).sort(function(a, b){ return String(b.Timestamp).localeCompare(String(a.Timestamp)); });
     var box = $("rList"); box.textContent = "";
-    if (!list.length) { box.appendChild(el("p", { "class":"sub" }, rows.length ? "No reports match the filters." : "No reports yet.")); return; }
+    if (!list.length) { box.appendChild(emptyMsg(rows.length ? "No reports match the filters." : "No reports yet.")); return; }
     list.forEach(function(r){
       var c = el("div", { "class":"h-card", tabindex:"0" }), top = el("div", { "class":"h-top" }), left = el("span");
+      c.style.setProperty("--tc", SEV_COLOR[r.Severity] || "#c3c9d4");
       left.appendChild(sevBadge(r.Severity)); left.appendChild(el("span", { "class":"h-id" }, r.ReportID)); top.appendChild(left); top.appendChild(statusBadge(r)); c.appendChild(top);
       c.appendChild(el("p", { "class":"h-txt" }, (r.Category || "") + " \u00b7 " + (r.LocationText || "")));
       var meta = (r.ReporterName || "") + " \u00b7 " + fmt(r.Timestamp) + (r.SessionTitle ? " \u00b7 " + r.SessionTitle : "") + (r.AssignedTo ? " \u00b7 \u2192 " + r.AssignedTo : "") + (isTrue(r.HasVideo) ? " \u00b7 video" : "");
@@ -912,6 +1068,7 @@ var CONFIG = {
      EHS review sessions (BPS / Audit): create, check-ins, attendance, close with a PDF report
      ====================================================================================== */
   var parts = [];   // {name,email}
+  $("btnNewSess").addEventListener("click", function(){ var c = $("nsCard"); c.hidden = !c.hidden; if (!c.hidden) { c.scrollIntoView({ behavior:"smooth", block:"start" }); $("nsTitle").focus(); } });
   function renderChips(){
     var box = $("nsChips"); box.textContent = "";
     parts.forEach(function(p, i){
@@ -987,12 +1144,12 @@ var CONFIG = {
   function renderSessions(){
     var box = $("sList"); box.textContent = ""; if (!curRev() || state.kind !== "ehs") return;
     var list = rev.sessions.slice().sort(function(a, b){ return String(b.SessionDate).localeCompare(String(a.SessionDate)); });
-    if (!list.length) { box.appendChild(el("p", { "class":"sub" }, "No review sessions yet.")); return; }
+    if (!list.length) { $("nsCard").hidden = false; box.appendChild(emptyMsg("No review sessions yet. Create the first one above.")); return; }
     list.forEach(function(s){
       var n = sessionRows(s), hi = n.filter(function(r){ return r.Severity === "High" || r.Severity === "Critical"; }).length, inv = splitList(s.ParticipantEmails).length, cis = sessionCheckins(s), closed = isClosed(s);
-      var c = el("div", { "class":"h-card" }); c.style.cursor = "default"; var top = el("div", { "class":"h-top" });
+      var c = el("div", { "class":"h-card" }); c.style.cursor = "default"; c.style.setProperty("--tc", closed ? "#16a34a" : "#d97706"); var top = el("div", { "class":"h-top" });
       top.appendChild(el("b", null, s.Title)); top.appendChild(el("span", { "class":"badge" + (closed ? " s-done" : " s-open") }, s.Status || "Open")); c.appendChild(top);
-      c.appendChild(el("p", { "class":"h-txt" }, s.Type + " \u00b7 " + fmtDay(s.SessionDate) + (s.StartTime ? " " + s.StartTime : "") + (s.Area ? " \u00b7 " + s.Area : "")));
+      c.appendChild(el("p", { "class":"h-txt plain" }, s.Type + " \u00b7 " + fmtDay(s.SessionDate) + (s.StartTime ? " " + s.StartTime : "") + (s.Area ? " \u00b7 " + s.Area : "")));
       var m = el("div", { "class":"sess-meta" });
       m.appendChild(el("span", null, inv + " invited"));
       var uniq = {}; cis.forEach(function(x){ uniq[String(x.email).toLowerCase()] = 1; });
@@ -1000,7 +1157,7 @@ var CONFIG = {
       m.appendChild(el("span", { "class": attSaved(s) ? "ok" : "warn" }, attSaved(s) ? "Attendance confirmed (" + splitList(s.AttendeeEmails).length + " present)" : "Attendance not confirmed"));
       m.appendChild(el("span", null, n.length + " concerns (" + hi + " high/critical)")); m.appendChild(el("span", null, "code " + s.SessionID));
       c.appendChild(m);
-      var row = el("div", { "class":"row", style:"margin-top:8px" });
+      var row = el("div", { "class":"row tight", style:"margin-top:8px" });
       var fl = el("button", { type:"button", "class":"btn sm" }, "Show concerns"); fl.addEventListener("click", function(){ setPane("reports"); $("qSess").value = s.SessionID; renderRev(); });
       var cp = el("button", { type:"button", "class":"btn sm" }, "Copy link"); var msg = el("small", { "class":"ok" }); cp.addEventListener("click", function(){ copy(sessionLink(s.SessionID), msg); });
       var at = el("button", { type:"button", "class":"btn sm" }, "Attendance"); at.addEventListener("click", function(){ openAttendance(s); });
@@ -1334,8 +1491,6 @@ var CONFIG = {
       step("Building the PDF\u2026", 0.85);
       var d = new PdfDoc(), logoName = logo ? d.addImage(logo.bytes, logo.w, logo.h) : null;
       Object.keys(thumbs).forEach(function(k){ var t = thumbs[k]; t.name = d.addImage(t.bytes, t.w, t.h); });
-      var names = String(s.Participants || "").split(";").map(function(x){ return x.trim(); }), invMail = splitList(s.ParticipantEmails).map(function(e){ return e.toLowerCase(); });
-      var latest = {}; sessionCheckins(s).forEach(function(ci){ var k = String(ci.email).toLowerCase(); if (!latest[k] || String(ci.time) > String(latest[k].time)) latest[k] = ci; });
       var att2 = buildAttendance(s), present = att2.filter(function(p){ return p.present; }), absent = att2.filter(function(p){ return !p.present && p.tag === "invited"; });
       var sevN = {}, catN = {}; rows.forEach(function(r){ sevN[r.Severity] = (sevN[r.Severity] || 0) + 1; catN[r.Category || "Other"] = (catN[r.Category || "Other"] || 0) + 1; });
       var nOpen = rows.filter(function(r){ return !isDone(r, "ehs"); }).length;
@@ -1379,7 +1534,7 @@ var CONFIG = {
   }
   $("btnPClose").addEventListener("click", closeSheets);
   $("btnPSend").addEventListener("click", function(){
-    var c = pdfCtx; if (!c || !c.bytes) return; var btn = $("btnPSend"); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Sending\u2026'; $("pErr").textContent = "";
+    var c = pdfCtx; if (!c || !c.bytes) return; var btn = $("btnPSend"); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Sending\u2026'; $("pErr").textContent = "";
     var st = c.res.stats;
     rpost({ action:"closesession", sessionId: c.s.SessionID, pdfBase64: bytesB64(c.bytes), concerns: st.total, highCount: st.high, openCount: st.open }).then(function(){
       c.s.Status = "Closed"; $("pStep").textContent = "Sent. The session is closed and the report is on its way."; $("btnPSend").hidden = true; $("btnPClose").textContent = "Done"; renderSessions(); loadRev();
@@ -1397,7 +1552,7 @@ var CONFIG = {
     state.kind = qk; loadRevAuth(); hist.auth = load(LS.hist, null);
     var sp = q.get("s"), saved = load(LS.sess, null);
     if (sp) state.kind = "ehs";
-    renderKind(); renderLocal();
+    renderKind(); renderLocal(); showPhoto(); vidSub();
     if (sp) { $("sessCode").value = sp; joinSession(sp, false); }
     else if (saved && saved.s && Date.now() - saved.at < 16 * 3600e3) { state.session = saved.s; renderSession(); renderCheckin(); }
     var tab = String(q.get("tab") || "").toLowerCase();
