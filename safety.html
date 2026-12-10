@@ -243,8 +243,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px
 .subnav button.on{color:var(--ink);border-bottom-color:var(--red)}
 .subnav button.on svg{color:var(--red)}
 @media(max-width:899px){.subnav{display:none}}   /* phones keep the bottom tabs */
-@media(max-width:640px){.topbar h1,.topbar .top-div{display:none}.modseg .seg{padding:0 10px;gap:6px;font-size:13px}.modseg svg.ic{width:17px;height:17px}}
-@media(max-width:480px){.topbar .top-logo{display:none}.modseg{margin-left:0;width:100%}.modseg .seg{flex:1;justify-content:center;padding:0 6px}}   /* small phones: the switch takes the full top bar */
 
 /* ===== ir-people-search: colleague suggestions under Name / Email ===== */
 .ips-list{position:absolute;z-index:2147483000;background:#fff;border:1px solid #e4e7ec;border-radius:12px;box-shadow:0 12px 32px rgba(16,24,40,.16);padding:6px;max-height:300px;overflow:auto;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
@@ -256,6 +254,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px
 .ips-nm{font-weight:600;font-size:14px;color:#172033;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ips-em{font-size:12.5px;color:#667085;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ips-note{padding:10px;font-size:13px;color:#667085}
+
+/* ===== phone top bar: logo + IR Eureka + switch ===== */
+@media(max-width:640px){
+.topbar{height:auto!important;min-height:0!important;flex-wrap:wrap!important;row-gap:8px;padding-top:8px!important;padding-bottom:8px!important}
+.topbar .top-logo{display:block!important;height:26px;width:auto}
+.topbar .top-div{display:block!important;height:22px}
+.topbar h1{display:block!important;font-size:19px;white-space:nowrap}
+.modseg{order:3;flex:0 0 100%;width:100%;margin-left:0!important}
+.modseg .seg{flex:1;justify-content:center;height:36px;padding:0 6px;gap:6px;font-size:13px}
+.modseg svg.ic{width:17px;height:17px}}
 </style>
 </head>
 <body>
