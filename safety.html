@@ -222,6 +222,24 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px
   .topbar{padding:0 14px}.topbar h1{font-size:19px}
   .dgrid{grid-template-columns:1fr}
 }
+
+/* ===== module switch in the top bar: tap the tag to choose i2V Ideas / EHS / Facilities ===== */
+.modsw{margin-left:auto;position:relative}
+.modsw .toptag{margin-left:0;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:700 13px/1 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;padding:9px 10px 9px 14px;border-radius:999px;background:#fdeeee;color:#d71920}
+.modsw .toptag:hover{background:#fbe0e0}
+.modsw svg.chev{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.modsw .toptag[aria-expanded="true"] svg.chev{transform:rotate(180deg)}
+.modmenu{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;background:#fff;border:1px solid #e4e7ec;border-radius:14px;box-shadow:0 12px 32px rgba(16,24,40,.16);padding:6px;z-index:70;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+.modmenu[hidden]{display:none}
+.modmenu a,.modmenu button{display:flex;align-items:center;gap:12px;width:100%;height:auto;margin:0;border:0;background:transparent;color:#475467;font:600 14.5px/1.2 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;padding:12px;border-radius:10px;text-align:left;text-decoration:none;cursor:pointer;box-shadow:none}
+.modmenu a:hover,.modmenu button:hover{background:#f4f5f7;color:#172033}
+.modmenu .cur{background:#fdeeee;color:#d71920}
+.modmenu .cur:hover{background:#fdeeee;color:#d71920}
+.modmenu svg.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.modmenu .tick{margin-left:auto;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+.modmenu .cur .tick{visibility:visible}
+.modmenu .mod-sep{height:1px;background:#f0f1f4;margin:4px 6px}
+@media(max-width:640px){.modmenu{min-width:200px}}
 </style>
 </head>
 <body>
@@ -270,7 +288,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px
 <header class="topbar">
   <button type="button" class="burger" id="btnMenu" aria-label="Open menu" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
   <h1>IR <span>Eureka</span></h1>
-  <span class="toptag" id="topCtx">EHS</span>
+  <div class="modsw" id="modSw"><button type="button" class="toptag" id="topCtxBtn" aria-haspopup="true" aria-expanded="false" aria-controls="modMenu" aria-label="Switch module"><span id="topCtx">EHS</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="modmenu" id="modMenu" role="menu" aria-label="Module" hidden><a role="menuitem" href="./" data-mod="ideas"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg><span>i2V Ideas</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg></a><div class="mod-sep" role="separator"></div><button type="button" role="menuitem" data-mod="ehs"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>EHS</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg></button><button type="button" role="menuitem" data-mod="facilities"><svg class="ic" aria-hidden="true"><use href="#i-tool"/></svg><span>Facilities</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg></button></div></div>
 </header>
 
 <main>
@@ -1772,6 +1790,34 @@ var CONFIG = {
     var tab = String(q.get("tab") || "").toLowerCase();
     if (tab === "rev" || tab === "hist") openTab(tab);
   })();
+})();
+</script>
+<script>
+/* module switch (top right): open / close, mark the current module, and (safety.html) switch module without leaving the view */
+(function(){
+  var sw = document.getElementById("modSw"); if (!sw) return;
+  var btn = document.getElementById("topCtxBtn"), menu = document.getElementById("modMenu"), label = document.getElementById("topCtx");
+  function mark(){
+    var cur = label.textContent.trim().toLowerCase();
+    menu.querySelectorAll("[data-mod]").forEach(function(it){
+      var on = (it.dataset.mod === "ideas" && cur.indexOf("i2v") === 0) || it.dataset.mod === cur;
+      it.classList.toggle("cur", on); if (on) it.setAttribute("aria-current", "page"); else it.removeAttribute("aria-current");
+    });
+  }
+  function close(focusBack){ menu.hidden = true; btn.setAttribute("aria-expanded", "false"); if (focusBack) btn.focus(); }
+  function open(){ mark(); menu.hidden = false; btn.setAttribute("aria-expanded", "true"); document.body.classList.remove("menu-open"); }
+  btn.addEventListener("click", function(e){ e.stopPropagation(); if (menu.hidden) open(); else close(); });
+  document.addEventListener("click", function(e){ if (!sw.contains(e.target)) close(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !menu.hidden) close(true); });
+  menu.querySelectorAll("a[data-mod]").forEach(function(a){ a.addEventListener("click", close); });
+  // safety.html: EHS / Facilities keep the view you are on (the sidebar items do the switching)
+  menu.querySelectorAll("button[data-mod]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var kind = b.dataset.mod, now = document.querySelector(".nav-sub.on"), tab = now ? now.dataset.tab : "new";
+      var target = document.querySelector('.nav-sub[data-kind="' + kind + '"][data-tab="' + tab + '"]');
+      close(); if (target) target.click();
+    });
+  });
 })();
 </script>
 </body>
