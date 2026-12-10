@@ -255,23 +255,21 @@ nav.tabsbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px s
   .tabsbar-in{padding:0 8px}.tabsbar button{flex:1;justify-content:center;padding:14px 8px 12px}
 }
 
-/* ===== module switch in the top bar: tap the tag to choose i2V Ideas / EHS / Facilities ===== */
-.modsw{margin-left:auto;position:relative}
-.modsw .toptag{margin-left:0;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:700 13px/1 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;padding:9px 10px 9px 14px;border-radius:999px;background:#fdeeee;color:#d71920}
-.modsw .toptag:hover{background:#fbe0e0}
-.modsw svg.chev{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
-.modsw .toptag[aria-expanded="true"] svg.chev{transform:rotate(180deg)}
-.modmenu{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;background:#fff;border:1px solid #e4e7ec;border-radius:14px;box-shadow:0 12px 32px rgba(16,24,40,.16);padding:6px;z-index:70;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
-.modmenu[hidden]{display:none}
-.modmenu a,.modmenu button{display:flex;align-items:center;gap:12px;width:100%;height:auto;margin:0;border:0;background:transparent;color:#475467;font:600 14.5px/1.2 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;padding:12px;border-radius:10px;text-align:left;text-decoration:none;cursor:pointer;box-shadow:none}
-.modmenu a:hover,.modmenu button:hover{background:#f4f5f7;color:#172033}
-.modmenu .cur{background:#fdeeee;color:#d71920}
-.modmenu .cur:hover{background:#fdeeee;color:#d71920}
-.modmenu svg.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.modmenu .tick{margin-left:auto;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
-.modmenu .cur .tick{visibility:visible}
-.modmenu .mod-sep{height:1px;background:#f0f1f4;margin:4px 6px}
-@media(max-width:640px){.modmenu{min-width:200px}}
+
+/* ===== i2V top layout aligned with safety.html ===== */
+header .appbar-in,nav.tabsbar .tabsbar-in{max-width:none!important;width:100%!important;margin:0!important;padding-left:clamp(16px,3vw,32px)!important;padding-right:clamp(16px,3vw,32px)!important;box-sizing:border-box}
+@media(max-width:480px){header .appbar-in,nav.tabsbar .tabsbar-in{padding-left:12px!important;padding-right:12px!important}}
+
+/* ===== ir-people-search: colleague suggestions under Name / Email ===== */
+.ips-list{position:absolute;z-index:2147483000;background:#fff;border:1px solid #e4e7ec;border-radius:12px;box-shadow:0 12px 32px rgba(16,24,40,.16);padding:6px;max-height:300px;overflow:auto;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+.ips-list[hidden]{display:none}
+.ips-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer}
+.ips-item:hover,.ips-item.act{background:#f4f5f7}
+.ips-av{flex:none;width:30px;height:30px;border-radius:50%;background:#fdeeee;color:#d71920;font:700 12px/30px "Segoe UI",Arial,sans-serif;text-align:center}
+.ips-tx{min-width:0;display:flex;flex-direction:column}
+.ips-nm{font-weight:600;font-size:14px;color:#172033;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ips-em{font-size:12.5px;color:#667085;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ips-note{padding:10px;font-size:13px;color:#667085}
 </style>
 </head>
 <body>
@@ -293,7 +291,7 @@ nav.tabsbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px s
     <a href="safety.html?kind=ehs" id="modEhs"><svg class="ic"><use href="#i-shield"/></svg>EHS</a>
     <a href="safety.html?kind=facilities" id="modFac"><svg class="ic"><use href="#i-tool"/></svg>Facilities</a>
   </div>
-</div><div class="modsw" id="modSw"><button type="button" class="toptag" id="topCtxBtn" aria-haspopup="true" aria-expanded="false" aria-controls="modMenu" aria-label="Switch module"><span id="topCtx">i2V Ideas</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="modmenu" id="modMenu" role="menu" aria-label="Module" hidden><button type="button" role="menuitem" data-mod="ideas" class="cur" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg><span>i2V Ideas</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg></button><div class="mod-sep" role="separator"></div><a role="menuitem" href="safety.html?kind=ehs" data-mod="ehs"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>EHS</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg></a><a role="menuitem" href="safety.html?kind=facilities" data-mod="facilities"><svg class="ic" aria-hidden="true"><use href="#i-tool"/></svg><span>Facilities</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg></a></div></div></header>
+</div></header>
 <nav class="tabsbar" aria-label="View"><div class="tabsbar-in">
   <button type="button" class="active" id="tabNew"><svg class="ic"><use href="#i-edit"/></svg>New Idea</button>
   <button type="button" id="tabHist"><svg class="ic"><use href="#i-clock"/></svg>History<span class="count" id="histCount" hidden>0</span></button>
@@ -2122,32 +2120,110 @@ var CONFIG = {
   window.addEventListener("resize", function(){ if (zv.open) zvFitNow(); });
 })();
 </script>
-<script>
-/* module switch (top right): open / close, mark the current module, and (safety.html) switch module without leaving the view */
+<script id="ir-people-search">
+/* IR people search: suggestions for Name / Email boxes, filled from the company directory through one Power Automate flow */
 (function(){
-  var sw = document.getElementById("modSw"); if (!sw) return;
-  var btn = document.getElementById("topCtxBtn"), menu = document.getElementById("modMenu"), label = document.getElementById("topCtx");
-  function mark(){
-    var cur = label.textContent.trim().toLowerCase();
-    menu.querySelectorAll("[data-mod]").forEach(function(it){
-      var on = (it.dataset.mod === "ideas" && cur.indexOf("i2v") === 0) || it.dataset.mod === cur;
-      it.classList.toggle("cur", on); if (on) it.setAttribute("aria-current", "page"); else it.removeAttribute("aria-current");
-    });
+  var PEOPLE_URL = "<HTTP POST URL>";        // flow URL ("When an HTTP request is received"); empty = feature off
+  var MIN = 3, WAIT = 300, MAX = 8;  // letters before searching, typing pause (ms), suggestions shown
+  if (!PEOPLE_URL) return;
+
+  var NAME_RE  = /(^|[^a-z])(full\s*name|your\s*name|reporter|submitter|name)([^a-z]|$)/i;
+  var NAME_NO  = /user\s*name|file|session|code|title|workshop|area|location|company|search|filter|project|lead|owner|assigned/i;
+  var MAIL_RE  = /e-?mail/i;
+  var list = document.createElement("div"); list.className = "ips-list"; list.hidden = true; list.setAttribute("role", "listbox");
+  document.body.appendChild(list);
+  var cur = null, items = [], act = -1, timer = 0, seq = 0, cache = {}, ctl = null;
+
+  // text that describes a field: id, name, placeholder, aria-label and its <label>
+  function describe(el){
+    var t = [el.id, el.name, el.placeholder, el.getAttribute("aria-label")];
+    if (el.id){ var l = document.querySelector('label[for="' + el.id.replace(/"/g, '\\"') + '"]'); if (l) t.push(l.textContent); }
+    var p = el.closest("label"); if (p) t.push(p.textContent);
+    return t.join(" ");
   }
-  function close(focusBack){ menu.hidden = true; btn.setAttribute("aria-expanded", "false"); if (focusBack) btn.focus(); }
-  function open(){ mark(); menu.hidden = false; btn.setAttribute("aria-expanded", "true"); document.body.classList.remove("menu-open"); }
-  btn.addEventListener("click", function(e){ e.stopPropagation(); if (menu.hidden) open(); else close(); });
-  document.addEventListener("click", function(e){ if (!sw.contains(e.target)) close(); });
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !menu.hidden) close(true); });
-  menu.querySelectorAll("a[data-mod]").forEach(function(a){ a.addEventListener("click", close); });
-  // safety.html: EHS / Facilities keep the view you are on (the sidebar items do the switching)
-  menu.querySelectorAll("button[data-mod]").forEach(function(b){
-    b.addEventListener("click", function(){
-      var kind = b.dataset.mod, now = document.querySelector(".nav-sub.on"), tab = now ? now.dataset.tab : "new";
-      var target = document.querySelector('.nav-sub[data-kind="' + kind + '"][data-tab="' + tab + '"]');
-      close(); if (target) target.click();
-    });
-  });
+  function isMail(el){ return el.type === "email" || MAIL_RE.test(describe(el)); }
+  function isName(el){ var d = describe(el); return !isMail(el) && (el.type === "text" || el.type === "" || el.type === "search") && NAME_RE.test(d) && !NAME_NO.test(d); }
+  // the partner box: nearest parent that holds the other kind of field
+  function partner(el, wantMail){
+    var p = el.parentElement;
+    for (var i = 0; i < 6 && p; i++, p = p.parentElement){
+      var c = [].filter.call(p.querySelectorAll("input"), function(x){ return x !== el && (wantMail ? isMail(x) : isName(x)); });
+      if (c.length === 1) return c[0];
+      if (c.length > 1) return null;
+    }
+    return null;
+  }
+  function setVal(el, v){   // native setter + events so the page's own code sees the change
+    if (!el) return;
+    var d = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value"); d.set.call(el, v);
+    el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  function initials(n){ var w = String(n || "?").replace(/[^A-Za-z ]/g, " ").trim().split(/\s+/); return ((w[0] || "?")[0] + (w.length > 1 ? w[w.length - 1][0] : "")).toUpperCase(); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function hide(){ list.hidden = true; items = []; act = -1; }
+  function place(){
+    if (!cur) return; var r = cur.getBoundingClientRect();
+    list.style.left = (r.left + window.pageXOffset) + "px"; list.style.top = (r.bottom + window.pageYOffset + 4) + "px";
+    list.style.width = Math.max(260, r.width) + "px";
+  }
+  function show(people, note){
+    items = people || [];
+    if (!items.length && !note){ hide(); return; }
+    list.innerHTML = items.length ? items.map(function(p, i){
+      return '<div class="ips-item" role="option" data-i="' + i + '"><span class="ips-av">' + esc(initials(p.name)) + '</span><span class="ips-tx"><span class="ips-nm">' + esc(p.name) + '</span><span class="ips-em">' + esc(p.email) + '</span></span></div>';
+    }).join("") : '<div class="ips-note">' + esc(note) + '</div>';
+    act = -1; place(); list.hidden = false;
+  }
+  function pick(i){
+    var p = items[i]; if (!p || !cur) return;
+    var nm = isName(cur) ? cur : partner(cur, false), em = isMail(cur) ? cur : partner(cur, true);
+    setVal(nm, p.name); setVal(em, p.email); hide(); cur.focus();
+  }
+  function search(q){
+    if (cache[q]) { show(cache[q]); return; }
+    var my = ++seq; if (ctl) { try { ctl.abort(); } catch (e) {} } ctl = window.AbortController ? new AbortController() : null;
+    // text/plain keeps this a "simple" request (no CORS pre-flight, which Power Automate triggers do not answer)
+    fetch(PEOPLE_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "searchusers", q: q }), signal: ctl ? ctl.signal : undefined })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(j){
+        if (my !== seq) return;                                  // an older answer: ignore
+        var a = (j && (j.people || j.value)) || (Array.isArray(j) ? j : []);
+        var out = a.map(function(x){ return { name: x.name || x.displayName || x.DisplayName || "", email: x.email || x.mail || x.Mail || "" }; })
+                   .filter(function(x){ return x.name && x.email; }).slice(0, MAX);
+        cache[q] = out; if (cur) show(out, "No colleague found. You can type the details yourself.");
+      })
+      .catch(function(){ if (my === seq) hide(); });             // flow down or blocked: stay silent, manual typing works
+  }
+  function onInput(e){
+    var el = e.target; if (!el.__ips) return; cur = el; clearTimeout(timer);
+    var q = el.value.trim();
+    if (q.length < MIN){ hide(); return; }
+    timer = setTimeout(function(){ search(q.toLowerCase()); }, WAIT);
+  }
+  function onKey(e){
+    if (list.hidden) return;
+    if (e.key === "Escape"){ hide(); return; }
+    if (!items.length) return;
+    if (e.key === "ArrowDown"){ act = (act + 1) % items.length; }
+    else if (e.key === "ArrowUp"){ act = (act - 1 + items.length) % items.length; }
+    else if (e.key === "Enter" && act >= 0){ e.preventDefault(); pick(act); return; }
+    else return;
+    e.preventDefault(); [].forEach.call(list.children, function(c, i){ c.classList.toggle("act", i === act); });
+  }
+  function attach(el){
+    if (el.__ips || !(isName(el) || isMail(el))) return;
+    el.__ips = 1; el.setAttribute("autocomplete", "off");
+    el.addEventListener("input", onInput); el.addEventListener("keydown", onKey);
+    el.addEventListener("focus", function(){ cur = el; });
+    el.addEventListener("blur", function(){ setTimeout(function(){ if (document.activeElement !== el) hide(); }, 150); });
+  }
+  function scan(root){ [].forEach.call((root || document).querySelectorAll("input"), attach); }
+  list.addEventListener("mousedown", function(e){ var t = e.target.closest(".ips-item"); if (t){ e.preventDefault(); pick(+t.dataset.i); } });
+  window.addEventListener("resize", place); window.addEventListener("scroll", place, true);
+  scan();
+  new MutationObserver(function(m){ m.forEach(function(r){ [].forEach.call(r.addedNodes, function(n){ if (n.nodeType === 1){ if (n.tagName === "INPUT") attach(n); else scan(n); } }); }); })
+    .observe(document.body, { childList: true, subtree: true });   // forms the page draws later (tabs, dialogs)
 })();
 </script>
 </body>

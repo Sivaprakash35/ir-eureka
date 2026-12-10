@@ -223,23 +223,39 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px
   .dgrid{grid-template-columns:1fr}
 }
 
-/* ===== module switch in the top bar: tap the tag to choose i2V Ideas / EHS / Facilities ===== */
-.modsw{margin-left:auto;position:relative}
-.modsw .toptag{margin-left:0;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:700 13px/1 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;padding:9px 10px 9px 14px;border-radius:999px;background:#fdeeee;color:#d71920}
-.modsw .toptag:hover{background:#fbe0e0}
-.modsw svg.chev{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
-.modsw .toptag[aria-expanded="true"] svg.chev{transform:rotate(180deg)}
-.modmenu{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;background:#fff;border:1px solid #e4e7ec;border-radius:14px;box-shadow:0 12px 32px rgba(16,24,40,.16);padding:6px;z-index:70;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
-.modmenu[hidden]{display:none}
-.modmenu a,.modmenu button{display:flex;align-items:center;gap:12px;width:100%;height:auto;margin:0;border:0;background:transparent;color:#475467;font:600 14.5px/1.2 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;padding:12px;border-radius:10px;text-align:left;text-decoration:none;cursor:pointer;box-shadow:none}
-.modmenu a:hover,.modmenu button:hover{background:#f4f5f7;color:#172033}
-.modmenu .cur{background:#fdeeee;color:#d71920}
-.modmenu .cur:hover{background:#fdeeee;color:#d71920}
-.modmenu svg.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.modmenu .tick{margin-left:auto;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
-.modmenu .cur .tick{visibility:visible}
-.modmenu .mod-sep{height:1px;background:#f0f1f4;margin:4px 6px}
-@media(max-width:640px){.modmenu{min-width:200px}}
+
+/* ===== top module switch + tab strip (sidebar hidden) ===== */
+.side,.scrim{display:none!important}
+.shell{margin-left:0!important}
+.burger{display:none!important}
+.topbar .top-logo{height:30px;width:auto;display:block;flex:none}
+.topbar .top-div{width:1px;height:28px;background:var(--line);flex:none}
+.modseg{margin-left:auto;display:inline-flex;gap:2px;padding:4px;background:#f0f2f5;border-radius:14px}
+.modseg .seg{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border:0;border-radius:10px;background:transparent;color:var(--slate);font:600 14.5px/1 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.modseg .seg:hover{color:var(--ink)}
+.modseg .seg.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.14)}
+.modseg .seg.on svg{color:var(--red)}
+.modseg svg.ic{width:19px;height:19px}
+.subnav{position:sticky;top:64px;z-index:29;background:#fff;border-bottom:1px solid var(--line)}
+.subnav-in{max-width:1120px;margin:0 auto;padding:0 clamp(16px,3vw,32px);display:flex;gap:6px}
+.subnav button{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 16px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--muted);font:600 15px/1 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;cursor:pointer}
+.subnav button:hover{color:var(--ink)}
+.subnav button.on{color:var(--ink);border-bottom-color:var(--red)}
+.subnav button.on svg{color:var(--red)}
+@media(max-width:899px){.subnav{display:none}}   /* phones keep the bottom tabs */
+@media(max-width:640px){.topbar h1,.topbar .top-div{display:none}.modseg .seg{padding:0 10px;gap:6px;font-size:13px}.modseg svg.ic{width:17px;height:17px}}
+@media(max-width:480px){.topbar .top-logo{display:none}.modseg{margin-left:0;width:100%}.modseg .seg{flex:1;justify-content:center;padding:0 6px}}   /* small phones: the switch takes the full top bar */
+
+/* ===== ir-people-search: colleague suggestions under Name / Email ===== */
+.ips-list{position:absolute;z-index:2147483000;background:#fff;border:1px solid #e4e7ec;border-radius:12px;box-shadow:0 12px 32px rgba(16,24,40,.16);padding:6px;max-height:300px;overflow:auto;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+.ips-list[hidden]{display:none}
+.ips-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer}
+.ips-item:hover,.ips-item.act{background:#f4f5f7}
+.ips-av{flex:none;width:30px;height:30px;border-radius:50%;background:#fdeeee;color:#d71920;font:700 12px/30px "Segoe UI",Arial,sans-serif;text-align:center}
+.ips-tx{min-width:0;display:flex;flex-direction:column}
+.ips-nm{font-weight:600;font-size:14px;color:#172033;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ips-em{font-size:12.5px;color:#667085;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ips-note{padding:10px;font-size:13px;color:#667085}
 </style>
 </head>
 <body>
@@ -287,9 +303,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px
 <div class="shell">
 <header class="topbar">
   <button type="button" class="burger" id="btnMenu" aria-label="Open menu" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
-  <h1>IR <span>Eureka</span></h1>
-  <div class="modsw" id="modSw"><button type="button" class="toptag" id="topCtxBtn" aria-haspopup="true" aria-expanded="false" aria-controls="modMenu" aria-label="Switch module"><span id="topCtx">EHS</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="modmenu" id="modMenu" role="menu" aria-label="Module" hidden><a role="menuitem" href="./" data-mod="ideas"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg><span>i2V Ideas</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg></a><div class="mod-sep" role="separator"></div><button type="button" role="menuitem" data-mod="ehs"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>EHS</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg></button><button type="button" role="menuitem" data-mod="facilities"><svg class="ic" aria-hidden="true"><use href="#i-tool"/></svg><span>Facilities</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg></button></div></div>
+  <img class="ir-logo top-logo" src="ir-logo.png" alt="Ingersoll Rand"><span class="top-div" aria-hidden="true"></span><h1>IR <span>Eureka</span></h1>
+  <div class="modseg" id="modSeg" role="group" aria-label="Module"><a class="seg" href="index.html" data-mod="ideas"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg><span>i2V Ideas</span></a><button type="button" class="seg" data-mod="ehs"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>EHS</span></button><button type="button" class="seg" data-mod="facilities"><svg class="ic" aria-hidden="true"><use href="#i-tool"/></svg><span>Facilities</span></button><span id="topCtx" hidden>EHS</span></div>
 </header>
+<nav class="subnav" id="subNav" aria-label="View"><div class="subnav-in"><button type="button" data-tab="new"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg><span>New report</span></button><button type="button" data-tab="hist"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>History</span></button><button type="button" data-tab="rev"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span>Reviewer</span></button></div></nav>
 
 <main>
 <div class="pagehead">
@@ -361,7 +378,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px
           <p class="err" id="photoErr"></p>
           <div class="tile" style="margin-top:10px">
             <span class="ico"><svg class="ic"><use href="#i-video"/></svg></span>
-            <div class="txt"><b id="vidLbl">Short video</b><small id="vidSub">Up to 30 seconds.</small></div>
+            <div class="txt"><b id="vidLbl">Short video</b><small id="vidSub">Up to 30 seconds, max 10 MB.</small></div>
             <div class="acts"><button type="button" class="btn sm" id="btnVidRec">Record</button><button type="button" class="btn sm" id="btnVidPick">Choose</button><button type="button" class="btn sm ghost" id="btnNoVideo" hidden>Remove</button></div>
           </div>
           <input type="file" id="fileVidRec" accept="video/*" capture="environment" hidden>
@@ -470,7 +487,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px
   </div>
 </div>
 </main>
-<footer>IR Eureka &middot; Safety &amp; Facilities</footer>
+<footer>IR Eureka &middot; Safety &amp; Facilities &middot; <a href="#" class="linkbtn" id="ftFeedback">Provide app feedback</a></footer>
 </div>
 
 <nav class="btabs" aria-label="View">
@@ -553,7 +570,7 @@ var CONFIG = {
   token: "IRE-7k3Q9-2026",
   maxSide: 1280,
   jpegQuality: 0.75,
-  videoMaxMB: 25,      // short video: largest file accepted (the flow also has a size limit; test with a real clip)
+  videoMaxMB: 10,      // short video: largest file accepted (the flow also has a size limit; test with a real clip)
   videoMaxSec: 30,     // short video: longest clip
   feedbackEmail: "sivaprakash.s@irco.com",   // "Provide app feedback" link in the sidebar (leave empty to hide it)
   // Report format of the BBS audit sheet. "Type of Concern Report" = the category of the report, renamed here as in your sheet. Add more pairs if needed.
@@ -608,7 +625,7 @@ var CONFIG = {
   var SEV_COLOR = {}; SEVS.forEach(function(s){ SEV_COLOR[s[0]] = s[1]; });
   var SESSION_TYPES = ["Monthly EHS review","BBS audit","Safety audit"];   // BBS = Behavior Based Safety
   var LS = { user:"irSafetyUser", local:"irSafetyLocal", rev:"irSafetyRev", hist:"irSafetyHist", sess:"irSafetySession", lastPart:"irSafetyLastPart", ci:"irSafetyCheckin", kind:"irSafetyKind", defEmail:"irSafetyDefEmail" };
-  var VID = { maxMB: CONFIG.videoMaxMB || 25, maxSec: CONFIG.videoMaxSec || 30 };
+  var VID = { maxMB: CONFIG.videoMaxMB || 10, maxSec: CONFIG.videoMaxSec || 30 };
   var VIDEXT = { "video/mp4":"mp4", "video/quicktime":"mov", "video/webm":"webm", "video/3gpp":"3gp" };
   var VIDMIME = { mp4:"video/mp4", mov:"video/quicktime", webm:"video/webm", "3gp":"video/3gpp" };
 
@@ -855,12 +872,12 @@ var CONFIG = {
     });
   }
 
-  /* ---------- short video (max 30 s / 25 MB, checked in the browser; the flow checks the type) ---------- */
+  /* ---------- short video (max 30 s / 10 MB, checked in the browser; the flow checks the type) ---------- */
   function vidExt(f){
     var m = String(f.name || "").toLowerCase().match(/\.(mp4|mov|webm|3gp)$/);
     return m ? m[1] : (VIDEXT[String(f.type || "").toLowerCase()] || "mp4");
   }
-  function vidSub(){ $("vidSub").textContent = state.video ? "Video added (" + (state.video.file.size / 1048576).toFixed(1) + " MB)." : "Up to " + VID.maxSec + " seconds."; }
+  function vidSub(){ $("vidSub").textContent = state.video ? "Video added (" + (state.video.file.size / 1048576).toFixed(1) + " MB)." : "Up to " + VID.maxSec + " seconds, max " + VID.maxMB + " MB."; }
   function setVideo(f, url){
     if (state.video && state.video.url !== url) URL.revokeObjectURL(state.video.url);
     state.video = { file: f, url: url, ext: vidExt(f) };
@@ -875,7 +892,7 @@ var CONFIG = {
     if (!f) return;
     if (!/^video\//.test(f.type) && !/\.(mp4|mov|webm|3gp)$/i.test(f.name || "")) { $("vidErr").textContent = "Please choose a video file (MP4, MOV, WebM or 3GP)."; return; }
     var mb = f.size / 1048576;
-    if (mb > VID.maxMB) { $("vidErr").textContent = "This video is " + mb.toFixed(1) + " MB. The limit is " + VID.maxMB + " MB (about " + VID.maxSec + " seconds). Please record a shorter clip."; return; }
+    if (mb > VID.maxMB) { $("vidErr").textContent = "This video is " + mb.toFixed(1) + " MB. The limit is " + VID.maxMB + " MB. Please record a shorter clip or use a lower video quality."; return; }
     var url = URL.createObjectURL(f), probe = document.createElement("video"); probe.preload = "metadata";
     probe.onloadedmetadata = function(){
       var d = probe.duration;
@@ -1793,31 +1810,132 @@ var CONFIG = {
 })();
 </script>
 <script>
-/* module switch (top right): open / close, mark the current module, and (safety.html) switch module without leaving the view */
+/* top module switch + tab strip: press the matching (hidden) sidebar button, so all page logic stays as it is */
 (function(){
-  var sw = document.getElementById("modSw"); if (!sw) return;
-  var btn = document.getElementById("topCtxBtn"), menu = document.getElementById("modMenu"), label = document.getElementById("topCtx");
-  function mark(){
-    var cur = label.textContent.trim().toLowerCase();
-    menu.querySelectorAll("[data-mod]").forEach(function(it){
-      var on = (it.dataset.mod === "ideas" && cur.indexOf("i2v") === 0) || it.dataset.mod === cur;
-      it.classList.toggle("cur", on); if (on) it.setAttribute("aria-current", "page"); else it.removeAttribute("aria-current");
-    });
+  var seg = document.getElementById("modSeg"), sub = document.getElementById("subNav"), side = document.getElementById("side"), ctx = document.getElementById("topCtx");
+  if (!seg || !side || !ctx) return;
+  function curKind(){ return ctx.textContent.trim().toLowerCase() === "facilities" ? "facilities" : "ehs"; }   // topCtx is written by the page on every switch
+  function curTab(){ var n = side.querySelector(".nav-sub.on"); return n ? n.dataset.tab : "new"; }
+  function press(kind, tab){ var t = side.querySelector('.nav-sub[data-kind="' + kind + '"][data-tab="' + tab + '"]'); if (t) t.click(); }
+  function sync(){
+    var k = curKind(), t = curTab();
+    seg.querySelectorAll("[data-mod]").forEach(function(b){ var on = b.dataset.mod === k; b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+    sub.querySelectorAll("[data-tab]").forEach(function(b){ var on = b.dataset.tab === t; b.classList.toggle("on", on); b.setAttribute("aria-current", on ? "page" : "false"); });
   }
-  function close(focusBack){ menu.hidden = true; btn.setAttribute("aria-expanded", "false"); if (focusBack) btn.focus(); }
-  function open(){ mark(); menu.hidden = false; btn.setAttribute("aria-expanded", "true"); document.body.classList.remove("menu-open"); }
-  btn.addEventListener("click", function(e){ e.stopPropagation(); if (menu.hidden) open(); else close(); });
-  document.addEventListener("click", function(e){ if (!sw.contains(e.target)) close(); });
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !menu.hidden) close(true); });
-  menu.querySelectorAll("a[data-mod]").forEach(function(a){ a.addEventListener("click", close); });
-  // safety.html: EHS / Facilities keep the view you are on (the sidebar items do the switching)
-  menu.querySelectorAll("button[data-mod]").forEach(function(b){
-    b.addEventListener("click", function(){
-      var kind = b.dataset.mod, now = document.querySelector(".nav-sub.on"), tab = now ? now.dataset.tab : "new";
-      var target = document.querySelector('.nav-sub[data-kind="' + kind + '"][data-tab="' + tab + '"]');
-      close(); if (target) target.click();
-    });
-  });
+  seg.querySelectorAll("button[data-mod]").forEach(function(b){ b.addEventListener("click", function(){ press(b.dataset.mod, curTab()); }); });   // keeps the tab you are on
+  sub.querySelectorAll("[data-tab]").forEach(function(b){ b.addEventListener("click", function(){ press(curKind(), b.dataset.tab); }); });
+  var mo = new MutationObserver(sync);   // re-highlight whenever the page changes module or tab (also from deep links and buttons inside the page)
+  mo.observe(side, { attributes:true, attributeFilter:["class"], subtree:true });
+  mo.observe(ctx, { childList:true, characterData:true, subtree:true });
+  sync();
+  var fb = document.getElementById("lnkFeedback"), ft = document.getElementById("ftFeedback");
+  if (ft) { if (!fb || fb.hidden || (fb.parentNode && fb.parentNode.hidden)) ft.hidden = true; else ft.addEventListener("click", function(e){ e.preventDefault(); fb.click(); }); }
+})();
+</script>
+<script id="ir-people-search">
+/* IR people search: suggestions for Name / Email boxes, filled from the company directory through one Power Automate flow */
+(function(){
+  var PEOPLE_URL = "<HTTP POST URL>";        // flow URL ("When an HTTP request is received"); empty = feature off
+  var MIN = 3, WAIT = 300, MAX = 8;  // letters before searching, typing pause (ms), suggestions shown
+  if (!PEOPLE_URL) return;
+
+  var NAME_RE  = /(^|[^a-z])(full\s*name|your\s*name|reporter|submitter|name)([^a-z]|$)/i;
+  var NAME_NO  = /user\s*name|file|session|code|title|workshop|area|location|company|search|filter|project|lead|owner|assigned/i;
+  var MAIL_RE  = /e-?mail/i;
+  var list = document.createElement("div"); list.className = "ips-list"; list.hidden = true; list.setAttribute("role", "listbox");
+  document.body.appendChild(list);
+  var cur = null, items = [], act = -1, timer = 0, seq = 0, cache = {}, ctl = null;
+
+  // text that describes a field: id, name, placeholder, aria-label and its <label>
+  function describe(el){
+    var t = [el.id, el.name, el.placeholder, el.getAttribute("aria-label")];
+    if (el.id){ var l = document.querySelector('label[for="' + el.id.replace(/"/g, '\\"') + '"]'); if (l) t.push(l.textContent); }
+    var p = el.closest("label"); if (p) t.push(p.textContent);
+    return t.join(" ");
+  }
+  function isMail(el){ return el.type === "email" || MAIL_RE.test(describe(el)); }
+  function isName(el){ var d = describe(el); return !isMail(el) && (el.type === "text" || el.type === "" || el.type === "search") && NAME_RE.test(d) && !NAME_NO.test(d); }
+  // the partner box: nearest parent that holds the other kind of field
+  function partner(el, wantMail){
+    var p = el.parentElement;
+    for (var i = 0; i < 6 && p; i++, p = p.parentElement){
+      var c = [].filter.call(p.querySelectorAll("input"), function(x){ return x !== el && (wantMail ? isMail(x) : isName(x)); });
+      if (c.length === 1) return c[0];
+      if (c.length > 1) return null;
+    }
+    return null;
+  }
+  function setVal(el, v){   // native setter + events so the page's own code sees the change
+    if (!el) return;
+    var d = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value"); d.set.call(el, v);
+    el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  function initials(n){ var w = String(n || "?").replace(/[^A-Za-z ]/g, " ").trim().split(/\s+/); return ((w[0] || "?")[0] + (w.length > 1 ? w[w.length - 1][0] : "")).toUpperCase(); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function hide(){ list.hidden = true; items = []; act = -1; }
+  function place(){
+    if (!cur) return; var r = cur.getBoundingClientRect();
+    list.style.left = (r.left + window.pageXOffset) + "px"; list.style.top = (r.bottom + window.pageYOffset + 4) + "px";
+    list.style.width = Math.max(260, r.width) + "px";
+  }
+  function show(people, note){
+    items = people || [];
+    if (!items.length && !note){ hide(); return; }
+    list.innerHTML = items.length ? items.map(function(p, i){
+      return '<div class="ips-item" role="option" data-i="' + i + '"><span class="ips-av">' + esc(initials(p.name)) + '</span><span class="ips-tx"><span class="ips-nm">' + esc(p.name) + '</span><span class="ips-em">' + esc(p.email) + '</span></span></div>';
+    }).join("") : '<div class="ips-note">' + esc(note) + '</div>';
+    act = -1; place(); list.hidden = false;
+  }
+  function pick(i){
+    var p = items[i]; if (!p || !cur) return;
+    var nm = isName(cur) ? cur : partner(cur, false), em = isMail(cur) ? cur : partner(cur, true);
+    setVal(nm, p.name); setVal(em, p.email); hide(); cur.focus();
+  }
+  function search(q){
+    if (cache[q]) { show(cache[q]); return; }
+    var my = ++seq; if (ctl) { try { ctl.abort(); } catch (e) {} } ctl = window.AbortController ? new AbortController() : null;
+    // text/plain keeps this a "simple" request (no CORS pre-flight, which Power Automate triggers do not answer)
+    fetch(PEOPLE_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "searchusers", q: q }), signal: ctl ? ctl.signal : undefined })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(j){
+        if (my !== seq) return;                                  // an older answer: ignore
+        var a = (j && (j.people || j.value)) || (Array.isArray(j) ? j : []);
+        var out = a.map(function(x){ return { name: x.name || x.displayName || x.DisplayName || "", email: x.email || x.mail || x.Mail || "" }; })
+                   .filter(function(x){ return x.name && x.email; }).slice(0, MAX);
+        cache[q] = out; if (cur) show(out, "No colleague found. You can type the details yourself.");
+      })
+      .catch(function(){ if (my === seq) hide(); });             // flow down or blocked: stay silent, manual typing works
+  }
+  function onInput(e){
+    var el = e.target; if (!el.__ips) return; cur = el; clearTimeout(timer);
+    var q = el.value.trim();
+    if (q.length < MIN){ hide(); return; }
+    timer = setTimeout(function(){ search(q.toLowerCase()); }, WAIT);
+  }
+  function onKey(e){
+    if (list.hidden) return;
+    if (e.key === "Escape"){ hide(); return; }
+    if (!items.length) return;
+    if (e.key === "ArrowDown"){ act = (act + 1) % items.length; }
+    else if (e.key === "ArrowUp"){ act = (act - 1 + items.length) % items.length; }
+    else if (e.key === "Enter" && act >= 0){ e.preventDefault(); pick(act); return; }
+    else return;
+    e.preventDefault(); [].forEach.call(list.children, function(c, i){ c.classList.toggle("act", i === act); });
+  }
+  function attach(el){
+    if (el.__ips || !(isName(el) || isMail(el))) return;
+    el.__ips = 1; el.setAttribute("autocomplete", "off");
+    el.addEventListener("input", onInput); el.addEventListener("keydown", onKey);
+    el.addEventListener("focus", function(){ cur = el; });
+    el.addEventListener("blur", function(){ setTimeout(function(){ if (document.activeElement !== el) hide(); }, 150); });
+  }
+  function scan(root){ [].forEach.call((root || document).querySelectorAll("input"), attach); }
+  list.addEventListener("mousedown", function(e){ var t = e.target.closest(".ips-item"); if (t){ e.preventDefault(); pick(+t.dataset.i); } });
+  window.addEventListener("resize", place); window.addEventListener("scroll", place, true);
+  scan();
+  new MutationObserver(function(m){ m.forEach(function(r){ [].forEach.call(r.addedNodes, function(n){ if (n.nodeType === 1){ if (n.tagName === "INPUT") attach(n); else scan(n); } }); }); })
+    .observe(document.body, { childList: true, subtree: true });   // forms the page draws later (tabs, dialogs)
 })();
 </script>
 </body>
