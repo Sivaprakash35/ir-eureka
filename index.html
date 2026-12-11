@@ -275,6 +275,26 @@ header .appbar-in,nav.tabsbar .tabsbar-in{max-width:none!important;width:100%!im
 .ir-brand{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif!important;font-weight:800!important;font-size:22px!important;line-height:1.1!important;color:#172033!important;margin:0!important;white-space:nowrap}
 .ir-brand .ir-eu{color:#d71920!important;font:inherit!important}
 @media(max-width:640px){.ir-brand{font-size:19px!important}}
+
+/* ===== i2V phone layout = EHS phone layout ===== */
+.irbt{display:none}
+@media(max-width:899px){
+.ir-hide-tabs{display:none!important}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
+.irbt{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #e4e7ec;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+.irbt[hidden]{display:none!important}
+.irbt button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;margin:0;padding:6px 4px;border:0;border-radius:10px;background:transparent;color:#667085;font:600 12px/1.1 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;cursor:pointer}
+.irbt button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.irbt button.on{background:#fdeeee;color:#d71920}
+}
+@media(max-width:640px){
+.ir-toprow{display:flex!important;flex-wrap:wrap!important;align-items:center!important;row-gap:8px!important;height:auto!important;min-height:0!important;padding-top:8px!important;padding-bottom:8px!important}
+.ir-toprow .ir-logo-m{height:26px!important;width:auto!important;max-width:none!important}
+.ir-toprow .ir-sw-item{order:3;flex:0 0 100%!important;width:100%!important;margin-left:0!important}
+.ir-toprow .ir-sw{display:flex!important;width:100%!important;margin-left:0!important;gap:2px!important;padding:4px!important;box-sizing:border-box}
+.ir-toprow .ir-sw-b{flex:1 1 0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:36px!important;padding:0 6px!important;gap:6px!important;font-size:13px!important;white-space:nowrap}
+.ir-toprow .ir-sw-b svg{width:17px!important;height:17px!important}
+}
 </style>
 </head>
 <body>
@@ -2229,6 +2249,82 @@ var CONFIG = {
   scan();
   new MutationObserver(function(m){ m.forEach(function(r){ [].forEach.call(r.addedNodes, function(n){ if (n.nodeType === 1){ if (n.tagName === "INPUT") attach(n); else scan(n); } }); }); })
     .observe(document.body, { childList: true, subtree: true });   // forms the page draws later (tabs, dialogs)
+})();
+</script>
+<script id="ir-ehs-mobile">
+/* i2V on phones = EHS layout: bottom tab bar + compact top bar. Elements are found by their labels, nothing is renamed. */
+(function(){
+  var ICONS = {
+    0: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',            // pencil  (New Idea)
+    1: '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>',                   // clock   (History)
+    2: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'   // lock    (Reviewer)
+  };
+  function norm(s){ return (s || "").replace(/\s+/g, " ").trim().toLowerCase(); }
+  function find(root, t){      // clickable element whose visible text is exactly t (innermost one wins)
+    var all = (root || document).querySelectorAll("a,button,[role=tab],[role=button],li");
+    for (var i = 0; i < all.length; i++){
+      if (norm(all[i].textContent) === t){ var in_ = all[i].querySelector("a,button,[role=tab]"); return (in_ && norm(in_.textContent) === t) ? in_ : all[i]; }
+    }
+    return null;
+  }
+  function isOn(el){
+    var n = el, k = 0;
+    while (n && k < 2){
+      if (/(^|\s)(on|active|is-active|selected|current)(\s|$)/i.test(n.getAttribute("class") || "")) return true;
+      if (n.getAttribute("aria-selected") === "true") return true;
+      var c = n.getAttribute("aria-current"); if (c && c !== "false") return true;
+      n = n.parentElement; k++;
+    }
+    return false;
+  }
+  function contains(a, b){ return a !== b && a.contains(b); }
+
+  /* ---------- 1) bottom tab bar from New Idea | History | Reviewer ---------- */
+  function tabs(){
+    var a = find(document, "new idea"); if (!a) return false;
+    var anc = a.parentElement, h = null, r = null;
+    while (anc && anc !== document.body){ h = find(anc, "history"); r = find(anc, "reviewer"); if (h && r) break; anc = anc.parentElement; }
+    if (!h || !r || !anc || anc === document.body) return false;
+    var wrap = anc;                                                  // widen to the whole strip row (it holds nothing but the tabs)
+    while (wrap.parentElement && wrap.parentElement !== document.body && norm(wrap.parentElement.textContent) === norm(anc.textContent)) wrap = wrap.parentElement;
+    wrap.classList.add("ir-hide-tabs");
+    var list = [a, h, r], labels = list.map(function(t){ return (t.textContent || "").replace(/\s+/g, " ").trim(); });
+    var bar = document.createElement("nav"); bar.className = "irbt"; bar.id = "irBottomTabs"; bar.setAttribute("aria-label", "View");
+    var btns = list.map(function(t, i){
+      var b = document.createElement("button"); b.type = "button";
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[i] + '</svg><span>' + labels[i].replace(/</g, "&lt;") + '</span>';
+      b.addEventListener("click", function(){ t.click(); setTimeout(sync, 0); });   // press the real tab: page logic stays as it is
+      bar.appendChild(b); return b;
+    });
+    document.body.appendChild(bar);
+    function sync(){
+      var on = -1; list.forEach(function(t, i){ if (isOn(t)) on = i; });
+      btns.forEach(function(b, i){ var s = (on < 0 ? i === 0 : i === on); b.classList.toggle("on", s); if (s) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+      bar.hidden = !!(wrap.hidden || wrap.style.display === "none");      // if the page itself hides the tab strip (e.g. a full-screen step), hide the bar too
+    }
+    var mo = new MutationObserver(sync);
+    mo.observe(anc, { attributes: true, subtree: true, attributeFilter: ["class", "aria-selected", "aria-current"] });
+    mo.observe(wrap, { attributes: true, attributeFilter: ["hidden", "style", "class"] });
+    sync(); return true;
+  }
+
+  /* ---------- 2) compact top bar: logo + title on row 1, switch full width on row 2 ---------- */
+  function top(){
+    var hdr = document.querySelector("header") || document.querySelector(".topbar"); if (!hdr) return false;
+    var i2 = find(hdr, "i2v ideas"), eh = find(hdr, "ehs"), fa = find(hdr, "facilities"); if (!i2 || !eh || !fa) return false;
+    var grp = i2.parentElement; while (grp && !(grp.contains(eh) && grp.contains(fa))) grp = grp.parentElement;
+    if (!grp || grp === hdr) return false;
+    var logo = hdr.querySelector("img"), row = grp.parentElement;
+    if (logo){ var p = grp; while (p && !p.contains(logo)) p = p.parentElement; if (p) row = p; logo.classList.add("ir-logo-m"); }
+    if (!row || row === grp) row = grp.parentElement;
+    var item = grp; while (item.parentElement && item.parentElement !== row) item = item.parentElement;
+    row.classList.add("ir-toprow"); item.classList.add("ir-sw-item"); grp.classList.add("ir-sw");
+    [].forEach.call(grp.children, function(c){ if (c.contains(i2) || c.contains(eh) || c.contains(fa)) c.classList.add("ir-sw-b"); });
+    return true;
+  }
+
+  function init(){ var a = !!document.getElementById("irBottomTabs") || tabs(); var b = !!document.querySelector(".ir-toprow") || top(); return a && b; }
+  if (!init()){ document.addEventListener("DOMContentLoaded", init); setTimeout(init, 600); setTimeout(init, 1800); }   // forms drawn a little later
 })();
 </script>
 </body>
