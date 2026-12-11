@@ -295,6 +295,27 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
 .ir-toprow .ir-sw-b{flex:1 1 0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:36px!important;padding:0 6px!important;gap:6px!important;font-size:13px!important;white-space:nowrap}
 .ir-toprow .ir-sw-b svg{width:17px!important;height:17px!important}
 }
+/* ===== header geometry identical to safety.html (EHS / Facilities): same logo, title, divider, switch ===== */
+header.appbar .appbar-in.ir-toprow{max-width:none!important;margin:0!important;width:100%!important;box-sizing:border-box!important;height:64px!important;min-height:64px!important;padding:0 clamp(16px,3vw,32px)!important;gap:12px!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important}
+header.appbar .ir-toprow .brandrow{gap:0!important;flex:none!important}
+header.appbar .ir-toprow .ir-logo{height:30px!important;width:auto!important;flex:none!important}
+header.appbar .ir-toprow .brand{margin:0 0 0 12px!important;padding:0!important;border-left:0!important;display:flex!important;align-items:center!important}
+header.appbar .ir-toprow .brand::before{content:"";flex:none;width:1px;height:28px;background:var(--line);margin-right:12px}
+header.appbar .ir-toprow .brand p{display:none!important}
+header.appbar .ir-toprow .brand h1.ir-brand{font-size:21px!important;font-weight:700!important;letter-spacing:-.2px!important;line-height:28px!important;margin:0!important;color:#172033!important}
+header.appbar .ir-toprow .ir-eu{color:#d71920!important}
+header.appbar .ir-toprow .seg.ir-sw{margin-left:auto!important;display:inline-flex!important;gap:2px!important;padding:4px!important;background:#f0f2f5!important;border-radius:14px!important;width:auto!important;box-sizing:border-box!important}
+header.appbar .ir-toprow .ir-sw-b{display:inline-flex!important;align-items:center!important;gap:8px!important;height:38px!important;padding:0 16px!important;border:0!important;border-radius:10px!important;font:600 14.5px/1 "Segoe UI",system-ui,-apple-system,Arial,sans-serif!important;white-space:nowrap!important}
+header.appbar .ir-toprow .ir-sw-b svg{width:19px!important;height:19px!important}
+@media(max-width:640px){
+header.appbar .appbar-in.ir-toprow{height:auto!important;min-height:0!important;flex-wrap:wrap!important;row-gap:8px!important;padding:8px 14px!important}
+header.appbar .ir-toprow .ir-logo{height:26px!important}
+header.appbar .ir-toprow .brand h1.ir-brand{font-size:19px!important;line-height:29px!important;white-space:nowrap!important}
+header.appbar .ir-toprow .brand::before{height:22px}
+header.appbar .ir-toprow .seg.ir-sw{order:3!important;flex:0 0 100%!important;width:100%!important;margin-left:0!important}
+header.appbar .ir-toprow .ir-sw-b{flex:1 1 0!important;justify-content:center!important;height:36px!important;padding:0 6px!important;gap:6px!important;font-size:13px!important}
+header.appbar .ir-toprow .ir-sw-b svg{width:17px!important;height:17px!important}
+}
 </style>
 </head>
 <body>
@@ -2260,10 +2281,11 @@ var CONFIG = {
     2: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'   // lock    (Reviewer)
   };
   function norm(s){ return (s || "").replace(/\s+/g, " ").trim().toLowerCase(); }
+  function lbl(el){ var c = el.cloneNode(true); [].forEach.call(c.querySelectorAll(".count,[hidden],svg"), function(n){ n.remove(); }); return c.textContent || ""; }
   function find(root, t){      // clickable element whose visible text is exactly t (innermost one wins)
     var all = (root || document).querySelectorAll("a,button,[role=tab],[role=button],li");
     for (var i = 0; i < all.length; i++){
-      if (norm(all[i].textContent) === t){ var in_ = all[i].querySelector("a,button,[role=tab]"); return (in_ && norm(in_.textContent) === t) ? in_ : all[i]; }
+      if (norm(lbl(all[i])) === t){ var in_ = all[i].querySelector("a,button,[role=tab]"); return (in_ && norm(lbl(in_)) === t) ? in_ : all[i]; }
     }
     return null;
   }
@@ -2288,7 +2310,7 @@ var CONFIG = {
     var wrap = anc;                                                  // widen to the whole strip row (it holds nothing but the tabs)
     while (wrap.parentElement && wrap.parentElement !== document.body && norm(wrap.parentElement.textContent) === norm(anc.textContent)) wrap = wrap.parentElement;
     wrap.classList.add("ir-hide-tabs");
-    var list = [a, h, r], labels = list.map(function(t){ return (t.textContent || "").replace(/\s+/g, " ").trim(); });
+    var list = [a, h, r], labels = list.map(function(t){ return lbl(t).replace(/\s+/g, " ").trim(); });
     var bar = document.createElement("nav"); bar.className = "irbt"; bar.id = "irBottomTabs"; bar.setAttribute("aria-label", "View");
     var btns = list.map(function(t, i){
       var b = document.createElement("button"); b.type = "button";
