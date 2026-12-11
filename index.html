@@ -798,8 +798,10 @@ var CONFIG = {
       row.appendChild(txt); row.appendChild(btn); box.appendChild(row);
     });
   }
-  function loadLive(){
+  function loadLive(force){
     if (CONFIG.historyUrl.indexOf("http") !== 0) return;
+    if (force !== true && Date.now() - liveAt < 3 * 60 * 1000) return;
+    liveAt = Date.now();
     fetch(CONFIG.historyUrl, { method:"POST", headers:{ "Content-Type":"text/plain;charset=UTF-8" }, body: JSON.stringify({ token: CONFIG.token, action: "live" }) })
       .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function(list){
@@ -807,17 +809,22 @@ var CONFIG = {
         liveList = (Array.isArray(list) ? list : []).filter(function(w){ return w && w.WorkshopCode && dayKey(w.Date) === t; });
         renderLive();
       })
-      .catch(function(){ liveList = []; renderLive(); });
+      .catch(function(){ liveAt = 0; liveList = []; renderLive(); });
   }
+  var liveAt = 0;
   loadLive(); setInterval(loadLive, 5 * 60 * 1000);
 
   /* ---------- Wall of Fame (public, aggregated) ---------- */
-  function loadFame(){
+  var fameAt = 0, fameCache = null;
+  function loadFame(force){
     if (CONFIG.historyUrl.indexOf("http") !== 0) return;
+    // the Wall of Fame changes slowly: reuse the last answer for 5 minutes (fewer, lighter flow runs)
+    if (!force && Date.now() - fameAt < 5 * 60 * 1000) { if (fameCache) renderFame(fameCache); return; }
+    fameAt = Date.now();
     fetch(CONFIG.historyUrl, { method:"POST", headers:{ "Content-Type":"text/plain;charset=UTF-8" }, body: JSON.stringify({ token: CONFIG.token, action: "leaders" }) })
       .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(renderFame)
-      .catch(function(){ $("fameBox").hidden = true; });
+      .then(function(d){ fameCache = d; renderFame(d); })
+      .catch(function(){ fameAt = 0; $("fameBox").hidden = true; });
   }
   function renderFame(d){
     var rows = (d && Array.isArray(d.rows)) ? d.rows : [], feats = (d && Array.isArray(d.featured)) ? d.featured : [];
@@ -1487,7 +1494,7 @@ var CONFIG = {
         r.Status = st; r.ActualSavingsUSD = actual == null ? "" : actual; r.ReviewerComment = comment;
         if (!isHost()) { r.Featured = feat ? "Yes" : ""; r.FeaturedMonth = featMonth; r.FeaturedPhoto = featPhoto ? "Yes" : ""; }
         r.ReviewedBy = a.email; r.ReviewedDate = new Date().toISOString();
-        closeReview(); renderRev(); renderWorkshops(); loadFame();
+        closeReview(); renderRev(); renderWorkshops(); loadFame(true);
       })
       .catch(function(err){ $("rvErr").textContent = "Could not save (" + err.message + ")."; btn.disabled = false; btn.textContent = "Save review"; })
       .then(function(){ rev.saving = false; });
